@@ -90,7 +90,7 @@ async function main() {
         continue;
       }
       mkdirSync(join(PUBLIC, "ingredientes"), { recursive: true });
-      await exportWebp(join(ingDir, f), join(PUBLIC, "ingredientes", `${ing[0]}.webp`), 500);
+      await exportWebp(join(ingDir, f), join(PUBLIC, "ingredientes", `${ing[0]}.webp`), 700);
       ingredients[ing[0]] = `/products/ingredientes/${ing[0]}.webp`;
       report.push(`✔ ingrediente · ${ing[1].label}`);
     }

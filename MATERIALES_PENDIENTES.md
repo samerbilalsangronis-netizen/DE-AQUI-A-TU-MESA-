@@ -18,7 +18,7 @@
 
 | Negocio | Nombre | Colores | Frase | Logo | Menú | Precios | Datos de pago | Fotos | Teléfono / dirección / horario |
 |---|---|---|---|---|---|---|---|---|---|
-| Épico Burger | ✅ | ✅ (negro + brasas) | ✅ | ✅ recortado del menú | ✅ del PDF (30 productos) | ✅ COP, salvo Refresco y Nestea | ❌ | ⚠️ 12 recortes automáticos; faltan las de ChatGPT | ❌ |
+| Épico Burger | ✅ | ✅ (negro + brasas) | ✅ | ✅ recortado del menú | ✅ del PDF (30 productos) | ✅ COP, salvo Refresco y Nestea | ❌ | ✅ 30 productos + 30 ingredientes (ChatGPT) | ❌ |
 | Nonna Pizza *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Al Medina *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Dulce Páramo *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -38,6 +38,6 @@ en `/materiales/negocios/<slug>/` y lo cargo yo).
 
 ## Próximo paso sugerido
 
-1. Épico: genera las fotos con ChatGPT siguiendo `epico-burger/chatgpt/LEEME.md` (empieza por la 01 Chicago y sus ingredientes), y completa en `info.md` teléfono, dirección, horario, datos de pago y precios de Refresco/Nestea.
+1. Épico: completa en `info.md` teléfono, dirección, horario, datos de pago y precios de Refresco/Nestea. Fotos ✅.
 2. Repite con los otros negocios reales.
 3. Completa `zonas.md` con los sectores reales de La Grita y sus tarifas.

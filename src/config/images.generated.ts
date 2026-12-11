@@ -1,6 +1,7 @@
 // GENERADO por scripts/sync-images.ts (npm run images) — NO EDITAR A MANO.
 /** "<slug-negocio>/<slug-producto>" → URL del PNG/WebP recortado */
 export const PRODUCT_IMAGES: Record<string, string> = {
+  "epico-burger/mini-burger": "/products/epico-burger/mini-burger.webp",
   "epico-burger/napoles": "/products/epico-burger/napoles.webp",
   "epico-burger/hamburgo": "/products/epico-burger/hamburgo.webp",
   "epico-burger/berlin": "/products/epico-burger/berlin.webp",
@@ -8,12 +9,60 @@ export const PRODUCT_IMAGES: Record<string, string> = {
   "epico-burger/dublin": "/products/epico-burger/dublin.webp",
   "epico-burger/montreal": "/products/epico-burger/montreal.webp",
   "epico-burger/londres": "/products/epico-burger/londres.webp",
+  "epico-burger/manhattan": "/products/epico-burger/manhattan.webp",
   "epico-burger/rosario": "/products/epico-burger/rosario.webp",
   "epico-burger/nueva-york": "/products/epico-burger/nueva-york.webp",
   "epico-burger/chicago": "/products/epico-burger/chicago.webp",
   "epico-burger/cordoba": "/products/epico-burger/cordoba.webp",
-  "epico-burger/oklahoma": "/products/epico-burger/oklahoma.webp"
+  "epico-burger/roma": "/products/epico-burger/roma.webp",
+  "epico-burger/oklahoma": "/products/epico-burger/oklahoma.webp",
+  "epico-burger/promo-mini-box": "/products/epico-burger/promo-mini-box.webp",
+  "epico-burger/papas-epico": "/products/epico-burger/papas-epico.webp",
+  "epico-burger/nuggets-kids": "/products/epico-burger/nuggets-kids.webp",
+  "epico-burger/nuggets-epico": "/products/epico-burger/nuggets-epico.webp",
+  "epico-burger/servicio-de-papas": "/products/epico-burger/servicio-de-papas.webp",
+  "epico-burger/refresco": "/products/epico-burger/refresco.webp",
+  "epico-burger/nestea": "/products/epico-burger/nestea.webp",
+  "epico-burger/jugo-natural": "/products/epico-burger/jugo-natural.webp",
+  "epico-burger/jugo-en-leche": "/products/epico-burger/jugo-en-leche.webp",
+  "epico-burger/limonada-de-coco": "/products/epico-burger/limonada-de-coco.webp",
+  "epico-burger/cerezada": "/products/epico-burger/cerezada.webp",
+  "epico-burger/frappuccino": "/products/epico-burger/frappuccino.webp",
+  "epico-burger/mojito": "/products/epico-burger/mojito.webp",
+  "epico-burger/daiquiri": "/products/epico-burger/daiquiri.webp",
+  "epico-burger/pina-colada": "/products/epico-burger/pina-colada.webp"
 };
 
 /** clave de ingrediente → URL del recorte */
-export const INGREDIENT_IMAGES: Record<string, string> = {};
+export const INGREDIENT_IMAGES: Record<string, string> = {
+  "garlic": "/products/ingredientes/garlic.webp",
+  "chili": "/products/ingredientes/chili.webp",
+  "basil": "/products/ingredientes/basil.webp",
+  "coffee": "/products/ingredientes/coffee.webp",
+  "beef": "/products/ingredientes/beef.webp",
+  "onion": "/products/ingredientes/onion.webp",
+  "cherry": "/products/ingredientes/cherry.webp",
+  "mushroom": "/products/ingredientes/mushroom.webp",
+  "parsley": "/products/ingredientes/parsley.webp",
+  "sausage": "/products/ingredientes/sausage.webp",
+  "coconut": "/products/ingredientes/coconut.webp",
+  "cream": "/products/ingredientes/cream.webp",
+  "strawberry": "/products/ingredientes/strawberry.webp",
+  "ice": "/products/ingredientes/ice.webp",
+  "mint": "/products/ingredientes/mint.webp",
+  "egg": "/products/ingredientes/egg.webp",
+  "ham": "/products/ingredientes/ham.webp",
+  "lettuce": "/products/ingredientes/lettuce.webp",
+  "lemon": "/products/ingredientes/lemon.webp",
+  "corn": "/products/ingredientes/corn.webp",
+  "blackberry": "/products/ingredientes/blackberry.webp",
+  "potato": "/products/ingredientes/potato.webp",
+  "passionfruit": "/products/ingredientes/passionfruit.webp",
+  "pineapple": "/products/ingredientes/pineapple.webp",
+  "plantain": "/products/ingredientes/plantain.webp",
+  "chicken": "/products/ingredientes/chicken.webp",
+  "cheese": "/products/ingredientes/cheese.webp",
+  "sauce": "/products/ingredientes/sauce.webp",
+  "bacon": "/products/ingredientes/bacon.webp",
+  "tomato": "/products/ingredientes/tomato.webp"
+};
