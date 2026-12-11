@@ -5,6 +5,7 @@
  */
 import { SEED_BUSINESSES, SEED_ZONES, type SeedBusiness } from "@/config/businesses.seed";
 import { ingredient } from "@/config/ingredients";
+import { INGREDIENT_IMAGES, PRODUCT_IMAGES } from "@/config/images.generated";
 import type { BusinessWithMenu, Zone } from "@/types/domain";
 import { productImagePrompt } from "../imagePrompt";
 import { slugify, stableUuid } from "../utils";
@@ -50,6 +51,7 @@ export function seedBusinessToDomain(b: SeedBusiness, index: number): BusinessWi
       sort_order: ci,
       products: c.products.map((p, pi) => {
         const pslug = slugify(p.name);
+        const cutout = PRODUCT_IMAGES[`${b.slug}/${pslug}`] ?? null;
         return {
           id: productId(b.slug, pslug),
           business_id: id,
@@ -59,9 +61,13 @@ export function seedBusinessToDomain(b: SeedBusiness, index: number): BusinessWi
           description: p.description,
           product_type: p.productType,
           price: p.price,
-          image_url: null,
-          image_cutout_url: null,
-          floating_elements: p.floating.map((key) => ({ key, label: ingredient(key).label, image_url: null })),
+          image_url: cutout,
+          image_cutout_url: cutout,
+          floating_elements: p.floating.map((key) => ({
+            key,
+            label: ingredient(key).label,
+            image_url: INGREDIENT_IMAGES[key] ?? null,
+          })),
           bg_color: p.bgColor,
           is_featured: Boolean(p.featured),
           is_available: p.available ?? true,
@@ -72,7 +78,7 @@ export function seedBusinessToDomain(b: SeedBusiness, index: number): BusinessWi
             productType: p.productType,
             bgColor: p.bgColor,
           }),
-          image_status: "prompt_ready" as const,
+          image_status: cutout ? ("uploaded" as const) : ("prompt_ready" as const),
           options: (p.options ?? []).map((o, oi) => ({
             id: optionId(b.slug, pslug, o.group, o.name),
             product_id: productId(b.slug, pslug),

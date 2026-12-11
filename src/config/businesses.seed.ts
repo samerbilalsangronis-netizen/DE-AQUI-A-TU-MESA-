@@ -8,7 +8,7 @@
  *
  * Todo lo marcado con `// PLACEHOLDER` es contenido de ejemplo inventado que hay
  * que reemplazar con el material real de cada negocio (ver MATERIALES_PENDIENTES.md).
- * Precios en USD.
+ * Precios en pesos colombianos (COP).
  */
 import type { BusinessTheme, OpeningHours, PaymentInfo, PaymentMethod } from "@/types/domain";
 import type { IngredientKey } from "./ingredients";
@@ -75,7 +75,7 @@ export const BUSINESS_CATEGORIES = {
 } as const;
 export type BusinessCategory = keyof typeof BUSINESS_CATEGORIES;
 
-const ALL_METHODS: PaymentMethod[] = ["pago_movil", "zelle", "binance", "efectivo_usd", "efectivo_bs"];
+const ALL_METHODS: PaymentMethod[] = ["efectivo_cop", "pago_movil", "zelle", "binance", "efectivo_usd", "efectivo_bs"];
 
 /** Horario igual todos los días */
 function everyDay(open: string, close: string, closedOn: (keyof OpeningHours)[] = []): OpeningHours {
@@ -94,108 +94,250 @@ function demoPayment(holder: string, phone: string): PaymentInfo {
   };
 }
 
-export const SEED_BUSINESSES: SeedBusiness[] = [
+// Extras del menú real de Épico Burger (página "Adicionales")
+const ADICIONALES: SeedOption[] = [
+  { group: "Adicionales", name: "Huevo", extraPrice: 2000, maxSelect: 7 },
+  { group: "Adicionales", name: "Maíz", extraPrice: 2000, maxSelect: 7 },
+  { group: "Adicionales", name: "Tocineta", extraPrice: 5000, maxSelect: 7 },
+  { group: "Adicionales", name: "Cebolla caramelizada", extraPrice: 4000, maxSelect: 7 },
+  { group: "Adicionales", name: "Salsa de champiñones", extraPrice: 8000, maxSelect: 7 },
+  { group: "Adicionales", name: "Fondue de queso cheddar", extraPrice: 6000, maxSelect: 7 },
+];
+const PROTEINA: SeedOption[] = [
+  { group: "Proteína", name: "Carne", required: true },
+  { group: "Proteína", name: "Pollo", required: true },
+];
+const CHORIZO: SeedOption[] = [
+  { group: "Tipo de chorizo", name: "Parrillero", required: true },
+  { group: "Tipo de chorizo", name: "Ahumado", required: true },
+];
+
+/**
+ * Los negocios de ejemplo se escribieron en USD; la plataforma trabaja en COP
+ * (como el menú real de Épico). Se convierten a una tasa de referencia y se
+ * redondean a 500. PLACEHOLDER: se reemplazan con sus menús reales.
+ */
+const USD_TO_COP = 4000;
+const toCop = (usd: number) => Math.round((usd * USD_TO_COP) / 500) * 500;
+function placeholderInCop(b: SeedBusiness): SeedBusiness {
+  return {
+    ...b,
+    minOrder: toCop(b.minOrder),
+    categories: b.categories.map((c) => ({
+      ...c,
+      products: c.products.map((p) => ({
+        ...p,
+        price: toCop(p.price),
+        options: p.options?.map((o) => ({ ...o, extraPrice: o.extraPrice ? toCop(o.extraPrice) : 0 })),
+      })),
+    })),
+  };
+}
+
+const RAW_BUSINESSES: SeedBusiness[] = [
   // ---------------------------------------------------------------------------
-  // 1. ÉPICO BURGER — nombre, slug, color, frase y 2 productos vienen del brief
+  // 1. ÉPICO BURGER — menú REAL (materiales/negocios/epico-burger/Tu Menu Epico Burger.pdf)
+  //    Precios en pesos colombianos (COP), tal cual el menú.
   // ---------------------------------------------------------------------------
   {
     slug: "epico-burger",
     name: "Épico Burger",
-    tagline: "Hamburguesas de leyenda", // PLACEHOLDER
+    tagline: "Hamburguesas a la parrilla",
     brandPhrase: "Cada mordida, una hazaña",
     brandHighlight: "hazaña",
     category: "hamburguesas",
-    description: "Smash burgers con carne fresca molida a diario y pan brioche horneado en La Grita.", // PLACEHOLDER
-    theme: { primary: "#F2B705", secondary: "#1A1A1A", accent: "#E4572E", background: "#14110A", text: "#FFF8E1" },
+    description: "Hamburguesas, choripanes y papas cargadas a la parrilla. Todas con papas a la francesa.",
+    theme: { primary: "#F2B705", secondary: "#1A1A1A", accent: "#E85D04", background: "#0D0A07", text: "#FFF8E1" },
     phone: "+58 414-000-0001", // PLACEHOLDER
     whatsapp: "584140000001", // PLACEHOLDER
-    address: "Calle 3, Centro, La Grita", // PLACEHOLDER
+    address: "La Grita, Táchira", // PLACEHOLDER: dirección exacta
     isOpen: true,
     openingHours: everyDay("17:00", "23:30", ["mon"]), // PLACEHOLDER
-    avgPrepMinutes: 18,
-    minOrder: 3,
-    paymentInfo: demoPayment("Épico Burger", "0414-0000001"),
+    avgPrepMinutes: 20,
+    minOrder: 0,
+    paymentInfo: demoPayment("Épico Burger", "0414-0000001"), // PLACEHOLDER
     acceptedPaymentMethods: ALL_METHODS,
-    placeholderFields: ["logo", "menu", "precios", "datos de pago", "fotos", "teléfono", "dirección", "horario"],
+    placeholderFields: ["teléfono", "dirección", "horario", "datos de pago", "precios de refrescos", "logo en PNG"],
     categories: [
       {
         name: "Hamburguesas",
         products: [
           {
-            name: "La Épica",
-            description: "Carne smash de 150 g, cheddar fundido, tocineta crujiente, lechuga, tomate y salsa de la casa.", // PLACEHOLDER
-            productType: "burger",
-            price: 6.5, // PLACEHOLDER
-            bgColor: "#F2B705",
-            featured: true,
-            floating: ["lettuce", "tomato", "cheese", "bacon", "onion"],
-            options: [
-              { group: "Extras", name: "Doble carne", extraPrice: 2.5, maxSelect: 4 },
-              { group: "Extras", name: "Extra queso", extraPrice: 0.8, maxSelect: 4 },
-              { group: "Extras", name: "Extra tocineta", extraPrice: 1, maxSelect: 4 },
-              { group: "Extras", name: "Huevo frito", extraPrice: 0.7, maxSelect: 4 },
-              { group: "Quitar", name: "Sin cebolla", maxSelect: 3 },
-              { group: "Quitar", name: "Sin tomate", maxSelect: 3 },
-              { group: "Quitar", name: "Sin salsa", maxSelect: 3 },
-            ],
+            name: "Mini Burger", description: "100 gr de jugosa carne, en una cama de platanito triturado, queso americano, tocineta y papas a la francesa + jugo de néctar de fruta y huevito sorpresa.",
+            productType: "kids mini cheeseburger with bacon", price: 25000, bgColor: "#E07A9F",
+            floating: ["plantain", "cheese", "bacon", "potato"], options: ADICIONALES,
           },
           {
-            name: "La Doble Leyenda",
-            description: "Doble carne smash, doble cheddar, cebolla caramelizada y pepinillos en pan brioche.", // PLACEHOLDER
-            productType: "double cheeseburger",
-            price: 9, // PLACEHOLDER
-            bgColor: "#7B2CBF",
-            featured: true,
-            floating: ["cheese", "onion", "pickle", "tomato"],
-            options: [
-              { group: "Extras", name: "Triple carne", extraPrice: 2.5, maxSelect: 3 },
-              { group: "Extras", name: "Extra tocineta", extraPrice: 1, maxSelect: 3 },
-              { group: "Quitar", name: "Sin pepinillos", maxSelect: 2 },
-              { group: "Quitar", name: "Sin cebolla", maxSelect: 2 },
-            ],
+            name: "Nápoles", description: "150 gr de jugosa carne, rebanadas de tomate a la parrilla, hojas de albahaca fresca, queso mozzarella, lechuga y papas a la francesa.",
+            productType: "caprese burger with mozzarella grilled tomato and basil", price: 25000, bgColor: "#386641",
+            floating: ["tomato", "basil", "cheese", "lettuce"], options: ADICIONALES,
           },
           {
-            name: "La Crujiente",
-            description: "Pechuga apanada súper crujiente, ensalada de repollo, ají picante y miel.", // PLACEHOLDER
-            productType: "crispy chicken burger",
-            price: 7, // PLACEHOLDER
-            bgColor: "#2D6A4F",
-            featured: true,
-            floating: ["lettuce", "chili", "tomato", "pickle"],
-            options: [
-              { group: "Picante", name: "Suave", required: true, maxSelect: 1 },
-              { group: "Picante", name: "Medio", required: true, maxSelect: 1 },
-              { group: "Picante", name: "Infierno", required: true, maxSelect: 1 },
-              { group: "Extras", name: "Extra queso", extraPrice: 0.8, maxSelect: 2 },
-            ],
-            placeholder: true,
+            name: "Hamburgo", description: "150 gr de jugosa carne o pollo, queso americano, huevo, tocineta, vegetales frescos y papas a la francesa.",
+            productType: "burger with fried egg cheese and bacon", price: 27000, bgColor: "#D7263D",
+            floating: ["egg", "bacon", "cheese", "lettuce", "onion"], options: [...PROTEINA, ...ADICIONALES],
           },
           {
-            name: "La Negra",
-            description: "Pan negro, carne de 150 g, queso de año, aguacate y salsa de ajo ahumado.", // PLACEHOLDER
-            productType: "black bun burger",
-            price: 8, // PLACEHOLDER
-            bgColor: "#6F4E37",
-            featured: true,
-            floating: ["avocado", "cheese", "garlic", "tomato"],
-            options: [{ group: "Extras", name: "Doble carne", extraPrice: 2.5, maxSelect: 2 }],
-            placeholder: true,
+            name: "Berlín", description: "150 gr de jugosa carne, queso mozzarella, queso cheddar, bañado en salsa de tocineta de la casa y papas a la francesa.",
+            productType: "cheeseburger smothered in creamy bacon sauce", price: 28000, bgColor: "#7B2CBF", featured: true,
+            floating: ["bacon", "cheese", "sauce", "potato"], options: ADICIONALES,
+          },
+          {
+            name: "Buenos Aires", description: "150 gr de jugosa carne en una deliciosa salsa blanca de champiñones y pimienta, tocineta, vegetales frescos y papas a la francesa.",
+            productType: "burger with creamy mushroom pepper sauce", price: 30000, bgColor: "#1D3557",
+            floating: ["mushroom", "bacon", "lettuce", "tomato"], options: ADICIONALES,
+          },
+          {
+            name: "Dublín", description: "150 gr de jugosa carne marinada y flameada en whisky, tocineta tostada, jamón ahumado, queso americano, cebolla grille, vegetales frescos y papas a la francesa.",
+            productType: "whisky glazed burger with bacon and smoked ham", price: 30000, bgColor: "#6F4E37", featured: true,
+            floating: ["bacon", "ham", "onion", "cheese", "lettuce"], options: ADICIONALES,
+          },
+          {
+            name: "Montreal", description: "200 gr de chuleta ahumada, en una cama de platanito triturado, cebolla caramelizada con salsa BBQ, queso mozzarella, lechuga, tomate y papas a la francesa.",
+            productType: "smoked pork chop burger with bbq caramelized onion", price: 30000, bgColor: "#9C6644",
+            floating: ["plantain", "onion", "tomato", "lettuce", "cheese"], options: ADICIONALES,
+          },
+          {
+            name: "Londres", description: "150 gr de croqueta de pollo crispy bañado en fondue de queso cheddar, chips de tocineta tostada, maíz, vegetales frescos y papas a la francesa.",
+            productType: "crispy chicken burger drenched in cheddar fondue with bacon bits and corn", price: 35000, bgColor: "#E85D04", featured: true,
+            floating: ["cheese", "corn", "bacon", "lettuce"], options: ADICIONALES,
+          },
+          {
+            name: "Manhattan", description: "250 gr de pechuga crispy bañado en una deliciosa salsa Chick-Fil-A, doble tocineta crujiente, vegetales frescos y papas a la francesa.",
+            productType: "crispy chicken breast burger with honey mustard sauce and double bacon", price: 35000, bgColor: "#5A189A",
+            floating: ["chicken", "bacon", "sauce", "lettuce"], options: ADICIONALES,
+          },
+          {
+            name: "Rosario", description: "100 gr de pechuga al grill, 100 gr de carne de res al grill, chorizo parrillero, todo bañado en el auténtico chimichurri, vegetales frescos y papas a la francesa.",
+            productType: "mixed grill burger with chicken beef and chorizo in chimichurri", price: 38000, bgColor: "#2D6A4F", featured: true,
+            floating: ["parsley", "sausage", "garlic", "chili", "lettuce"], options: ADICIONALES,
+          },
+          {
+            name: "Nueva York", description: "300 gr de jugosa carne, doble queso cheddar, doble tocineta caramelizada y papas a la francesa.",
+            productType: "double cheeseburger with double caramelized bacon", price: 38000, bgColor: "#C1121F", featured: true,
+            floating: ["cheese", "bacon", "beef", "potato"], options: ADICIONALES,
+          },
+          {
+            name: "Chicago", description: "300 gr de jugosa carne o pollo, doble queso americano, doble tocineta, huevo, vegetales frescos y papas a la francesa.",
+            productType: "towering double cheeseburger with bacon and egg", price: 40000, bgColor: "#F2B705", featured: true,
+            floating: ["cheese", "bacon", "lettuce", "tomato", "onion", "egg"], options: [...PROTEINA, ...ADICIONALES],
           },
         ],
       },
       {
-        name: "Acompañantes",
+        name: "Choripanes",
         products: [
-          { name: "Papas Épicas", description: "Papas rústicas con sal de ajo y parmesano.", productType: "french fries", price: 2.5, bgColor: "#E9A23B", floating: ["potato", "garlic"], placeholder: true },
-          { name: "Aros de Cebolla", description: "8 aros apanados con salsa BBQ.", productType: "onion rings", price: 3, bgColor: "#BC6C25", floating: ["onion"], placeholder: true },
-          { name: "Tequeños x6", description: "Tequeños de queso blanco con salsa de la casa.", productType: "venezuelan cheese sticks tequeños", price: 3.5, bgColor: "#DDA15E", floating: ["cheese"], placeholder: true },
+          {
+            name: "Córdoba", description: "Pan brioche, 200 gr de chorizo, chimichurri, queso mozzarella y papas a la francesa.",
+            productType: "choripan chorizo sandwich in brioche with chimichurri and melted mozzarella", price: 30000, bgColor: "#2E933C",
+            floating: ["sausage", "parsley", "cheese", "potato"], options: [...CHORIZO, ...ADICIONALES],
+          },
+          {
+            name: "Roma", description: "Pan brioche, 200 gr de chorizo, queso mozzarella, tomates a la parrilla, pesto y papas a la francesa.",
+            productType: "choripan chorizo sandwich with mozzarella grilled tomato and pesto", price: 30000, bgColor: "#BC4749",
+            floating: ["sausage", "tomato", "basil", "cheese"], options: [...CHORIZO, ...ADICIONALES],
+          },
+          {
+            name: "Oklahoma", description: "Pan brioche, 200 gr de chorizo, cebolla caramelizada, queso cheddar, chips de tocineta y papas a la francesa.",
+            productType: "choripan chorizo sandwich with cheddar caramelized onion and bacon bits", price: 30000, bgColor: "#E1AD01",
+            floating: ["sausage", "onion", "cheese", "bacon"], options: [...CHORIZO, ...ADICIONALES],
+          },
+        ],
+      },
+      {
+        name: "Combos y papas",
+        products: [
+          {
+            name: "Promo Mini Box", description: "4 mini burgers de carne, queso, tocineta y vegetales + papas a la francesa con queso fundido y tocineta.",
+            productType: "box of four mini cheeseburgers with loaded fries", price: 50000, bgColor: "#F48C06",
+            floating: ["cheese", "bacon", "lettuce", "potato"],
+          },
+          {
+            name: "Papas Épico", description: "300 gr de papas a la francesa, fondue de queso cheddar, tocineta y maíz.",
+            productType: "loaded french fries with cheddar fondue bacon and corn", price: 25000, bgColor: "#F6BD60",
+            floating: ["potato", "cheese", "bacon", "corn"],
+            options: [
+              { group: "Agrégale proteína", name: "Pollo crispy", extraPrice: 7000 },
+              { group: "Agrégale proteína", name: "Chuleta", extraPrice: 7000 },
+              { group: "Agrégale proteína", name: "Carne", extraPrice: 7000 },
+              { group: "Agrégale proteína", name: "Chorizo", extraPrice: 7000 },
+              { group: "Agrégale proteína", name: "Todas las proteínas", extraPrice: 40000 },
+            ],
+          },
+          {
+            name: "Nuggets Kids", description: "240 gr de papas a la francesa, 4 nuggets de pollo, jugo de néctar de fruta y huevito sorpresa.",
+            productType: "kids meal chicken nuggets with french fries", price: 25000, bgColor: "#4CC9F0",
+            floating: ["chicken", "potato"],
+          },
+          {
+            name: "Nuggets Épico", description: "240 gr de papas a la francesa y 4 nuggets de pollo.",
+            productType: "chicken nuggets with french fries", price: 20000, bgColor: "#F4A261",
+            floating: ["chicken", "potato"],
+          },
+          {
+            name: "Servicio de Papas", description: "Porción de papas a la francesa.",
+            productType: "portion of golden french fries", price: 12000, bgColor: "#E9A23B",
+            floating: ["potato"],
+          },
         ],
       },
       {
         name: "Bebidas",
         products: [
-          { name: "Refresco 1,5 L", description: "Coca-Cola, Pepsi o Frescolita.", productType: "soda bottle", price: 2.5, bgColor: "#9B2226", floating: ["ice"], options: [{ group: "Sabor", name: "Coca-Cola", required: true }, { group: "Sabor", name: "Pepsi", required: true }, { group: "Sabor", name: "Frescolita", required: true }], placeholder: true },
-          { name: "Malta", description: "Malta bien fría.", productType: "malt beverage bottle", price: 1, bgColor: "#3D2B1F", floating: ["ice"], placeholder: true },
+          {
+            name: "Refresco", description: "Refresco frío.", productType: "soda bottle", price: 4000, bgColor: "#9B2226", floating: ["ice"], placeholder: true, // PLACEHOLDER: precios no vienen en el menú
+            options: [
+              { group: "Tamaño", name: "Personal", required: true },
+              { group: "Tamaño", name: "1 litro", extraPrice: 3000, required: true }, // PLACEHOLDER
+              { group: "Tamaño", name: "2 litros", extraPrice: 6000, required: true }, // PLACEHOLDER
+            ],
+          },
+          { name: "Nestea", description: "Té frío Nestea.", productType: "iced tea bottle", price: 5000, bgColor: "#C68B59", floating: ["lemon", "ice"], placeholder: true }, // PLACEHOLDER: precio
+          {
+            name: "Jugo Natural", description: "Jugo natural en agua.", productType: "fresh fruit juice glass with lime slice", price: 12000, bgColor: "#E5383B",
+            floating: ["strawberry", "blackberry", "lemon", "mint", "ice"],
+            options: [
+              { group: "Sabor", name: "Mora", required: true },
+              { group: "Sabor", name: "Fresa", required: true },
+              { group: "Sabor", name: "Parchita", required: true },
+              { group: "Sabor", name: "Limonada", required: true },
+              { group: "Sabor", name: "Limonada con hierbabuena", required: true },
+            ],
+          },
+          {
+            name: "Jugo en Leche", description: "Batido de fruta natural en leche.", productType: "creamy fruit milkshake glass", price: 14000, bgColor: "#F28482",
+            floating: ["strawberry", "blackberry", "cream"],
+            options: [
+              { group: "Sabor", name: "Mora", required: true },
+              { group: "Sabor", name: "Fresa", required: true },
+            ],
+          },
+          { name: "Limonada de Coco", description: "Limonada cremosa de coco.", productType: "creamy coconut lemonade glass", price: 15000, bgColor: "#95D5B2", floating: ["coconut", "lemon", "ice"] },
+          { name: "Cerezada", description: "Bebida frapé de cereza.", productType: "frozen cherry slush drink glass", price: 15000, bgColor: "#9B2226", floating: ["cherry", "ice"] },
+          { name: "Frappuccino", description: "Café frapé cremoso.", productType: "iced coffee frappuccino with whipped cream", price: 10000, bgColor: "#6F4E37", floating: ["coffee", "cream", "ice"] },
+        ],
+      },
+      {
+        name: "Cócteles",
+        products: [
+          {
+            name: "Mojito", description: "Mojito preparado al momento.", productType: "mojito cocktail glass with lime and mint", price: 14000, bgColor: "#52B788",
+            floating: ["lemon", "mint", "ice"],
+            options: [
+              { group: "Sabor", name: "Clásico", required: true },
+              { group: "Sabor", name: "Mora", required: true },
+              { group: "Sabor", name: "Parchita", required: true },
+            ],
+          },
+          {
+            name: "Daiquirí", description: "Daiquirí frapé de fruta.", productType: "frozen fruit daiquiri cocktail glass", price: 14000, bgColor: "#E63946",
+            floating: ["strawberry", "passionfruit", "ice"],
+            options: [
+              { group: "Sabor", name: "Fresa", required: true },
+              { group: "Sabor", name: "Parchita", required: true },
+            ],
+          },
+          { name: "Piña Colada", description: "Piña, coco y frapé cremoso.", productType: "pina colada cocktail glass with pineapple wedge", price: 15000, bgColor: "#FFD60A", floating: ["pineapple", "coconut", "ice"] },
         ],
       },
     ],
@@ -525,15 +667,19 @@ export const SEED_BUSINESSES: SeedBusiness[] = [
   },
 ];
 
+export const SEED_BUSINESSES: SeedBusiness[] = RAW_BUSINESSES.map((b) =>
+  b.slug === "epico-burger" ? b : placeholderInCop(b),
+);
+
 /** Zonas de envío de La Grita. PLACEHOLDER: reemplazar con /materiales/zonas.md */
 export const SEED_ZONES: { name: string; deliveryFee: number; etaMinutes: number }[] = [
-  { name: "Centro", deliveryFee: 1, etaMinutes: 10 },
-  { name: "Los Cedros", deliveryFee: 1.5, etaMinutes: 15 },
-  { name: "El Mirador", deliveryFee: 1.5, etaMinutes: 15 },
-  { name: "San Antonio", deliveryFee: 2, etaMinutes: 20 },
-  { name: "La Laguna", deliveryFee: 2, etaMinutes: 20 },
-  { name: "Las Flores", deliveryFee: 2.5, etaMinutes: 25 },
-  { name: "Afueras (vía principal)", deliveryFee: 3.5, etaMinutes: 30 },
+  { name: "Centro", deliveryFee: 3000, etaMinutes: 10 },
+  { name: "Los Cedros", deliveryFee: 4000, etaMinutes: 15 },
+  { name: "El Mirador", deliveryFee: 4000, etaMinutes: 15 },
+  { name: "San Antonio", deliveryFee: 5000, etaMinutes: 20 },
+  { name: "La Laguna", deliveryFee: 5000, etaMinutes: 20 },
+  { name: "Las Flores", deliveryFee: 6000, etaMinutes: 25 },
+  { name: "Afueras (vía principal)", deliveryFee: 8000, etaMinutes: 30 },
 ];
 
 /** Repartidores de ejemplo. PLACEHOLDER: reemplazar con /materiales/repartidores.md */

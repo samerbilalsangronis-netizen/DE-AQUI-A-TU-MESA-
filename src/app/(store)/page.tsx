@@ -1,5 +1,9 @@
 import { BusinessCard } from "@/components/business/BusinessCard";
-import { StoreHeader } from "@/components/layout/StoreHeader";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { FloatingCartButton } from "@/components/cart/CartButton";
+import { HeroTopBar } from "@/components/hero/HeroTopBar";
+import { ProductHero } from "@/components/hero/ProductHero";
+import { showcaseSlides } from "@/components/hero/slides";
 import { BrandPhrase } from "@/components/ui/BrandPhrase";
 import { BUSINESS_CATEGORIES } from "@/config/businesses.seed";
 import { getBusinesses, getBusinessWithMenu, getZones } from "@/lib/data/catalog";
@@ -15,12 +19,29 @@ export default async function HomePage() {
     menus.find((m) => m?.slug === slug)?.categories.flatMap((c) => c.products).find((p) => p.is_featured);
   const openCount = businesses.filter((b) => b.is_open).length;
   const categories = [...new Set(businesses.map((b) => b.category))];
+  // Hero: primero los abiertos
+  const slides = showcaseSlides(
+    menus.filter((m): m is NonNullable<typeof m> => m !== null).sort((a, b) => Number(b.is_open) - Number(a.is_open)),
+  );
 
   return (
     <>
-      <StoreHeader />
+      <ProductHero
+        slides={slides}
+        autoplayMs={4000}
+        header={
+          <HeroTopBar
+            title="De Aquí a Tu Mesa"
+            subtitle="Delivery en La Grita"
+            links={[
+              { href: "#negocios", label: "Negocios" },
+              { href: "/login", label: "Soy aliado" },
+            ]}
+          />
+        }
+      />
       <main className="mx-auto max-w-6xl px-4">
-        <section className="py-8 md:py-14">
+        <section className="py-10 md:py-16">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-terracotta">La Grita · Táchira</p>
           <h1 className="display max-w-3xl text-[44px] text-cream md:text-[84px]">
             <BrandPhrase phrase="Lo mejor del pueblo, de aquí a tu mesa" highlight="tu mesa" />
@@ -44,8 +65,8 @@ export default async function HomePage() {
           })}
         </nav>
 
-        <section aria-labelledby="negocios" className="pb-12">
-          <h2 id="negocios" className="mb-4 text-2xl font-extrabold">Negocios aliados</h2>
+        <section aria-labelledby="negocios" id="negocios" className="scroll-mt-6 pb-12">
+          <h2 className="mb-4 text-2xl font-extrabold">Negocios aliados</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {businesses.map((b) => (
               <BusinessCard key={b.id} business={b} heroProduct={heroOf(b.slug)} minFee={minFee} />
@@ -53,6 +74,8 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
+      <CartDrawer />
+      <FloatingCartButton />
     </>
   );
 }

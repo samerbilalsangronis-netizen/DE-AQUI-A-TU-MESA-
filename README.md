@@ -72,7 +72,9 @@ negocios del seed (`src/config/businesses.seed.ts`) y los paneles piden configur
 | `npm run db:test` | Postgres temporal + migraciones + seed + 50 pruebas de RLS/RPC + prueba de concurrencia (necesita binarios de PostgreSQL 15+, no Docker) |
 | `npm run db:seed:sql` | Regenera `supabase/seed.sql` desde `src/config/businesses.seed.ts` |
 | `npm run db:seed:users` | Crea los usuarios de prueba en Supabase Auth |
-| `npm run prompts` | Regenera `materiales/negocios/<slug>/prompts-imagenes.md` |
+| `npm run prompts` | Regenera `materiales/negocios/<slug>/prompts-imagenes.md` (prompts para ChatGPT) |
+| `npm run images` | Copia las fotos de `/materiales/negocios/<slug>/productos/` a `public/products` (recorte de fondo + WebP) |
+| `npm run placeholders` | Copia los emojis Twemoji usados como imagen provisional |
 | `npm run db:types` | Genera tipos de Supabase (`supabase link` antes) |
 
 ## Estructura

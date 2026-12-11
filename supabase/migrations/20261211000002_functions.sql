@@ -366,7 +366,7 @@ begin
     left(nullif(trim(p_customer ->> 'address_reference'), ''), 300),
     v_zone.id, nullif(p_customer ->> 'lat', '')::double precision, nullif(p_customer ->> 'lng', '')::double precision,
     v_method, v_proof,
-    case when v_method in ('efectivo_usd', 'efectivo_bs') then nullif(p_payment ->> 'cash_change_for', '')::numeric end,
+    case when v_method in ('efectivo_cop', 'efectivo_usd', 'efectivo_bs') then nullif(p_payment ->> 'cash_change_for', '')::numeric end,
     v_subtotal, v_zone.delivery_fee, v_subtotal + v_zone.delivery_fee,
     left(nullif(trim(p_notes), ''), 500)
   )
@@ -749,8 +749,12 @@ begin
   select jsonb_build_object(
     'deliveries',      (select count(*) from d),
     'earned',          coalesce((select sum(driver_earning) from d), 0),
-    'cash_usd_to_remit', coalesce((select sum(total - coalesce(driver_earning, 0)) from d where payment_method = 'efectivo_usd'), 0),
-    'cash_bs_orders_usd', coalesce((select sum(total - coalesce(driver_earning, 0)) from d where payment_method = 'efectivo_bs'), 0),
+    -- Efectivo cobrado al cliente menos lo que gana el repartidor = lo que debe entregar
+    'cash_to_remit',   coalesce((select sum(total - coalesce(driver_earning, 0)) from d
+                                  where payment_method in ('efectivo_cop', 'efectivo_usd', 'efectivo_bs')), 0),
+    'cash_by_method',  coalesce((select jsonb_object_agg(payment_method, s) from (
+                                  select payment_method, sum(total - coalesce(driver_earning, 0)) as s from d
+                                   where payment_method in ('efectivo_cop', 'efectivo_usd', 'efectivo_bs') group by 1) c), '{}'::jsonb),
     'by_day', coalesce((select jsonb_agg(x order by x.day) from (
                  select (delivered_at at time zone 'America/Caracas')::date as day,
                         count(*)::int as deliveries, sum(driver_earning) as earned

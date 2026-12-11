@@ -7,7 +7,7 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 1. **Next.js 15.5 + Tailwind CSS v4.** `create-next-app@15` instala Tailwind v4: los tokens viven en `src/app/globals.css` (`@theme`), no en `tailwind.config`.
 2. **Modo demo sin Supabase.** Si faltan `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY`, la tienda lee el seed (`src/config/businesses.seed.ts`) con los mismos ids que `supabase/seed.sql`. Los paneles piden configurar Supabase.
 3. **Una sola fuente de verdad para el seed.** `businesses.seed.ts` genera `supabase/seed.sql` (`npm run db:seed:sql`) y los prompts de imágenes (`npm run prompts`). Los ids son determinísticos → el seed es idempotente.
-4. **Precios en USD**, con conversión opcional a Bs mediante `app_settings.bs_exchange_rate` (la fija el admin).
+4. ~~Precios en USD~~ → **Precios en pesos colombianos (COP)**, como el menú real de Épico (ver 22).
 5. **Los pedidos solo se crean y modifican por RPC** (`place_order`, `set_order_status`, `set_payment_verified`, `accept_order_as_driver`). Ningún negocio ni repartidor tiene `UPDATE` directo sobre `orders`; solo el admin. Así el RLS no depende de restringir columnas.
 6. **El total se calcula en el servidor** (`place_order`) a partir de precios y extras en la base de datos; el cliente solo envía ids y cantidades. Valida grupos obligatorios, máximos por grupo, negocio abierto, zona, pedido mínimo y comprobante.
 7. **Seguimiento de invitados con token.** `/pedido/[code]` usará `?t=<tracking_token>` (guardado también en el teléfono). El código `DAM-0427` es secuencial y adivinable; sin el token no se ve nada. Un cliente registrado puede verlo sin token.
@@ -23,5 +23,12 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 17. **Negocios 2–7 inventados** (pizza, árabe, postres, criolla, pollo, jugos) con contenido coherente para La Grita, todos `PLACEHOLDER`. Zonas y repartidores también de ejemplo.
 18. **Errores de BD con código** `DAM_<CODIGO>: mensaje` → `src/lib/errors.ts` los traduce para la UI.
 19. **Pruebas de BD sin Docker:** `npm run db:test` levanta un Postgres temporal con stubs mínimos de Supabase (auth/storage/roles) y ejecuta 50+ asserts de RLS/RPC, incluida una prueba real de concurrencia con 3 repartidores.
-20. **Formato de moneda manual** (`$6,50`) en lugar de `Intl` con `style: "currency"`, que según el dispositivo muestra "USD 6,50".
+20. **Formato de moneda manual** (`$40.000`) en lugar de `Intl` con `style: "currency"`, que según el dispositivo muestra "USD 6,50".
 21. **Tipos de dominio escritos a mano** (`src/types/domain.ts`); cuando exista el proyecto Supabase se pueden generar con `npm run db:types`.
+22. **Moneda COP.** El menú real de Épico viene en pesos colombianos (La Grita está en frontera). `app_settings.currency = 'COP'` y `exchange_rates` (jsonb) para mostrar equivalencias si hace falta. Nuevo método de pago `efectivo_cop`. Los 6 negocios de ejemplo se pasaron a COP a 4.000 por dólar, redondeado a 500.
+23. **El hero de cada negocio abre con sus destacados ordenados por precio** (la más cara primero: en Épico, la Chicago). Si no hay destacados, los 5 primeros.
+24. **Foto real oculta los ingredientes de caricatura.** Con foto real solo flotan los ingredientes que también tengan PNG real; mezclar foto y emoji se veía barato.
+25. **Recortes automáticos provisionales.** Las fotos del PDF del menú se recortaron con IA (`scripts/cutout-menu-photos.mjs`) para tener la app con fotos reales ya; tienen papas, llamas y la muesca del precio. Se reemplazan con las versiones de ChatGPT (`productos/<Nombre>.png` tiene prioridad). 7 recortes salieron mal y no se usan (Manhattan, Mini Burger, Promo Mini Box, Roma, Papas Épico, Nuggets).
+26. **Pipeline de imágenes:** `npm run images` lee `/materiales`, quita fondos sólidos (ChatGPT a veces no da transparencia, por eso se pide azul `#0033FF`), optimiza a WebP y genera `src/config/images.generated.ts`. Cuando exista el panel, esto se hará al subir la foto.
+27. **Prompts para ChatGPT en un solo chat por negocio:** un prompt maestro fija ángulo, luz y escala; luego "mejorar foto" (con la foto original adjunta) o "crear desde cero". El producto que abre el hero tiene una versión épica (capas en explosión). Escritos en inglés porque el modelo de imagen sigue mejor las instrucciones técnicas.
+28. **Checkout pendiente:** "Continuar" del carrito lleva a `/[slug]/pedido` (pantalla "en construcción") hasta la siguiente parte de la Fase 2.

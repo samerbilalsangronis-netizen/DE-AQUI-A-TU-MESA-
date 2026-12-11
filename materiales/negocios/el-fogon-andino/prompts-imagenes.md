@@ -1,170 +1,266 @@
 # Prompts de imágenes — El Fogón Andino
 
-> Generado automáticamente desde `src/config/businesses.seed.ts` (`npm run prompts`).
-> Copia cada bloque en ChatGPT (generación de imágenes). Guarda la imagen en
-> `materiales/negocios/el-fogon-andino/productos/` con el **nombre exacto del producto** (ej. `Pastelitos Andinos x3.png`).
+> Generado desde `src/config/businesses.seed.ts` con `npm run prompts` (no lo edites a mano).
+
+## Cómo usarlo
+
+1. Abre **un solo chat nuevo** en ChatGPT para todo el negocio y pega el **prompt maestro** (paso 0).
+2. Producto por producto: adjunta la foto original si dice 📷 y pega su bloque. Un producto por mensaje.
+3. Descarga el PNG y guárdalo en `materiales/negocios/el-fogon-andino/productos/` con el **nombre exacto** (ej. `Pizca Andina.png`).
+   Si salió con fondo azul #0033FF en vez de transparente, no pasa nada: `npm run images` lo recorta.
+4. Si una imagen sale distinta al resto (otro ángulo, otra luz), responde: *"Same angle, light and scale as the previous ones."*
 
 ---
 
-## 1. Fotos de producto
+## 0. Prompt maestro (pegar primero)
+
+```
+You are my food photographer and retoucher for "El Fogón Andino". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
+
+FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
+REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
+
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+
+CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
+Answer only with the image. Ready? I'll send the first product.
+```
+
+---
+
+## 1. ⚡ Hero épico — Pizca Andina
+
+Es el primer producto que se ve al entrar a El Fogón Andino. No hay foto: se crea desde la descripción.
+Guárdala como `Pizca Andina - epico.png` (la versión normal también se hace en la sección 2).
+
+```
+[Attach the original photo if there is one] EPIC HERO VERSION of "Pizca Andina" — the signature product that opens the website. Same recipe as the photo/description: Caldo de papa, huevo, leche, cilantro y queso. Con arepa.
+COMPOSITION — "ingredient burst": the product in the center while its ingredients (fresh cilantro sprig, fried egg, golden french fries, melted cheddar cheese slice) burst outward around it in slow motion, splashes and drops frozen mid-air (1/8000 s high-speed flash look).
+LIGHT: cinematic. Warm orange-gold rim light from behind and below (a subtle nod to fire and the grill, but NO flames, NO smoke in the image), soft cool fill from the front, deep contrast, every surface glistening.
+Ultra-realistic photography, medium format, f/11, everything tack sharp. Not illustrated, not 3D render, no text, no logos.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+---
+
+## 2. Fotos de producto
 
 ### Desayunos
 
-#### Pastelitos Andinos x3 ⭐
+#### Pastelitos Andinos x3 ⭐ — ✨ crear desde cero
 
-Fondo: `#C8553D` · Ingredientes flotantes: Queso, Ají picante
-
-```
-Professional food product photo of "Pastelitos Andinos x3": Masa de trigo crujiente rellena de carne, pollo o queso con arroz.
-Hero shot, the andean fried pastries pastelitos centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid terracotta background (#C8553D) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Arepa de Trigo Rellena ⭐
-
-Fondo: `#DDA15E` · Ingredientes flotantes: Queso, Jamón
+Fondo en la app: `#C8553D` · Ingredientes flotantes: Queso, Ají picante
 
 ```
-Professional food product photo of "Arepa de Trigo Rellena": Arepa andina de trigo con queso, jamón y mantequilla.
-Hero shot, the andean wheat arepa sandwich centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid caramel background (#DDA15E) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Pastelitos Andinos x3", a andean fried pastries pastelitos: Masa de trigo crujiente rellena de carne, pollo o queso con arroz.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the andean fried pastries pastelitos seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
-#### Pizca Andina ⭐
+#### Arepa de Trigo Rellena ⭐ — ✨ crear desde cero
 
-Fondo: `#588157` · Ingredientes flotantes: Cilantro, Huevo, Papa, Queso
+Fondo en la app: `#DDA15E` · Ingredientes flotantes: Queso, Jamón
 
 ```
-Professional food product photo of "Pizca Andina": Caldo de papa, huevo, leche, cilantro y queso. Con arepa.
-Hero shot, the andean potato soup with egg centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid olive green background (#588157) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Arepa de Trigo Rellena", a andean wheat arepa sandwich: Arepa andina de trigo con queso, jamón y mantequilla.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the andean wheat arepa sandwich seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Pizca Andina ⭐ — ✨ crear desde cero
+
+Fondo en la app: `#588157` · Ingredientes flotantes: Cilantro, Huevo, Papa, Queso
+
+```
+Ultra-realistic commercial food photo of "Pizca Andina", a andean potato soup with egg: Caldo de papa, huevo, leche, cilantro y queso. Con arepa.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the andean potato soup with egg seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ### Almuerzos
 
-#### Pabellón Criollo
+#### Pabellón Criollo — ✨ crear desde cero
 
-Fondo: `#9C6644` · Ingredientes flotantes: Pimentón, Cebolla
-
-```
-Professional food product photo of "Pabellón Criollo": Carne mechada, caraotas, arroz y tajadas.
-Hero shot, the venezuelan pabellon criollo plate centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid terracotta background (#9C6644) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Mute Tachirense
-
-Fondo: `#BC6C25` · Ingredientes flotantes: Maíz, Papa, Cilantro
+Fondo en la app: `#9C6644` · Ingredientes flotantes: Pimentón, Cebolla
 
 ```
-Professional food product photo of "Mute Tachirense": Sopa espesa de maíz pelado, carne y verduras.
-Hero shot, the hearty corn and meat soup centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid terracotta background (#BC6C25) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Pabellón Criollo", a venezuelan pabellon criollo plate: Carne mechada, caraotas, arroz y tajadas.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the venezuelan pabellon criollo plate seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Mute Tachirense — ✨ crear desde cero
+
+Fondo en la app: `#BC6C25` · Ingredientes flotantes: Maíz, Papa, Cilantro
+
+```
+Ultra-realistic commercial food photo of "Mute Tachirense", a hearty corn and meat soup: Sopa espesa de maíz pelado, carne y verduras.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the hearty corn and meat soup seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ### Bebidas
 
-#### Chicha Andina
+#### Chicha Andina — ✨ crear desde cero
 
-Fondo: `#EDE0D4` · Ingredientes flotantes: Canela, Hielo
-
-```
-Professional food product photo of "Chicha Andina": Bebida tradicional de arroz fermentado, dulce y cremosa.
-Hero shot, the chicha rice drink glass centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid cream background (#EDE0D4) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Café Negro
-
-Fondo: `#3D2B1F` · Ingredientes flotantes: Café
+Fondo en la app: `#EDE0D4` · Ingredientes flotantes: Canela, Hielo
 
 ```
-Professional food product photo of "Café Negro": Guayoyo o negrito, recién colado.
-Hero shot, the black coffee cup centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid dark brown background (#3D2B1F) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Chicha Andina", a chicha rice drink glass: Bebida tradicional de arroz fermentado, dulce y cremosa.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the chicha rice drink glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Café Negro — ✨ crear desde cero
+
+Fondo en la app: `#3D2B1F` · Ingredientes flotantes: Café
+
+```
+Ultra-realistic commercial food photo of "Café Negro", a black coffee cup: Guayoyo o negrito, recién colado.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the black coffee cup seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ---
 
-## 2. Ingredientes flotantes (PNG individuales)
+## 3. Ingredientes flotantes (PNG individuales)
 
 Guárdalos en `materiales/negocios/el-fogon-andino/productos/ingredientes/` con el nombre en español (ej. `Lechuga.png`).
 
 #### Queso
 
 ```
-Single melted cheddar cheese slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single melted cheddar cheese slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Ají picante
 
 ```
-Single red chili pepper piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single red chili pepper, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Jamón
 
 ```
-Single folded ham slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single folded ham slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Cilantro
 
 ```
-Single fresh cilantro sprig piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fresh cilantro sprig, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Huevo
 
 ```
-Single fried egg piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fried egg, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Papa
 
 ```
-Single golden french fries piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single golden french fries, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Pimentón
 
 ```
-Single red bell pepper slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single red bell pepper slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Cebolla
 
 ```
-Single red onion ring piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single red onion ring, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Maíz
 
 ```
-Single sweet corn kernels piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single sweet corn kernels, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Canela
 
 ```
-Single cinnamon stick piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single cinnamon stick, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Hielo
 
 ```
-Single ice cube piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single ice cube, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Café
 
 ```
-Single roasted coffee beans piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single roasted coffee beans, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```

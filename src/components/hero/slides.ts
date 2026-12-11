@@ -1,0 +1,76 @@
+import { BUSINESS_CATEGORIES, type BusinessCategory } from "@/config/businesses.seed";
+import { productEmoji } from "@/config/productVisuals";
+import { contrastRatio, readableOn } from "@/lib/colors";
+import type { BusinessWithMenu, Product, ProductOption } from "@/types/domain";
+import type { HeroSlide } from "./ProductHero";
+
+type FullProduct = Product & { options: ProductOption[] };
+
+/** Color del botón: el acento del negocio si se lee bien sobre el fondo, si no, contraste automático. */
+export function ctaColor(bg: string, candidates: string[]): string {
+  return candidates.find((c) => contrastRatio(c, bg) >= 2.4) ?? readableOn(bg);
+}
+
+/** Productos del hero: los destacados, o los primeros 5 si hay menos de 2. */
+export function heroProducts(b: BusinessWithMenu): { product: FullProduct; category: string }[] {
+  const all = b.categories.flatMap((c) => c.products.map((product) => ({ product, category: c.name })));
+  // Los destacados, del más "top" (más caro) al más sencillo: el hero abre con el plato estrella
+  const featured = all.filter((x) => x.product.is_featured).sort((a, b) => b.product.price - a.product.price);
+  return (featured.length >= 2 ? featured : all).slice(0, 8);
+}
+
+export function productSlides(b: BusinessWithMenu): HeroSlide[] {
+  const list = heroProducts(b);
+  return list.map(({ product: p, category }, i) => {
+    const extras = p.options.filter((o) => o.extra_price > 0).map((o) => o.name);
+    return {
+      id: p.id,
+      eyebrow: `${category} · ${String(i + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`,
+      title: p.name,
+      subtitle: p.description,
+      description: null,
+      price: p.price,
+      bg: p.bg_color,
+      accent: ctaColor(p.bg_color, [b.theme.accent, b.theme.primary, b.theme.secondary]),
+      watermark: p.name.replace(/^(la|el|los|las)\s+/i, ""),
+      emoji: productEmoji(p.product_type),
+      imageUrl: p.image_cutout_url,
+      floating: p.floating_elements,
+      details: p.floating_elements.length ? { heading: "Lleva", items: p.floating_elements.map((f) => f.label) } : undefined,
+      chips: extras.slice(0, 4),
+      ctaLabel: "Añadir al pedido",
+      available: p.is_available,
+    };
+  });
+}
+
+/** Hero del inicio: lo más vendido de cada negocio, con su frase de marca. */
+export function showcaseSlides(businesses: BusinessWithMenu[]): HeroSlide[] {
+  return businesses
+    .map((b) => {
+      const [top, ...rest] = heroProducts(b);
+      if (!top) return null;
+      const p = top.product;
+      const cat = BUSINESS_CATEGORIES[b.category as BusinessCategory];
+      return {
+        id: `${b.id}-${p.id}`,
+        badge: b.is_open ? "● Abierto" : "Cerrado",
+        eyebrow: `${b.name} · ${cat?.label ?? b.category}`,
+        title: p.name,
+        subtitle: b.brand_phrase,
+        highlight: b.brand_highlight,
+        description: p.description,
+        price: p.price,
+        bg: p.bg_color,
+        accent: ctaColor(p.bg_color, [b.theme.accent, b.theme.secondary, b.theme.primary]),
+        watermark: b.name,
+        emoji: productEmoji(p.product_type),
+        imageUrl: p.image_cutout_url,
+        floating: p.floating_elements,
+        details: rest.length ? { heading: "Lo más pedido", items: rest.slice(0, 5).map((r) => r.product.name) } : undefined,
+        ctaLabel: `Pedir en ${b.name}`,
+        href: `/${b.slug}`,
+      } satisfies HeroSlide;
+    })
+    .filter((s): s is NonNullable<typeof s> => s !== null);
+}

@@ -4,7 +4,7 @@ import { BUSINESS_CATEGORIES, type BusinessCategory } from "@/config/businesses.
 import { themeStyle } from "@/components/theme/BusinessTheme";
 import { ProductPlaceholder } from "@/components/product/ProductPlaceholder";
 import { withAlpha } from "@/lib/colors";
-import { formatUSD } from "@/lib/format";
+import { formatPrice } from "@/lib/format";
 import type { Business, Product } from "@/types/domain";
 
 /** Tarjeta de negocio (versión base de la Fase 1; en la Fase 2 gana shared-element y hover animado). */
@@ -62,7 +62,7 @@ export function BusinessCard({
         <span className="flex items-center gap-1">
           <Clock className="h-3.5 w-3.5" /> {business.avg_prep_minutes + 10}–{business.avg_prep_minutes + 25} min
         </span>
-        <span>Envío desde {formatUSD(minFee)}</span>
+        <span>Envío desde {formatPrice(minFee)}</span>
       </div>
     </Link>
   );

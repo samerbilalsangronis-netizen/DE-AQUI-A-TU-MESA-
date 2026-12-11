@@ -1,0 +1,3 @@
+Ilustraciones provisionales: Twemoji (https://github.com/jdecked/twemoji)
+© Twitter, Inc. y colaboradores — CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Se reemplazan por las fotos reales de cada producto.

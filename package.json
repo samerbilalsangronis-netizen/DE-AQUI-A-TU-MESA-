@@ -12,7 +12,9 @@
     "db:seed:users": "tsx --env-file=.env.local scripts/seed-users.ts",
     "db:types": "supabase gen types typescript --linked > src/types/database.ts",
     "db:test": "bash supabase/tests/local/run.sh",
-    "prompts": "tsx scripts/generate-image-prompts.ts"
+    "prompts": "tsx scripts/generate-image-prompts.ts",
+    "placeholders": "tsx scripts/copy-emoji-placeholders.ts",
+    "images": "tsx scripts/sync-images.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -37,6 +39,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

@@ -1,132 +1,216 @@
 # Prompts de imágenes — Pollos La Montaña
 
-> Generado automáticamente desde `src/config/businesses.seed.ts` (`npm run prompts`).
-> Copia cada bloque en ChatGPT (generación de imágenes). Guarda la imagen en
-> `materiales/negocios/pollos-la-montana/productos/` con el **nombre exacto del producto** (ej. `Pollo Entero.png`).
+> Generado desde `src/config/businesses.seed.ts` con `npm run prompts` (no lo edites a mano).
+
+## Cómo usarlo
+
+1. Abre **un solo chat nuevo** en ChatGPT para todo el negocio y pega el **prompt maestro** (paso 0).
+2. Producto por producto: adjunta la foto original si dice 📷 y pega su bloque. Un producto por mensaje.
+3. Descarga el PNG y guárdalo en `materiales/negocios/pollos-la-montana/productos/` con el **nombre exacto** (ej. `Combo Familiar.png`).
+   Si salió con fondo azul #0033FF en vez de transparente, no pasa nada: `npm run images` lo recorta.
+4. Si una imagen sale distinta al resto (otro ángulo, otra luz), responde: *"Same angle, light and scale as the previous ones."*
 
 ---
 
-## 1. Fotos de producto
+## 0. Prompt maestro (pegar primero)
+
+```
+You are my food photographer and retoucher for "Pollos La Montaña". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
+
+FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
+REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
+
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+
+CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
+Answer only with the image. Ready? I'll send the first product.
+```
+
+---
+
+## 1. ⚡ Hero épico — Combo Familiar
+
+Es el primer producto que se ve al entrar a Pollos La Montaña. No hay foto: se crea desde la descripción.
+Guárdala como `Combo Familiar - epico.png` (la versión normal también se hace en la sección 2).
+
+```
+[Attach the original photo if there is one] EPIC HERO VERSION of "Combo Familiar" — the signature product that opens the website. Same recipe as the photo/description: Pollo entero, yuca, ensalada, 4 hallaquitas y refresco 1,5 L.
+COMPOSITION — "ingredient burst": the product in the center while its ingredients (roasted chicken drumstick, fried cassava stick, fresh green lettuce leaf, fresh tomato slice) burst outward around it in slow motion, splashes and drops frozen mid-air (1/8000 s high-speed flash look).
+LIGHT: cinematic. Warm orange-gold rim light from behind and below (a subtle nod to fire and the grill, but NO flames, NO smoke in the image), soft cool fill from the front, deep contrast, every surface glistening.
+Ultra-realistic photography, medium format, f/11, everything tack sharp. Not illustrated, not 3D render, no text, no logos.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+---
+
+## 2. Fotos de producto
 
 ### Pollos
 
-#### Pollo Entero ⭐
+#### Pollo Entero ⭐ — ✨ crear desde cero
 
-Fondo: `#E85D04` · Ingredientes flotantes: Pollo, Yuca, Lechuga
-
-```
-Professional food product photo of "Pollo Entero": Pollo entero en brasa con 2 contornos.
-Hero shot, the whole roasted chicken centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid burnt orange background (#E85D04) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Medio Pollo ⭐
-
-Fondo: `#DC2F02` · Ingredientes flotantes: Pollo, Yuca
+Fondo en la app: `#E85D04` · Ingredientes flotantes: Pollo, Yuca, Lechuga
 
 ```
-Professional food product photo of "Medio Pollo": Medio pollo en brasa con 1 contorno.
-Hero shot, the half roasted chicken centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid crimson red background (#DC2F02) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Pollo Entero", a whole roasted chicken: Pollo entero en brasa con 2 contornos.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the whole roasted chicken seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
-#### Cuarto de Pollo
+#### Medio Pollo ⭐ — ✨ crear desde cero
 
-Fondo: `#F48C06` · Ingredientes flotantes: Pollo
-
-```
-Professional food product photo of "Cuarto de Pollo": Cuarto de pollo con hallaquita.
-Hero shot, the quarter roasted chicken centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid orange background (#F48C06) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Combo Familiar ⭐
-
-Fondo: `#FFBA08` · Ingredientes flotantes: Pollo, Yuca, Lechuga, Tomate
+Fondo en la app: `#DC2F02` · Ingredientes flotantes: Pollo, Yuca
 
 ```
-Professional food product photo of "Combo Familiar": Pollo entero, yuca, ensalada, 4 hallaquitas y refresco 1,5 L.
-Hero shot, the family roasted chicken meal centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid golden yellow background (#FFBA08) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Medio Pollo", a half roasted chicken: Medio pollo en brasa con 1 contorno.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the half roasted chicken seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Cuarto de Pollo — ✨ crear desde cero
+
+Fondo en la app: `#F48C06` · Ingredientes flotantes: Pollo
+
+```
+Ultra-realistic commercial food photo of "Cuarto de Pollo", a quarter roasted chicken: Cuarto de pollo con hallaquita.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the quarter roasted chicken seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Combo Familiar ⭐ — ✨ crear desde cero
+
+Fondo en la app: `#FFBA08` · Ingredientes flotantes: Pollo, Yuca, Lechuga, Tomate
+
+```
+Ultra-realistic commercial food photo of "Combo Familiar", a family roasted chicken meal: Pollo entero, yuca, ensalada, 4 hallaquitas y refresco 1,5 L.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the family roasted chicken meal seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ### Contornos
 
-#### Yuca Frita
+#### Yuca Frita — ✨ crear desde cero
 
-Fondo: `#E9C46A` · Ingredientes flotantes: Yuca, Aguacate
-
-```
-Professional food product photo of "Yuca Frita": Porción de yuca frita con guasacaca.
-Hero shot, the fried cassava sticks centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid warm peach background (#E9C46A) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Ensalada Rallada
-
-Fondo: `#90BE6D` · Ingredientes flotantes: Lechuga
+Fondo en la app: `#E9C46A` · Ingredientes flotantes: Yuca, Aguacate
 
 ```
-Professional food product photo of "Ensalada Rallada": Repollo, zanahoria y aderezo de la casa.
-Hero shot, the coleslaw salad bowl centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid olive green background (#90BE6D) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Yuca Frita", a fried cassava sticks: Porción de yuca frita con guasacaca.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the fried cassava sticks seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
-#### Hallaquitas x2
+#### Ensalada Rallada — ✨ crear desde cero
 
-Fondo: `#F4D35E` · Ingredientes flotantes: Maíz
+Fondo en la app: `#90BE6D` · Ingredientes flotantes: Lechuga
 
 ```
-Professional food product photo of "Hallaquitas x2": Bollitos de maíz tiernos.
-Hero shot, the corn dough rolls centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid warm peach background (#F4D35E) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Ensalada Rallada", a coleslaw salad bowl: Repollo, zanahoria y aderezo de la casa.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the coleslaw salad bowl seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Hallaquitas x2 — ✨ crear desde cero
+
+Fondo en la app: `#F4D35E` · Ingredientes flotantes: Maíz
+
+```
+Ultra-realistic commercial food photo of "Hallaquitas x2", a corn dough rolls: Bollitos de maíz tiernos.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the corn dough rolls seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ---
 
-## 2. Ingredientes flotantes (PNG individuales)
+## 3. Ingredientes flotantes (PNG individuales)
 
 Guárdalos en `materiales/negocios/pollos-la-montana/productos/ingredientes/` con el nombre en español (ej. `Lechuga.png`).
 
 #### Pollo
 
 ```
-Single roasted chicken drumstick piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single roasted chicken drumstick, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Yuca
 
 ```
-Single fried cassava stick piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fried cassava stick, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Lechuga
 
 ```
-Single fresh green lettuce leaf piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fresh green lettuce leaf, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Tomate
 
 ```
-Single fresh tomato slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fresh tomato slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Aguacate
 
 ```
-Single half avocado with pit piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single half avocado with pit, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Maíz
 
 ```
-Single sweet corn kernels piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single sweet corn kernels, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```

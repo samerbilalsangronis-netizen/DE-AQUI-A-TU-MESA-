@@ -1,6 +1,6 @@
 # Materiales pendientes
 
-> Revisión: **Fase 1** (11/12/2026). La carpeta `/materiales` no existía: se creó con plantillas
+> Revisión: **Fase 2, Épico** (11/12/2026). Antes: Fase 1. La carpeta `/materiales` no existía: se creó con plantillas
 > (`info.md` por negocio, `zonas.md`, `repartidores.md`). Todo lo que falta está marcado con
 > `// PLACEHOLDER` en `src/config/businesses.seed.ts`.
 
@@ -10,7 +10,7 @@
 |---|---|
 | Logo "De Aquí a Tu Mesa" (`plataforma/logo.png` / SVG) | ❌ (se usa un logo SVG provisional) |
 | Ícono cuadrado de la app (`plataforma/logo-icono.png`) | ❌ (ícono SVG provisional) |
-| Referencias visuales | ❌ (se siguió la descripción del brief) |
+| Referencias visuales | ✅ video de transiciones (`plataforma/referencias/`) |
 | Zonas y tarifas (`zonas.md`) | ❌ (7 zonas de ejemplo) |
 | Repartidores (`repartidores.md`) | ❌ (3 de ejemplo) |
 
@@ -18,7 +18,7 @@
 
 | Negocio | Nombre | Colores | Frase | Logo | Menú | Precios | Datos de pago | Fotos | Teléfono / dirección / horario |
 |---|---|---|---|---|---|---|---|---|---|
-| Épico Burger | ✅ | ✅ (principal) | ✅ | ❌ | ⚠️ 2 productos del brief, resto inventado | ❌ | ❌ | ❌ | ❌ |
+| Épico Burger | ✅ | ✅ (principal) | ✅ | ❌ (falta PNG) | ✅ del PDF (30 productos) | ✅ COP, salvo Refresco y Nestea | ❌ | ⚠️ 12 recortes automáticos; faltan las de ChatGPT | ❌ |
 | Nonna Pizza *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Al Medina *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Dulce Páramo *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -32,11 +32,12 @@ en `/materiales/negocios/<slug>/` y lo cargo yo).
 
 ## Prompts de imágenes
 
+✅ Épico: prompt maestro + "mejorar foto" para los 19 productos con foto + "crear desde cero" para bebidas, cócteles y papas, y **`epico-burger/CHICAGO-HERO-EPICO.md`** para el hero.
 ✅ Generados para los 7 negocios en `materiales/negocios/<slug>/prompts-imagenes.md`
 (se regeneran con `npm run prompts` cada vez que cambie el menú).
 
 ## Próximo paso sugerido
 
-1. Completa `materiales/negocios/epico-burger/info.md` y deja su menú (`menu.jpg`/`pdf`/`txt`).
+1. Épico: genera las fotos con ChatGPT (empieza por la Chicago), y completa en `info.md` teléfono, dirección, horario, datos de pago, precios de Refresco/Nestea y el logo en PNG.
 2. Repite con los otros negocios reales.
 3. Completa `zonas.md` con los sectores reales de La Grita y sus tarifas.

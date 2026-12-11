@@ -1,145 +1,233 @@
 # Prompts de imágenes — Fresca Vida
 
-> Generado automáticamente desde `src/config/businesses.seed.ts` (`npm run prompts`).
-> Copia cada bloque en ChatGPT (generación de imágenes). Guarda la imagen en
-> `materiales/negocios/fresca-vida/productos/` con el **nombre exacto del producto** (ej. `Jugo de Fresa.png`).
+> Generado desde `src/config/businesses.seed.ts` con `npm run prompts` (no lo edites a mano).
+
+## Cómo usarlo
+
+1. Abre **un solo chat nuevo** en ChatGPT para todo el negocio y pega el **prompt maestro** (paso 0).
+2. Producto por producto: adjunta la foto original si dice 📷 y pega su bloque. Un producto por mensaje.
+3. Descarga el PNG y guárdalo en `materiales/negocios/fresca-vida/productos/` con el **nombre exacto** (ej. `Batido de Mora.png`).
+   Si salió con fondo azul #0033FF en vez de transparente, no pasa nada: `npm run images` lo recorta.
+4. Si una imagen sale distinta al resto (otro ángulo, otra luz), responde: *"Same angle, light and scale as the previous ones."*
 
 ---
 
-## 1. Fotos de producto
+## 0. Prompt maestro (pegar primero)
+
+```
+You are my food photographer and retoucher for "Fresca Vida". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
+
+FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
+REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
+
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+
+CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
+Answer only with the image. Ready? I'll send the first product.
+```
+
+---
+
+## 1. ⚡ Hero épico — Batido de Mora
+
+Es el primer producto que se ve al entrar a Fresca Vida. No hay foto: se crea desde la descripción.
+Guárdala como `Batido de Mora - epico.png` (la versión normal también se hace en la sección 2).
+
+```
+[Attach the original photo if there is one] EPIC HERO VERSION of "Batido de Mora" — the signature product that opens the website. Same recipe as the photo/description: Mora andina, leche y un toque de vainilla.
+COMPOSITION — "ingredient burst": the product in the center while its ingredients (fresh blackberry, dollop of whipped cream, ice cube) burst outward around it in slow motion, splashes and drops frozen mid-air (1/8000 s high-speed flash look).
+LIGHT: cinematic. Warm orange-gold rim light from behind and below (a subtle nod to fire and the grill, but NO flames, NO smoke in the image), soft cool fill from the front, deep contrast, every surface glistening.
+Ultra-realistic photography, medium format, f/11, everything tack sharp. Not illustrated, not 3D render, no text, no logos.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+---
+
+## 2. Fotos de producto
 
 ### Jugos y batidos
 
-#### Jugo de Fresa ⭐
+#### Jugo de Fresa ⭐ — ✨ crear desde cero
 
-Fondo: `#E5383B` · Ingredientes flotantes: Fresa, Hielo, Hierbabuena
-
-```
-Professional food product photo of "Jugo de Fresa": Fresas de la zona licuadas al momento.
-Hero shot, the strawberry juice glass centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid tomato red background (#E5383B) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Batido de Mora ⭐
-
-Fondo: `#5A189A` · Ingredientes flotantes: Mora, Crema, Hielo
+Fondo en la app: `#E5383B` · Ingredientes flotantes: Fresa, Hielo, Hierbabuena
 
 ```
-Professional food product photo of "Batido de Mora": Mora andina, leche y un toque de vainilla.
-Hero shot, the blackberry smoothie glass centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid deep purple background (#5A189A) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Jugo de Fresa", a strawberry juice glass: Fresas de la zona licuadas al momento.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the strawberry juice glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
-#### Merengada de Fresa
+#### Batido de Mora ⭐ — ✨ crear desde cero
 
-Fondo: `#F28482` · Ingredientes flotantes: Fresa, Crema
-
-```
-Professional food product photo of "Merengada de Fresa": Fresa, leche y helado de vainilla.
-Hero shot, the strawberry milkshake centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid salmon pink background (#F28482) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Limonada Frapé
-
-Fondo: `#FFD60A` · Ingredientes flotantes: Limón, Hierbabuena, Hielo
+Fondo en la app: `#5A189A` · Ingredientes flotantes: Mora, Crema, Hielo
 
 ```
-Professional food product photo of "Limonada Frapé": Limón, hielo frapé y hierbabuena.
-Hero shot, the frozen lemonade glass centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid lemon yellow background (#FFD60A) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Batido de Mora", a blackberry smoothie glass: Mora andina, leche y un toque de vainilla.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the blackberry smoothie glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
-#### Jugo Verde Detox ⭐
+#### Merengada de Fresa — ✨ crear desde cero
 
-Fondo: `#43AA8B` · Ingredientes flotantes: Espinaca, Piña, Pepino, Limón
+Fondo en la app: `#F28482` · Ingredientes flotantes: Fresa, Crema
 
 ```
-Professional food product photo of "Jugo Verde Detox": Espinaca, piña, pepino y limón.
-Hero shot, the green detox juice glass centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid green background (#43AA8B) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Merengada de Fresa", a strawberry milkshake: Fresa, leche y helado de vainilla.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the strawberry milkshake seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Limonada Frapé — ✨ crear desde cero
+
+Fondo en la app: `#FFD60A` · Ingredientes flotantes: Limón, Hierbabuena, Hielo
+
+```
+Ultra-realistic commercial food photo of "Limonada Frapé", a frozen lemonade glass: Limón, hielo frapé y hierbabuena.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the frozen lemonade glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Jugo Verde Detox ⭐ — ✨ crear desde cero
+
+Fondo en la app: `#43AA8B` · Ingredientes flotantes: Espinaca, Piña, Pepino, Limón
+
+```
+Ultra-realistic commercial food photo of "Jugo Verde Detox", a green detox juice glass: Espinaca, piña, pepino y limón.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the green detox juice glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ### Bowls
 
-#### Bowl de Frutas
+#### Bowl de Frutas — ✨ crear desde cero
 
-Fondo: `#F9844A` · Ingredientes flotantes: Fresa, Cambur, Piña, Mora
+Fondo en la app: `#F9844A` · Ingredientes flotantes: Fresa, Cambur, Piña, Mora
 
 ```
-Professional food product photo of "Bowl de Frutas": Fresa, cambur, piña, mora, granola y miel.
-Hero shot, the fruit bowl with granola centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid salmon pink background (#F9844A) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Bowl de Frutas", a fruit bowl with granola: Fresa, cambur, piña, mora, granola y miel.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the fruit bowl with granola seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ---
 
-## 2. Ingredientes flotantes (PNG individuales)
+## 3. Ingredientes flotantes (PNG individuales)
 
 Guárdalos en `materiales/negocios/fresca-vida/productos/ingredientes/` con el nombre en español (ej. `Lechuga.png`).
 
 #### Fresa
 
 ```
-Single fresh strawberry piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fresh strawberry, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Hielo
 
 ```
-Single ice cube piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single ice cube, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Hierbabuena
 
 ```
-Single fresh mint leaves piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fresh mint leaves, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Mora
 
 ```
-Single fresh blackberry piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fresh blackberry, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Crema
 
 ```
-Single dollop of whipped cream piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single dollop of whipped cream, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Limón
 
 ```
-Single lemon slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single lemon slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Espinaca
 
 ```
-Single fresh spinach leaf piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single fresh spinach leaf, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Piña
 
 ```
-Single pineapple chunk piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single pineapple chunk, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Pepino
 
 ```
-Single cucumber slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single cucumber slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Cambur
 
 ```
-Single banana slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single banana slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```

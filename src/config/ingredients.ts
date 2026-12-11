@@ -53,6 +53,14 @@ export const INGREDIENTS = {
   bread: { label: "Pan", en: "toasted sesame bun half", emoji: "🍞", color: "#DDA15E" },
   sesame: { label: "Ajonjolí", en: "sesame seeds", emoji: "⚪", color: "#F5EBE0" },
   pepper: { label: "Pimentón", en: "red bell pepper slice", emoji: "🫑", color: "#E63946" },
+  plantain: { label: "Platanito", en: "crispy fried green plantain chips", emoji: "🍌", color: "#E9C46A" },
+  sausage: { label: "Chorizo", en: "grilled chorizo sausage", emoji: "🌭", color: "#9B2226" },
+  parsley: { label: "Chimichurri", en: "fresh parsley and chimichurri sprig", emoji: "🌿", color: "#40916C" },
+  beef: { label: "Carne", en: "juicy grilled beef patty", emoji: "🥩", color: "#7F4F24" },
+  sauce: { label: "Salsa de la casa", en: "drop of creamy white sauce", emoji: "🥛", color: "#FFF8E7" },
+  coconut: { label: "Coco", en: "half coconut", emoji: "🥥", color: "#F5EBE0" },
+  cherry: { label: "Cereza", en: "pair of red cherries", emoji: "🍒", color: "#9B2226" },
+  passionfruit: { label: "Parchita", en: "halved passion fruit", emoji: "🥭", color: "#FFC300" },
 } as const satisfies Record<string, IngredientDef>;
 
 export type IngredientKey = keyof typeof INGREDIENTS;

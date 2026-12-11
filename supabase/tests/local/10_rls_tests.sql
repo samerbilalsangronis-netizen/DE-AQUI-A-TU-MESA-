@@ -61,9 +61,9 @@ select t_assert((select role from profiles where id = '00000000-0000-4000-8000-0
 insert into t_vars values
   ('epico', (select id::text from businesses where slug = 'epico-burger')),
   ('zone_centro', (select id::text from zones where name = 'Centro')),
-  ('p_epica', (select id::text from products where slug = 'la-epica')),
-  ('o_doble', (select o.id::text from product_options o join products p on p.id = o.product_id where p.slug = 'la-epica' and o.name = 'Doble carne')),
-  ('p_crujiente', (select id::text from products where slug = 'la-crujiente'));
+  ('p_epica', (select id::text from products where slug = 'nueva-york')),
+  ('o_doble', (select o.id::text from product_options o join products p on p.id = o.product_id where p.slug = 'nueva-york' and o.name = 'Tocineta')),
+  ('p_crujiente', (select id::text from products where slug = 'chicago'));
 
 -- -----------------------------------------------------------------------------
 -- 1. Cliente invitado (anon) crea un pedido
@@ -78,13 +78,13 @@ insert into t_vars
 select 'order1', (place_order(
   (select v::uuid from t_vars where k = 'epico'),
   jsonb_build_object('name', 'María', 'phone', '0414-1234567', 'address', 'Calle 1 #2', 'zone_id', (select v from t_vars where k = 'zone_centro')),
-  '{"method":"efectivo_usd","cash_change_for":20}',
+  '{"method":"efectivo_cop","cash_change_for":100000}',
   jsonb_build_array(jsonb_build_object('product_id', (select v from t_vars where k = 'p_epica'), 'quantity', 2,
                                        'option_ids', jsonb_build_array((select v from t_vars where k = 'o_doble'))))
 ))::text;
 
-select t_assert(((select v::jsonb from t_vars where k = 'order1') ->> 'total')::numeric = 19.00,
-                'place_order: total calculado en servidor (2 × (6,5 + 2,5) + 1 envío = 19)');
+select t_assert(((select v::jsonb from t_vars where k = 'order1') ->> 'total')::numeric = 89000,
+                'place_order: total calculado en servidor (2 × (38.000 + 5.000 tocineta) + 3.000 envío = 89.000)');
 select t_assert(((select v::jsonb from t_vars where k = 'order1') ->> 'code') ~ '^DAM-\d{4,}$', 'place_order: código DAM-XXXX');
 
 select t_expect_error($$
@@ -166,7 +166,7 @@ select t_assert((select avg_prep_minutes from businesses where slug = 'epico-bur
 select t_expect_error($$ update businesses set slug = 'hack' where slug = 'epico-burger' $$, 'DAM_FORBIDDEN', 'dueño: no puede cambiar el slug');
 select t_expect_error($$ update profiles set role = 'admin' where id = auth.uid() $$, 'DAM_FORBIDDEN', 'dueño: no puede subirse a admin');
 update orders set total = 0;
-select t_assert((select total from orders limit 1) = 19, 'dueño: no puede actualizar pedidos directamente (solo vía RPC)');
+select t_assert((select total from orders limit 1) = 89000, 'dueño: no puede actualizar pedidos directamente (solo vía RPC)');
 reset role;
 
 -- -----------------------------------------------------------------------------
@@ -193,7 +193,7 @@ select t_assert((select count(*) from orders) = 1, 'repartidor 2: ve el pedido d
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d1', false);
 select t_assert((accept_order_as_driver((select (v::jsonb->>'id')::uuid from t_vars where k='order1'))).driver_id = auth.uid(),
   'repartidor 1: toma el pedido');
-select t_assert((select driver_earning from orders) = 1.00, 'repartidor 1: gana la tarifa de envío (100%)');
+select t_assert((select driver_earning from orders) = 3000, 'repartidor 1: gana la tarifa de envío (100%)');
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d2', false);
 select t_expect_error($$ select accept_order_as_driver((select (v::jsonb->>'id')::uuid from t_vars where k='order1')) $$,
   'DAM_ORDER_TAKEN', 'repartidor 2: "Este pedido ya fue tomado"');
@@ -209,7 +209,7 @@ select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d1
 select t_assert((set_order_status((select (v::jsonb->>'id')::uuid from t_vars where k='order1'), 'picked_up')).status = 'picked_up', 'repartidor 1: recogido');
 select t_assert((set_order_status((select (v::jsonb->>'id')::uuid from t_vars where k='order1'), 'delivered')).status = 'delivered', 'repartidor 1: entregado');
 select t_assert((driver_earnings(auth.uid(), now() - interval '1 day', now() + interval '1 day') ->> 'deliveries')::int = 1, 'repartidor 1: ve sus ganancias');
-select t_assert((driver_earnings(auth.uid(), now() - interval '1 day', now() + interval '1 day') ->> 'cash_usd_to_remit')::numeric = 18, 'repartidor 1: efectivo por rendir = total − su tarifa');
+select t_assert((driver_earnings(auth.uid(), now() - interval '1 day', now() + interval '1 day') ->> 'cash_to_remit')::numeric = 86000, 'repartidor 1: efectivo por rendir = total − su tarifa');
 select t_expect_error($$ select driver_earnings('00000000-0000-4000-8000-0000000000d2', now() - interval '1 day', now()) $$,
   'DAM_FORBIDDEN', 'repartidor 1: no ve ganancias de otro');
 reset role;
@@ -232,7 +232,7 @@ select t_assert((select rating = 5 and rating_count = 1 from businesses where sl
 
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a1', false);
-select t_assert((business_metrics((select v::uuid from t_vars where k='epico'), now() - interval '1 day', now() + interval '1 day') ->> 'sales')::numeric = 18,
+select t_assert((business_metrics((select v::uuid from t_vars where k='epico'), now() - interval '1 day', now() + interval '1 day') ->> 'sales')::numeric = 86000,
   'métricas: ventas del negocio = subtotal entregado');
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
 select t_assert((select count(*) from orders) = 1, 'admin: ve todos los pedidos');

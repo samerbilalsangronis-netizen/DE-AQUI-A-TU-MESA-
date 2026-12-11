@@ -1,20 +1,27 @@
 import type { OrderStatus, PaymentMethod } from "@/types/domain";
 
-const decimal = new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/**
+ * Moneda de la plataforma: pesos colombianos (COP), la que usan los menús de
+ * La Grita (zona de frontera). Sin decimales y con punto de miles: 40000 → "$40.000".
+ * No usamos style:"currency" porque según el dispositivo sale "COP 40.000" o "$ 40.000,00".
+ */
+export const CURRENCY = "COP";
+const cop = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0, useGrouping: true });
 
-/** 12.5 → "$12,50" (formato venezolano: coma decimal). No usamos style:"currency"
- *  porque según el ICU del dispositivo sale "USD 12,50" o "US$12,50". */
-export function formatUSD(amount: number): string {
-  return (amount < 0 ? "-$" : "$") + decimal.format(Math.abs(amount));
+export function formatPrice(amount: number): string {
+  const n = Math.round(Math.abs(amount));
+  // es-CO no agrupa números de 4 cifras en algunos motores: forzamos el punto de miles
+  const s = cop.format(n).replace(/\s/g, "");
+  const grouped = /^\d{4}$/.test(s) ? s.replace(/^(\d)(\d{3})$/, "$1.$2") : s;
+  return (amount < 0 ? "-$" : "$") + grouped;
 }
 
-/** Monto en bolívares según la tasa configurada por el admin */
-export function formatBs(amountUsd: number, rate: number): string | null {
-  if (!rate || rate <= 0) return null;
-  return (
-    "Bs. " +
-    new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amountUsd * rate)
-  );
+/** Equivalente en otra moneda (tasas de app_settings.exchange_rates: COP por unidad) */
+export function formatEquivalent(amountCop: number, copPerUnit: number | undefined, unit: "USD" | "Bs"): string | null {
+  if (!copPerUnit || copPerUnit <= 0) return null;
+  const v = amountCop / copPerUnit;
+  const s = new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+  return unit === "USD" ? `≈ US$${s}` : `≈ Bs. ${s}`;
 }
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
@@ -29,6 +36,7 @@ export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
 };
 
 export const PAYMENT_METHOD_LABEL: Record<PaymentMethod, string> = {
+  efectivo_cop: "Efectivo (pesos)",
   pago_movil: "Pago móvil",
   zelle: "Zelle",
   binance: "Binance Pay",

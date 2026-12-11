@@ -1,186 +1,705 @@
 # Prompts de imágenes — Épico Burger
 
-> Generado automáticamente desde `src/config/businesses.seed.ts` (`npm run prompts`).
-> Copia cada bloque en ChatGPT (generación de imágenes). Guarda la imagen en
-> `materiales/negocios/epico-burger/productos/` con el **nombre exacto del producto** (ej. `La Épica.png`).
+> Generado desde `src/config/businesses.seed.ts` con `npm run prompts` (no lo edites a mano).
+
+## Cómo usarlo
+
+1. Abre **un solo chat nuevo** en ChatGPT para todo el negocio y pega el **prompt maestro** (paso 0).
+2. Producto por producto: adjunta la foto original si dice 📷 y pega su bloque. Un producto por mensaje.
+3. Descarga el PNG y guárdalo en `materiales/negocios/epico-burger/productos/` con el **nombre exacto** (ej. `Chicago.png`).
+   Si salió con fondo azul #0033FF en vez de transparente, no pasa nada: `npm run images` lo recorta.
+4. Si una imagen sale distinta al resto (otro ángulo, otra luz), responde: *"Same angle, light and scale as the previous ones."*
 
 ---
 
-## 1. Fotos de producto
+## 0. Prompt maestro (pegar primero)
+
+```
+You are my food photographer and retoucher for "Épico Burger". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
+
+FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
+REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
+
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+
+CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
+Answer only with the image. Ready? I'll send the first product.
+```
+
+---
+
+## 1. ⚡ Hero épico — Chicago
+
+Es el primer producto que se ve al entrar a Épico Burger. 📷 Adjunta `productos/originales/Chicago.jpg`.
+Guárdala como `Chicago - epico.png` (la versión normal también se hace en la sección 2).
+
+```
+[Attach the original photo if there is one] EPIC HERO VERSION of "Chicago" — the signature product that opens the website. Same recipe as the photo/description: 300 gr de jugosa carne o pollo, doble queso americano, doble tocineta, huevo, vegetales frescos y papas a la francesa.
+COMPOSITION — "levitating stack": the same towering double cheeseburger with bacon and egg exploded vertically in slow motion. Every layer floats separated by a few centimeters, all aligned on one vertical axis, each layer slightly rotated (2–6°) for energy:
+top bun (glossy toasted brioche) at the top → then every filling layer in the real order of the recipe → bottom bun at the bottom.
+Melted cheese stretches in thin strings between layers, a few crumbs, sauce drops and tiny bits of melted cheddar cheese slice, crispy bacon strip, fresh green lettuce leaf, fresh tomato slice, red onion ring, fried egg frozen mid-air (1/8000 s high-speed flash look).
+The stack is taller than wide: it must still fit entirely inside the square frame with margin.
+LIGHT: cinematic. Warm orange-gold rim light from behind and below (a subtle nod to fire and the grill, but NO flames, NO smoke in the image), soft cool fill from the front, deep contrast, every surface glistening.
+Ultra-realistic photography, medium format, f/11, everything tack sharp. Not illustrated, not 3D render, no text, no logos.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+---
+
+## 2. Fotos de producto
 
 ### Hamburguesas
 
-#### La Épica ⭐
+#### Mini Burger — 📷 mejorar foto (`originales/Mini Burger.jpg`)
 
-Fondo: `#F2B705` · Ingredientes flotantes: Lechuga, Tomate, Queso, Tocineta, Cebolla
-
-```
-Professional food product photo of "La Épica": Carne smash de 150 g, cheddar fundido, tocineta crujiente, lechuga, tomate y salsa de la casa.
-Hero shot, the burger centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid golden yellow background (#F2B705) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### La Doble Leyenda ⭐
-
-Fondo: `#7B2CBF` · Ingredientes flotantes: Queso, Cebolla, Pepinillo, Tomate
+Fondo en la app: `#E07A9F` · Ingredientes flotantes: Platanito, Queso, Tocineta, Papa
 
 ```
-Professional food product photo of "La Doble Leyenda": Doble carne smash, doble cheddar, cebolla caramelizada y pepinillos en pan brioche.
-Hero shot, the double cheeseburger centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid purple background (#7B2CBF) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Mini Burger" — 100 gr de jugosa carne, en una cama de platanito triturado, queso americano, tocineta y papas a la francesa + jugo de néctar de fruta y huevito sorpresa.
+It must look like the same kids mini cheeseburger with bacon, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
 ```
 
-#### La Crujiente ⭐
+#### Nápoles — 📷 mejorar foto (`originales/Napoles.jpg`)
 
-Fondo: `#2D6A4F` · Ingredientes flotantes: Lechuga, Ají picante, Tomate, Pepinillo
-
-```
-Professional food product photo of "La Crujiente": Pechuga apanada súper crujiente, ensalada de repollo, ají picante y miel.
-Hero shot, the crispy chicken burger centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid forest green background (#2D6A4F) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### La Negra ⭐
-
-Fondo: `#6F4E37` · Ingredientes flotantes: Aguacate, Queso, Ajo, Tomate
+Fondo en la app: `#386641` · Ingredientes flotantes: Tomate, Albahaca, Queso, Lechuga
 
 ```
-Professional food product photo of "La Negra": Pan negro, carne de 150 g, queso de año, aguacate y salsa de ajo ahumado.
-Hero shot, the black bun burger centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid chocolate brown background (#6F4E37) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Nápoles" — 150 gr de jugosa carne, rebanadas de tomate a la parrilla, hojas de albahaca fresca, queso mozzarella, lechuga y papas a la francesa.
+It must look like the same caprese burger with mozzarella grilled tomato and basil, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
 ```
 
-### Acompañantes
+#### Hamburgo — 📷 mejorar foto (`originales/Hamburgo.jpg`)
 
-#### Papas Épicas
-
-Fondo: `#E9A23B` · Ingredientes flotantes: Papa, Ajo
+Fondo en la app: `#D7263D` · Ingredientes flotantes: Huevo, Tocineta, Queso, Lechuga, Cebolla
 
 ```
-Professional food product photo of "Papas Épicas": Papas rústicas con sal de ajo y parmesano.
-Hero shot, the french fries centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid caramel background (#E9A23B) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Hamburgo" — 150 gr de jugosa carne o pollo, queso americano, huevo, tocineta, vegetales frescos y papas a la francesa.
+It must look like the same burger with fried egg cheese and bacon, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
 ```
 
-#### Aros de Cebolla
+#### Berlín ⭐ — 📷 mejorar foto (`originales/Berlin.jpg`)
 
-Fondo: `#BC6C25` · Ingredientes flotantes: Cebolla
-
-```
-Professional food product photo of "Aros de Cebolla": 8 aros apanados con salsa BBQ.
-Hero shot, the onion rings centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid terracotta background (#BC6C25) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Tequeños x6
-
-Fondo: `#DDA15E` · Ingredientes flotantes: Queso
+Fondo en la app: `#7B2CBF` · Ingredientes flotantes: Tocineta, Queso, Salsa de la casa, Papa
 
 ```
-Professional food product photo of "Tequeños x6": Tequeños de queso blanco con salsa de la casa.
-Hero shot, the venezuelan cheese sticks tequeños centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid caramel background (#DDA15E) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Berlín" — 150 gr de jugosa carne, queso mozzarella, queso cheddar, bañado en salsa de tocineta de la casa y papas a la francesa.
+It must look like the same cheeseburger smothered in creamy bacon sauce, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Buenos Aires — 📷 mejorar foto (`originales/Buenos Aires.jpg`)
+
+Fondo en la app: `#1D3557` · Ingredientes flotantes: Champiñón, Tocineta, Lechuga, Tomate
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Buenos Aires" — 150 gr de jugosa carne en una deliciosa salsa blanca de champiñones y pimienta, tocineta, vegetales frescos y papas a la francesa.
+It must look like the same burger with creamy mushroom pepper sauce, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Dublín ⭐ — 📷 mejorar foto (`originales/Dublin.jpg`)
+
+Fondo en la app: `#6F4E37` · Ingredientes flotantes: Tocineta, Jamón, Cebolla, Queso, Lechuga
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Dublín" — 150 gr de jugosa carne marinada y flameada en whisky, tocineta tostada, jamón ahumado, queso americano, cebolla grille, vegetales frescos y papas a la francesa.
+It must look like the same whisky glazed burger with bacon and smoked ham, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Montreal — 📷 mejorar foto (`originales/Montreal.jpg`)
+
+Fondo en la app: `#9C6644` · Ingredientes flotantes: Platanito, Cebolla, Tomate, Lechuga, Queso
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Montreal" — 200 gr de chuleta ahumada, en una cama de platanito triturado, cebolla caramelizada con salsa BBQ, queso mozzarella, lechuga, tomate y papas a la francesa.
+It must look like the same smoked pork chop burger with bbq caramelized onion, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Londres ⭐ — 📷 mejorar foto (`originales/Londres.jpg`)
+
+Fondo en la app: `#E85D04` · Ingredientes flotantes: Queso, Maíz, Tocineta, Lechuga
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Londres" — 150 gr de croqueta de pollo crispy bañado en fondue de queso cheddar, chips de tocineta tostada, maíz, vegetales frescos y papas a la francesa.
+It must look like the same crispy chicken burger drenched in cheddar fondue with bacon bits and corn, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Manhattan — 📷 mejorar foto (`originales/Manhattan.jpg`)
+
+Fondo en la app: `#5A189A` · Ingredientes flotantes: Pollo, Tocineta, Salsa de la casa, Lechuga
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Manhattan" — 250 gr de pechuga crispy bañado en una deliciosa salsa Chick-Fil-A, doble tocineta crujiente, vegetales frescos y papas a la francesa.
+It must look like the same crispy chicken breast burger with honey mustard sauce and double bacon, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Rosario ⭐ — 📷 mejorar foto (`originales/Rosario.jpg`)
+
+Fondo en la app: `#2D6A4F` · Ingredientes flotantes: Chimichurri, Chorizo, Ajo, Ají picante, Lechuga
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Rosario" — 100 gr de pechuga al grill, 100 gr de carne de res al grill, chorizo parrillero, todo bañado en el auténtico chimichurri, vegetales frescos y papas a la francesa.
+It must look like the same mixed grill burger with chicken beef and chorizo in chimichurri, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Nueva York ⭐ — 📷 mejorar foto (`originales/Nueva York.jpg`)
+
+Fondo en la app: `#C1121F` · Ingredientes flotantes: Queso, Tocineta, Carne, Papa
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Nueva York" — 300 gr de jugosa carne, doble queso cheddar, doble tocineta caramelizada y papas a la francesa.
+It must look like the same double cheeseburger with double caramelized bacon, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Chicago ⭐ — 📷 mejorar foto (`originales/Chicago.jpg`)
+
+Fondo en la app: `#F2B705` · Ingredientes flotantes: Queso, Tocineta, Lechuga, Tomate, Cebolla, Huevo
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Chicago" — 300 gr de jugosa carne o pollo, doble queso americano, doble tocineta, huevo, vegetales frescos y papas a la francesa.
+It must look like the same towering double cheeseburger with bacon and egg, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+### Choripanes
+
+#### Córdoba — 📷 mejorar foto (`originales/Cordoba.jpg`)
+
+Fondo en la app: `#2E933C` · Ingredientes flotantes: Chorizo, Chimichurri, Queso, Papa
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Córdoba" — Pan brioche, 200 gr de chorizo, chimichurri, queso mozzarella y papas a la francesa.
+It must look like the same choripan chorizo sandwich in brioche with chimichurri and melted mozzarella, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Roma — 📷 mejorar foto (`originales/Roma.jpg`)
+
+Fondo en la app: `#BC4749` · Ingredientes flotantes: Chorizo, Tomate, Albahaca, Queso
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Roma" — Pan brioche, 200 gr de chorizo, queso mozzarella, tomates a la parrilla, pesto y papas a la francesa.
+It must look like the same choripan chorizo sandwich with mozzarella grilled tomato and pesto, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Oklahoma — 📷 mejorar foto (`originales/Oklahoma.jpg`)
+
+Fondo en la app: `#E1AD01` · Ingredientes flotantes: Chorizo, Cebolla, Queso, Tocineta
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Oklahoma" — Pan brioche, 200 gr de chorizo, cebolla caramelizada, queso cheddar, chips de tocineta y papas a la francesa.
+It must look like the same choripan chorizo sandwich with cheddar caramelized onion and bacon bits, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+### Combos y papas
+
+#### Promo Mini Box — 📷 mejorar foto (`originales/Promo Mini Box.jpg`)
+
+Fondo en la app: `#F48C06` · Ingredientes flotantes: Queso, Tocineta, Lechuga, Papa
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Promo Mini Box" — 4 mini burgers de carne, queso, tocineta y vegetales + papas a la francesa con queso fundido y tocineta.
+It must look like the same box of four mini cheeseburgers with loaded fries, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Papas Épico — 📷 mejorar foto (`originales/Papas Epico.jpg`)
+
+Fondo en la app: `#F6BD60` · Ingredientes flotantes: Papa, Queso, Tocineta, Maíz
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Papas Épico" — 300 gr de papas a la francesa, fondue de queso cheddar, tocineta y maíz.
+It must look like the same loaded french fries with cheddar fondue bacon and corn, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Nuggets Kids — 📷 mejorar foto (`originales/Nuggets Kids.jpg`)
+
+Fondo en la app: `#4CC9F0` · Ingredientes flotantes: Pollo, Papa
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Nuggets Kids" — 240 gr de papas a la francesa, 4 nuggets de pollo, jugo de néctar de fruta y huevito sorpresa.
+It must look like the same kids meal chicken nuggets with french fries, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Nuggets Épico — 📷 mejorar foto (`originales/Nuggets Epico.jpg`)
+
+Fondo en la app: `#F4A261` · Ingredientes flotantes: Pollo, Papa
+
+```
+[Attach the original photo] Recreate this product following all the rules of this chat.
+Product: "Nuggets Épico" — 240 gr de papas a la francesa y 4 nuggets de pollo.
+It must look like the same chicken nuggets with french fries, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+```
+
+#### Servicio de Papas — ✨ crear desde cero
+
+Fondo en la app: `#E9A23B` · Ingredientes flotantes: Papa
+
+```
+Ultra-realistic commercial food photo of "Servicio de Papas", a portion of golden french fries: Porción de papas a la francesa.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the portion of golden french fries seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ### Bebidas
 
-#### Refresco 1,5 L
+#### Refresco — ✨ crear desde cero
 
-Fondo: `#9B2226` · Ingredientes flotantes: Hielo
-
-```
-Professional food product photo of "Refresco 1,5 L": Coca-Cola, Pepsi o Frescolita.
-Hero shot, the soda bottle centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid deep red background (#9B2226) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
-```
-
-#### Malta
-
-Fondo: `#3D2B1F` · Ingredientes flotantes: Hielo
+Fondo en la app: `#9B2226` · Ingredientes flotantes: Hielo
 
 ```
-Professional food product photo of "Malta": Malta bien fría.
-Hero shot, the malt beverage bottle centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.
-Isolated on a plain solid dark brown background (#3D2B1F) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.
-Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.
+Ultra-realistic commercial food photo of "Refresco", a soda bottle: Refresco frío.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the soda bottle seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Nestea — ✨ crear desde cero
+
+Fondo en la app: `#C68B59` · Ingredientes flotantes: Limón, Hielo
+
+```
+Ultra-realistic commercial food photo of "Nestea", a iced tea bottle: Té frío Nestea.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the iced tea bottle seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Jugo Natural — ✨ crear desde cero
+
+Fondo en la app: `#E5383B` · Ingredientes flotantes: Fresa, Mora, Limón, Hierbabuena, Hielo
+
+```
+Ultra-realistic commercial food photo of "Jugo Natural", a fresh fruit juice glass with lime slice: Jugo natural en agua.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the fresh fruit juice glass with lime slice seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Jugo en Leche — ✨ crear desde cero
+
+Fondo en la app: `#F28482` · Ingredientes flotantes: Fresa, Mora, Crema
+
+```
+Ultra-realistic commercial food photo of "Jugo en Leche", a creamy fruit milkshake glass: Batido de fruta natural en leche.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the creamy fruit milkshake glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Limonada de Coco — ✨ crear desde cero
+
+Fondo en la app: `#95D5B2` · Ingredientes flotantes: Coco, Limón, Hielo
+
+```
+Ultra-realistic commercial food photo of "Limonada de Coco", a creamy coconut lemonade glass: Limonada cremosa de coco.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the creamy coconut lemonade glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Cerezada — ✨ crear desde cero
+
+Fondo en la app: `#9B2226` · Ingredientes flotantes: Cereza, Hielo
+
+```
+Ultra-realistic commercial food photo of "Cerezada", a frozen cherry slush drink glass: Bebida frapé de cereza.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the frozen cherry slush drink glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Frappuccino — ✨ crear desde cero
+
+Fondo en la app: `#6F4E37` · Ingredientes flotantes: Café, Crema, Hielo
+
+```
+Ultra-realistic commercial food photo of "Frappuccino", a iced coffee frappuccino with whipped cream: Café frapé cremoso.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the iced coffee frappuccino with whipped cream seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+### Cócteles
+
+#### Mojito — ✨ crear desde cero
+
+Fondo en la app: `#52B788` · Ingredientes flotantes: Limón, Hierbabuena, Hielo
+
+```
+Ultra-realistic commercial food photo of "Mojito", a mojito cocktail glass with lime and mint: Mojito preparado al momento.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the mojito cocktail glass with lime and mint seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Daiquirí — ✨ crear desde cero
+
+Fondo en la app: `#E63946` · Ingredientes flotantes: Fresa, Parchita, Hielo
+
+```
+Ultra-realistic commercial food photo of "Daiquirí", a frozen fruit daiquiri cocktail glass: Daiquirí frapé de fruta.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the frozen fruit daiquiri cocktail glass seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+```
+
+#### Piña Colada — ✨ crear desde cero
+
+Fondo en la app: `#FFD60A` · Ingredientes flotantes: Piña, Coco, Hielo
+
+```
+Ultra-realistic commercial food photo of "Piña Colada", a pina colada cocktail glass with pineapple wedge: Piña, coco y frapé cremoso.
+STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+Hero 3/4 front view of the pina colada cocktail glass with pineapple wedge seen slightly from below, tilted about 5°, the product floating in the air.
+Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
+No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
 ```
 
 ---
 
-## 2. Ingredientes flotantes (PNG individuales)
+## 3. Ingredientes flotantes (PNG individuales)
 
 Guárdalos en `materiales/negocios/epico-burger/productos/ingredientes/` con el nombre en español (ej. `Lechuga.png`).
 
-#### Lechuga
+#### Platanito
 
 ```
-Single fresh green lettuce leaf piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
-```
-
-#### Tomate
-
-```
-Single fresh tomato slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single crispy fried green plantain chips, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Queso
 
 ```
-Single melted cheddar cheese slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single melted cheddar cheese slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Tocineta
 
 ```
-Single crispy bacon strip piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
-```
-
-#### Cebolla
-
-```
-Single red onion ring piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
-```
-
-#### Pepinillo
-
-```
-Single pickle slice piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
-```
-
-#### Ají picante
-
-```
-Single red chili pepper piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
-```
-
-#### Aguacate
-
-```
-Single half avocado with pit piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
-```
-
-#### Ajo
-
-```
-Single garlic bulb piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single crispy bacon strip, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Papa
 
 ```
-Single golden french fries piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single golden french fries, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Tomate
+
+```
+Ultra-realistic photo of a single fresh tomato slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Albahaca
+
+```
+Ultra-realistic photo of a single fresh basil leaf, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Lechuga
+
+```
+Ultra-realistic photo of a single fresh green lettuce leaf, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Huevo
+
+```
+Ultra-realistic photo of a single fried egg, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Cebolla
+
+```
+Ultra-realistic photo of a single red onion ring, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Salsa de la casa
+
+```
+Ultra-realistic photo of a single drop of creamy white sauce, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Champiñón
+
+```
+Ultra-realistic photo of a single sliced mushroom, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Jamón
+
+```
+Ultra-realistic photo of a single folded ham slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Maíz
+
+```
+Ultra-realistic photo of a single sweet corn kernels, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Pollo
+
+```
+Ultra-realistic photo of a single roasted chicken drumstick, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Chimichurri
+
+```
+Ultra-realistic photo of a single fresh parsley and chimichurri sprig, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Chorizo
+
+```
+Ultra-realistic photo of a single grilled chorizo sausage, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Ajo
+
+```
+Ultra-realistic photo of a single garlic bulb, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Ají picante
+
+```
+Ultra-realistic photo of a single red chili pepper, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Carne
+
+```
+Ultra-realistic photo of a single juicy grilled beef patty, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```
 
 #### Hielo
 
 ```
-Single ice cube piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.
+Ultra-realistic photo of a single ice cube, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Limón
+
+```
+Ultra-realistic photo of a single lemon slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Fresa
+
+```
+Ultra-realistic photo of a single fresh strawberry, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Mora
+
+```
+Ultra-realistic photo of a single fresh blackberry, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Hierbabuena
+
+```
+Ultra-realistic photo of a single fresh mint leaves, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Crema
+
+```
+Ultra-realistic photo of a single dollop of whipped cream, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Coco
+
+```
+Ultra-realistic photo of a single half coconut, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Cereza
+
+```
+Ultra-realistic photo of a single pair of red cherries, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Café
+
+```
+Ultra-realistic photo of a single roasted coffee beans, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Parchita
+
+```
+Ultra-realistic photo of a single halved passion fruit, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
+```
+
+#### Piña
+
+```
+Ultra-realistic photo of a single pineapple chunk, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
+Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
+Centered, filling about 70% of a square 1:1 frame.
 ```

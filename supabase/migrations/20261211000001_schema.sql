@@ -20,7 +20,7 @@ create type public.order_status as enum (
   'cancelled'         -- Cancelado
 );
 
-create type public.payment_method as enum ('pago_movil', 'zelle', 'binance', 'efectivo_usd', 'efectivo_bs');
+create type public.payment_method as enum ('efectivo_cop', 'pago_movil', 'zelle', 'binance', 'efectivo_usd', 'efectivo_bs');
 
 create type public.image_status as enum ('pending', 'prompt_ready', 'uploaded');
 
@@ -46,7 +46,8 @@ create table public.app_settings (
                               check (dispatch_on in ('accepted', 'ready_for_pickup')),
   dispatch_timeout_minutes  int not null default 3 check (dispatch_timeout_minutes between 1 and 60),
   driver_fee_percent        numeric(5,2) not null default 100 check (driver_fee_percent between 0 and 100),
-  bs_exchange_rate          numeric(14,4) not null default 0, -- Bs por 1 USD (tasa de referencia)
+  currency                  text not null default 'COP', -- moneda de precios y totales
+  exchange_rates            jsonb not null default '{}'::jsonb, -- {"usd": COP por 1 USD, "bs": COP por 1 Bs} para mostrar equivalentes
   support_phone             text,
   updated_at                timestamptz not null default now()
 );
@@ -80,7 +81,7 @@ create table public.businesses (
   min_order         numeric(10,2) not null default 0 check (min_order >= 0),
   payment_info      jsonb not null default '{}'::jsonb, -- datos de pago móvil / Zelle / Binance
   accepted_payment_methods public.payment_method[] not null
-                      default array['pago_movil','zelle','binance','efectivo_usd','efectivo_bs']::public.payment_method[],
+                      default array['efectivo_cop','pago_movil','zelle','binance','efectivo_usd','efectivo_bs']::public.payment_method[],
   commission_percent numeric(5,2) not null default 0 check (commission_percent between 0 and 100),
   monthly_fee       numeric(10,2) not null default 0,
   rating            numeric(3,2) not null default 0,
@@ -133,7 +134,7 @@ create table public.products (
   slug               text not null,
   description        text,
   product_type       text, -- "burger", "pizza", "shawarma"... (lo usa el generador de prompts)
-  price              numeric(10,2) not null check (price >= 0),
+  price              numeric(12,2) not null check (price >= 0),
   image_url          text,
   image_cutout_url   text,  -- PNG sin fondo para el hero
   floating_elements  jsonb not null default '[]'::jsonb, -- [{"key":"lettuce","label":"Lechuga","image_url":null}]

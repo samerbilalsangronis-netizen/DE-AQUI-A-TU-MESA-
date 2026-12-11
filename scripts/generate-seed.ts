@@ -53,14 +53,15 @@ for (const b of demoBusinesses()) {
     );
     for (const p of c.products) {
       lines.push(
-        `insert into public.products (id, business_id, category_id, name, slug, description, product_type, price, floating_elements, bg_color, is_featured, is_available, sort_order, image_prompt, image_status) values (` +
+        `insert into public.products (id, business_id, category_id, name, slug, description, product_type, price, image_url, image_cutout_url, floating_elements, bg_color, is_featured, is_available, sort_order, image_prompt, image_status) values (` +
           [
             q(p.id), q(b.id), q(c.id), q(p.name), q(p.slug), q(p.description), q(p.product_type), p.price,
+            q(p.image_url), q(p.image_cutout_url),
             j(p.floating_elements), q(p.bg_color), q(p.is_featured), q(p.is_available), p.sort_order,
             q(p.image_prompt), q(p.image_status),
           ].join(", ") +
           ")",
-        `  on conflict (id) do update set category_id = excluded.category_id, name = excluded.name, description = excluded.description, product_type = excluded.product_type, price = excluded.price, floating_elements = excluded.floating_elements, bg_color = excluded.bg_color, is_featured = excluded.is_featured, sort_order = excluded.sort_order, image_prompt = excluded.image_prompt;`,
+        `  on conflict (id) do update set category_id = excluded.category_id, name = excluded.name, description = excluded.description, product_type = excluded.product_type, price = excluded.price, floating_elements = excluded.floating_elements, bg_color = excluded.bg_color, is_featured = excluded.is_featured, sort_order = excluded.sort_order, image_prompt = excluded.image_prompt, image_url = coalesce(excluded.image_url, products.image_url), image_cutout_url = coalesce(excluded.image_cutout_url, products.image_cutout_url), image_status = excluded.image_status;`,
       );
       for (const o of p.options) {
         lines.push(

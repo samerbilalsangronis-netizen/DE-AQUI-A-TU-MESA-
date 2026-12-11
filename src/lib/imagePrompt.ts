@@ -1,29 +1,112 @@
 /**
- * Generador de prompts para crear las fotos de producto con ChatGPT.
- * Se usa en /admin/imagenes, /panel/menu y en `npm run prompts`.
+ * Prompts para crear / mejorar las fotos de producto con ChatGPT (generación de imágenes).
+ * Se usan en `npm run prompts` y luego en /admin/imagenes y /panel/menu.
+ *
+ * Objetivo: fotos de estudio recortadas que funcionen en el hero animado
+ * (referencia: materiales/plataforma/referencias). Todas comparten ángulo, luz y
+ * escala para que la salida/entrada entre productos se vea como una sola sesión de fotos.
+ *
+ * Fondo: transparente; si ChatGPT no puede, AZUL sólido #0033FF (casi ningún alimento es
+ * azul, así `npm run images` lo quita limpio sin comerse la lechuga ni la tocineta).
  */
-import { colorName } from "./colors";
 import { ingredient } from "@/config/ingredients";
+
+export const CHROMA_HEX = "#0033FF";
 
 export interface ImagePromptInput {
   name: string;
   description: string | null;
   productType: string | null;
   bgColor: string;
+  floating?: string[];
 }
 
+const OUTPUT_RULES = [
+  `OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background ${CHROMA_HEX}: no gradient, no vignette, no floor, no shadow, no reflection.`,
+  `Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.`,
+].join("\n");
+
+const STYLE_RULES = [
+  `STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.`,
+  `Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.`,
+  `Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.`,
+  `Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.`,
+].join("\n");
+
+/** Mensaje maestro: se pega UNA vez al inicio del chat; fija las reglas para toda la serie. */
+export function masterPrompt(businessName: string): string {
+  return [
+    `You are my food photographer and retoucher for "${businessName}". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.`,
+    ``,
+    `FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.`,
+    `REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.`,
+    ``,
+    STYLE_RULES,
+    ``,
+    OUTPUT_RULES,
+    ``,
+    `CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.`,
+    `Answer only with the image. Ready? I'll send the first product.`,
+  ].join("\n");
+}
+
+/** Mejorar una foto existente del menú (se adjunta la foto original). */
+export function improvePrompt(p: ImagePromptInput): string {
+  return [
+    `[Attach the original photo] Recreate this product following all the rules of this chat.`,
+    `Product: "${p.name}" — ${clean(p.description)}`,
+    `It must look like the same ${p.productType ?? "dish"}, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.`,
+    OUTPUT_RULES,
+  ].join("\n");
+}
+
+/** Crear desde cero (el menú no trae foto). */
 export function productImagePrompt(p: ImagePromptInput): string {
   const type = p.productType?.trim() || "dish";
-  const description = (p.description ?? "").trim().replace(/\.$/, "");
   return [
-    `Professional food product photo of "${p.name}": ${description || type}.`,
-    `Hero shot, the ${type} centered, slightly angled 3/4 view, ultra sharp, appetizing, fresh ingredients visible, studio lighting with soft highlights.`,
-    `Isolated on a plain solid ${colorName(p.bgColor)} background (${p.bgColor.toUpperCase()}) so it can be cut out easily, no plate, no table, no props, no text, no logos, no hands.`,
-    `Square 1:1, high resolution, realistic photography, not illustrated, not 3D render.`,
+    `Ultra-realistic commercial food photo of "${p.name}", a ${type}: ${clean(p.description)}`,
+    STYLE_RULES.replace("Hero 3/4 front view", `Hero 3/4 front view of the ${type}`),
+    OUTPUT_RULES,
+    `No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.`,
+  ].join("\n");
+}
+
+/**
+ * Versión ÉPICA para el producto que abre el hero: "explosión" vertical de capas
+ * congelada en el aire. Pensada para hamburguesas y sándwiches; para el resto, un
+ * estallido de ingredientes alrededor del producto.
+ */
+export function epicHeroPrompt(p: ImagePromptInput): string {
+  const stacked = /burger|sandwich|choripan/i.test(p.productType ?? "");
+  const layers = (p.floating ?? []).map((k) => ingredient(k).en).join(", ");
+  const composition = stacked
+    ? [
+        `COMPOSITION — "levitating stack": the same ${p.productType} exploded vertically in slow motion. Every layer floats separated by a few centimeters, all aligned on one vertical axis, each layer slightly rotated (2–6°) for energy:`,
+        `top bun (glossy toasted brioche) at the top → then every filling layer in the real order of the recipe → bottom bun at the bottom.`,
+        `Melted cheese stretches in thin strings between layers, a few crumbs, sauce drops and tiny bits of ${layers || "the fillings"} frozen mid-air (1/8000 s high-speed flash look).`,
+        `The stack is taller than wide: it must still fit entirely inside the square frame with margin.`,
+      ]
+    : [
+        `COMPOSITION — "ingredient burst": the product in the center while its ingredients (${layers}) burst outward around it in slow motion, splashes and drops frozen mid-air (1/8000 s high-speed flash look).`,
+      ];
+  return [
+    `[Attach the original photo if there is one] EPIC HERO VERSION of "${p.name}" — the signature product that opens the website. Same recipe as the photo/description: ${clean(p.description)}`,
+    ...composition,
+    `LIGHT: cinematic. Warm orange-gold rim light from behind and below (a subtle nod to fire and the grill, but NO flames, NO smoke in the image), soft cool fill from the front, deep contrast, every surface glistening.`,
+    `Ultra-realistic photography, medium format, f/11, everything tack sharp. Not illustrated, not 3D render, no text, no logos.`,
+    OUTPUT_RULES,
   ].join("\n");
 }
 
 export function ingredientImagePrompt(ingredientKeyOrName: string): string {
   const name = ingredient(ingredientKeyOrName).en;
-  return `Single ${name} piece, fresh and realistic, isolated on a plain white background, studio food photography, sharp focus, no shadow, no text. Square 1:1.`;
+  return [
+    `Ultra-realistic photo of a single ${name}, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).`,
+    `Transparent background PNG with alpha (if not possible: flat solid pure blue ${CHROMA_HEX}). No shadow, no other objects, no text.`,
+    `Centered, filling about 70% of a square 1:1 frame.`,
+  ].join("\n");
+}
+
+function clean(text: string | null): string {
+  return (text ?? "").trim().replace(/\.$/, "") + ".";
 }
