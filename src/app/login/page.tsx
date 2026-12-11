@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Logo } from "@/components/brand/Logo";
+import { getSessionProfile, homeForRole } from "@/lib/auth";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { LoginForm } from "./LoginForm";
+
+export const metadata = { title: "Entrar" };
+
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const { next } = await searchParams;
+  const profile = await getSessionProfile();
+  if (profile && profile.role !== "customer") redirect(homeForRole(profile.role));
+
+  return (
+    <main className="pt-safe mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5 py-10">
+      <Link href="/" className="mb-10 self-start">
+        <Logo />
+      </Link>
+      <h1 className="display text-5xl">Panel de aliados</h1>
+      <p className="mb-8 mt-3 text-muted">Negocios, repartidores y administración.</p>
+      {!isSupabaseConfigured && (
+        <p className="mb-6 rounded-2xl bg-warning/10 px-4 py-3 text-sm text-warning">
+          Modo demo: configura Supabase en <code>.env.local</code> para iniciar sesión.
+        </p>
+      )}
+      <LoginForm next={next} />
+      <p className="mt-8 text-center text-sm text-muted">
+        ¿Eres cliente? No necesitas cuenta: <Link href="/" className="font-bold text-cream underline">pide aquí</Link>.
+      </p>
+    </main>
+  );
+}

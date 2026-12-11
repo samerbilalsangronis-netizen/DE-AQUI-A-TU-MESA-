@@ -1,0 +1,116 @@
+# De Aquí a Tu Mesa
+
+Web app (PWA) de delivery local para **La Grita, Táchira**: tienda pública para clientes (sin registro),
+panel por negocio, panel de repartidores con despacho "el primero que acepta, se lo lleva" y panel de administración.
+
+**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Supabase (Postgres, Auth, Realtime, Storage) · Zod · Zustand · TanStack Query · Vercel.
+
+## Estado
+
+| Fase | Contenido | Estado |
+|---|---|---|
+| 1 | Base: proyecto, migraciones, RLS, auth con roles, seed de 7 negocios, layout y tokens | ✅ |
+| 2 | Tienda pública (hero animado, carrito, checkout, seguimiento) | ⏳ |
+| 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ⏳ |
+| 4 | Delivery (disponibilidad, despacho atómico) | ⏳ |
+| 5 | PWA + Web Push | ⏳ |
+| 6 | Métricas, reportes y admin | ⏳ |
+| 7 | Módulo de imágenes (prompts ChatGPT, quitar fondo) | ⏳ |
+| 8 | Pulido y rendimiento | ⏳ |
+
+## Correr en local
+
+Requisitos: Node 20+ y npm.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Abre http://localhost:3000. **Sin variables de entorno funciona en modo demo**: la tienda muestra los
+negocios del seed (`src/config/businesses.seed.ts`) y los paneles piden configurar Supabase.
+
+## Conectar Supabase
+
+1. Crea un proyecto en [supabase.com](https://supabase.com) (región más cercana: `us-east-1`).
+2. Copia `.env.example` a `.env.local` y rellena `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY`.
+3. Aplica las migraciones y el seed. Con la [CLI de Supabase](https://supabase.com/docs/guides/cli):
+
+   ```bash
+   npx supabase link --project-ref <tu-ref>
+   ```
+
+   ```bash
+   npx supabase db push --include-seed
+   ```
+
+   Sin CLI: pega en el SQL Editor, en orden, los archivos de `supabase/migrations/` y luego `supabase/seed.sql`.
+4. Crea los usuarios de prueba (admin, un dueño por negocio, cocina de Épico Burger y 3 repartidores):
+
+   ```bash
+   npm run db:seed:users
+   ```
+
+   | Rol | Correo | Entra a |
+   |---|---|---|
+   | Admin | `admin@deaquiatumesa.test` | `/admin` |
+   | Dueño | `<slug>@deaquiatumesa.test` (ej. `epico-burger@…`) | `/panel` |
+   | Cocina | `cocina.epico-burger@deaquiatumesa.test` | `/panel/cocina` |
+   | Repartidor | `repartidor1@…` a `repartidor3@…` | `/delivery` |
+
+   Contraseña: `SEED_USERS_PASSWORD` (por defecto `DeAqui2026!`). **Cámbiala antes de producción.**
+
+## Scripts
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm run lint` · `npm run typecheck` | ESLint y TypeScript |
+| `npm run db:test` | Postgres temporal + migraciones + seed + 50 pruebas de RLS/RPC + prueba de concurrencia (necesita binarios de PostgreSQL 15+, no Docker) |
+| `npm run db:seed:sql` | Regenera `supabase/seed.sql` desde `src/config/businesses.seed.ts` |
+| `npm run db:seed:users` | Crea los usuarios de prueba en Supabase Auth |
+| `npm run prompts` | Regenera `materiales/negocios/<slug>/prompts-imagenes.md` |
+| `npm run db:types` | Genera tipos de Supabase (`supabase link` antes) |
+
+## Estructura
+
+```
+src/
+  app/
+    (store)/           tienda pública: /, /[slug], /buscar, /pedidos, /perfil
+    login/             acceso de aliados (negocio, repartidor, admin)
+    panel/             panel del negocio (dueño y cocina)
+    delivery/          panel del repartidor
+    admin/             administración
+  components/          UI (marca, layout, tema por negocio, producto, paneles)
+  config/              businesses.seed.ts (fuente de verdad del seed), ingredients.ts
+  lib/
+    supabase/          clientes browser/server/admin + middleware de sesión
+    data/              catálogo (Supabase o modo demo) y adaptador del seed
+    auth.ts            sesión, requireRole, inicio por rol
+    imagePrompt.ts     plantillas de prompts para ChatGPT
+supabase/
+  migrations/          esquema, funciones/RPC, RLS, storage
+  seed.sql             generado
+  tests/local/         pruebas de RLS sin Docker
+materiales/            material real de los negocios (ver MATERIALES_PENDIENTES.md)
+```
+
+## Seguridad (resumen)
+
+- RLS en todas las tablas. Un negocio solo ve sus pedidos, ítems, comprobantes y métricas.
+- Los pedidos se crean y cambian **solo por RPC**; el total se calcula en el servidor.
+- El rol nunca viene del registro: lo asigna el admin.
+- Seguimiento de invitados con `tracking_token` además del código.
+- `SUPABASE_SERVICE_ROLE_KEY` solo se usa en servidor y scripts.
+
+Detalles y razones: [`DECISIONES.md`](./DECISIONES.md).
+
+## Despliegue (Vercel)
+
+1. Importa el repo en Vercel (framework: Next.js).
+2. Define las variables de `.env.example` en *Project Settings → Environment Variables*.
+3. En Supabase → *Authentication → URL Configuration*, añade el dominio de Vercel a *Site URL* y *Redirect URLs*.

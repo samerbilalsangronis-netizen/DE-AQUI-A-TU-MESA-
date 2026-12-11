@@ -1,0 +1,31 @@
+# Configuración mínima para Supabase CLI (supabase start / db push).
+project_id = "de-aqui-a-tu-mesa"
+
+[api]
+port = 54321
+schemas = ["public", "storage"]
+
+[db]
+port = 54322
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+port = 54323
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+enable_signup = true
+
+[auth.email]
+enable_confirmations = false
+
+[realtime]
+enabled = true
+
+[storage]
+file_size_limit = "10MiB"

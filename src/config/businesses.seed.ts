@@ -1,0 +1,544 @@
+/**
+ * Seed de los negocios aliados de "De Aquí a Tu Mesa".
+ *
+ * Es la ÚNICA fuente de verdad para los datos iniciales:
+ *   - `npm run db:seed:sql`   → genera supabase/seed.sql
+ *   - `npm run prompts`       → genera /materiales/negocios/<slug>/prompts-imagenes.md
+ *   - Sin Supabase configurado, la tienda lee estos datos directamente (modo demo).
+ *
+ * Todo lo marcado con `// PLACEHOLDER` es contenido de ejemplo inventado que hay
+ * que reemplazar con el material real de cada negocio (ver MATERIALES_PENDIENTES.md).
+ * Precios en USD.
+ */
+import type { BusinessTheme, OpeningHours, PaymentInfo, PaymentMethod } from "@/types/domain";
+import type { IngredientKey } from "./ingredients";
+
+export interface SeedOption {
+  group: string;
+  name: string;
+  extraPrice?: number;
+  required?: boolean;
+  maxSelect?: number;
+}
+
+export interface SeedProduct {
+  name: string;
+  description: string;
+  /** Tipo en inglés para el prompt de imagen ("burger", "pizza"...) */
+  productType: string;
+  price: number;
+  bgColor: string;
+  featured?: boolean;
+  available?: boolean;
+  floating: IngredientKey[];
+  options?: SeedOption[];
+  placeholder?: boolean;
+}
+
+export interface SeedCategory {
+  name: string;
+  products: SeedProduct[];
+}
+
+export interface SeedBusiness {
+  slug: string;
+  name: string;
+  tagline: string;
+  brandPhrase: string;
+  /** Palabra de la frase que se resalta con el recuadro de color */
+  brandHighlight: string;
+  category: BusinessCategory;
+  description: string;
+  theme: BusinessTheme;
+  phone: string;
+  whatsapp: string;
+  address: string;
+  isOpen: boolean;
+  openingHours: OpeningHours;
+  avgPrepMinutes: number;
+  minOrder: number;
+  paymentInfo: PaymentInfo;
+  acceptedPaymentMethods: PaymentMethod[];
+  categories: SeedCategory[];
+  /** Campos que siguen siendo de ejemplo (alimenta MATERIALES_PENDIENTES.md) */
+  placeholderFields: string[];
+}
+
+export const BUSINESS_CATEGORIES = {
+  hamburguesas: { label: "Hamburguesas", emoji: "🍔" },
+  pizza: { label: "Pizza", emoji: "🍕" },
+  arabe: { label: "Árabe", emoji: "🥙" },
+  postres: { label: "Postres", emoji: "🍰" },
+  criolla: { label: "Criolla", emoji: "🫓" },
+  pollo: { label: "Pollo", emoji: "🍗" },
+  bebidas: { label: "Bebidas", emoji: "🥤" },
+} as const;
+export type BusinessCategory = keyof typeof BUSINESS_CATEGORIES;
+
+const ALL_METHODS: PaymentMethod[] = ["pago_movil", "zelle", "binance", "efectivo_usd", "efectivo_bs"];
+
+/** Horario igual todos los días */
+function everyDay(open: string, close: string, closedOn: (keyof OpeningHours)[] = []): OpeningHours {
+  const days: (keyof OpeningHours)[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  return Object.fromEntries(
+    days.map((d) => [d, closedOn.includes(d) ? [] : [[open, close]]]),
+  ) as OpeningHours;
+}
+
+// PLACEHOLDER: datos de pago de ejemplo, reemplazar con los reales de cada negocio
+function demoPayment(holder: string, phone: string): PaymentInfo {
+  return {
+    pago_movil: { bank: "Banco de Venezuela (0102)", phone, id_number: "V-00.000.000", holder },
+    zelle: { email: "pagos@ejemplo.com", holder },
+    binance: { pay_id: "000000000", holder },
+  };
+}
+
+export const SEED_BUSINESSES: SeedBusiness[] = [
+  // ---------------------------------------------------------------------------
+  // 1. ÉPICO BURGER — nombre, slug, color, frase y 2 productos vienen del brief
+  // ---------------------------------------------------------------------------
+  {
+    slug: "epico-burger",
+    name: "Épico Burger",
+    tagline: "Hamburguesas de leyenda", // PLACEHOLDER
+    brandPhrase: "Cada mordida, una hazaña",
+    brandHighlight: "hazaña",
+    category: "hamburguesas",
+    description: "Smash burgers con carne fresca molida a diario y pan brioche horneado en La Grita.", // PLACEHOLDER
+    theme: { primary: "#F2B705", secondary: "#1A1A1A", accent: "#E4572E", background: "#14110A", text: "#FFF8E1" },
+    phone: "+58 414-000-0001", // PLACEHOLDER
+    whatsapp: "584140000001", // PLACEHOLDER
+    address: "Calle 3, Centro, La Grita", // PLACEHOLDER
+    isOpen: true,
+    openingHours: everyDay("17:00", "23:30", ["mon"]), // PLACEHOLDER
+    avgPrepMinutes: 18,
+    minOrder: 3,
+    paymentInfo: demoPayment("Épico Burger", "0414-0000001"),
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["logo", "menu", "precios", "datos de pago", "fotos", "teléfono", "dirección", "horario"],
+    categories: [
+      {
+        name: "Hamburguesas",
+        products: [
+          {
+            name: "La Épica",
+            description: "Carne smash de 150 g, cheddar fundido, tocineta crujiente, lechuga, tomate y salsa de la casa.", // PLACEHOLDER
+            productType: "burger",
+            price: 6.5, // PLACEHOLDER
+            bgColor: "#F2B705",
+            featured: true,
+            floating: ["lettuce", "tomato", "cheese", "bacon", "onion"],
+            options: [
+              { group: "Extras", name: "Doble carne", extraPrice: 2.5, maxSelect: 4 },
+              { group: "Extras", name: "Extra queso", extraPrice: 0.8, maxSelect: 4 },
+              { group: "Extras", name: "Extra tocineta", extraPrice: 1, maxSelect: 4 },
+              { group: "Extras", name: "Huevo frito", extraPrice: 0.7, maxSelect: 4 },
+              { group: "Quitar", name: "Sin cebolla", maxSelect: 3 },
+              { group: "Quitar", name: "Sin tomate", maxSelect: 3 },
+              { group: "Quitar", name: "Sin salsa", maxSelect: 3 },
+            ],
+          },
+          {
+            name: "La Doble Leyenda",
+            description: "Doble carne smash, doble cheddar, cebolla caramelizada y pepinillos en pan brioche.", // PLACEHOLDER
+            productType: "double cheeseburger",
+            price: 9, // PLACEHOLDER
+            bgColor: "#7B2CBF",
+            featured: true,
+            floating: ["cheese", "onion", "pickle", "tomato"],
+            options: [
+              { group: "Extras", name: "Triple carne", extraPrice: 2.5, maxSelect: 3 },
+              { group: "Extras", name: "Extra tocineta", extraPrice: 1, maxSelect: 3 },
+              { group: "Quitar", name: "Sin pepinillos", maxSelect: 2 },
+              { group: "Quitar", name: "Sin cebolla", maxSelect: 2 },
+            ],
+          },
+          {
+            name: "La Crujiente",
+            description: "Pechuga apanada súper crujiente, ensalada de repollo, ají picante y miel.", // PLACEHOLDER
+            productType: "crispy chicken burger",
+            price: 7, // PLACEHOLDER
+            bgColor: "#2D6A4F",
+            featured: true,
+            floating: ["lettuce", "chili", "tomato", "pickle"],
+            options: [
+              { group: "Picante", name: "Suave", required: true, maxSelect: 1 },
+              { group: "Picante", name: "Medio", required: true, maxSelect: 1 },
+              { group: "Picante", name: "Infierno", required: true, maxSelect: 1 },
+              { group: "Extras", name: "Extra queso", extraPrice: 0.8, maxSelect: 2 },
+            ],
+            placeholder: true,
+          },
+          {
+            name: "La Negra",
+            description: "Pan negro, carne de 150 g, queso de año, aguacate y salsa de ajo ahumado.", // PLACEHOLDER
+            productType: "black bun burger",
+            price: 8, // PLACEHOLDER
+            bgColor: "#6F4E37",
+            featured: true,
+            floating: ["avocado", "cheese", "garlic", "tomato"],
+            options: [{ group: "Extras", name: "Doble carne", extraPrice: 2.5, maxSelect: 2 }],
+            placeholder: true,
+          },
+        ],
+      },
+      {
+        name: "Acompañantes",
+        products: [
+          { name: "Papas Épicas", description: "Papas rústicas con sal de ajo y parmesano.", productType: "french fries", price: 2.5, bgColor: "#E9A23B", floating: ["potato", "garlic"], placeholder: true },
+          { name: "Aros de Cebolla", description: "8 aros apanados con salsa BBQ.", productType: "onion rings", price: 3, bgColor: "#BC6C25", floating: ["onion"], placeholder: true },
+          { name: "Tequeños x6", description: "Tequeños de queso blanco con salsa de la casa.", productType: "venezuelan cheese sticks tequeños", price: 3.5, bgColor: "#DDA15E", floating: ["cheese"], placeholder: true },
+        ],
+      },
+      {
+        name: "Bebidas",
+        products: [
+          { name: "Refresco 1,5 L", description: "Coca-Cola, Pepsi o Frescolita.", productType: "soda bottle", price: 2.5, bgColor: "#9B2226", floating: ["ice"], options: [{ group: "Sabor", name: "Coca-Cola", required: true }, { group: "Sabor", name: "Pepsi", required: true }, { group: "Sabor", name: "Frescolita", required: true }], placeholder: true },
+          { name: "Malta", description: "Malta bien fría.", productType: "malt beverage bottle", price: 1, bgColor: "#3D2B1F", floating: ["ice"], placeholder: true },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // 2. NONNA PIZZA — PLACEHOLDER completo
+  // ---------------------------------------------------------------------------
+  {
+    slug: "nonna-pizza",
+    name: "Nonna Pizza",
+    tagline: "Pizza artesanal al horno de leña",
+    brandPhrase: "Hecha con el amor de la nonna",
+    brandHighlight: "amor",
+    category: "pizza",
+    description: "Masa madre de 48 horas, salsa de tomate casera y quesos del páramo.",
+    theme: { primary: "#D7263D", secondary: "#FFF3E0", accent: "#2E933C", background: "#140A0B", text: "#FFF3E0" },
+    phone: "+58 414-000-0002",
+    whatsapp: "584140000002",
+    address: "Av. Principal, frente a la plaza, La Grita",
+    isOpen: true,
+    openingHours: everyDay("12:00", "22:30"),
+    avgPrepMinutes: 25,
+    minOrder: 5,
+    paymentInfo: demoPayment("Nonna Pizza", "0414-0000002"),
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["todo"],
+    categories: [
+      {
+        name: "Pizzas",
+        products: [
+          {
+            name: "La Margarita", description: "Salsa de tomate casera, mozzarella fresca y albahaca.", productType: "margherita pizza", price: 7, bgColor: "#D7263D", featured: true,
+            floating: ["tomato", "basil", "cheese"],
+            options: [
+              { group: "Tamaño", name: "Personal (25 cm)", required: true },
+              { group: "Tamaño", name: "Mediana (33 cm)", extraPrice: 4, required: true },
+              { group: "Tamaño", name: "Familiar (40 cm)", extraPrice: 8, required: true },
+              { group: "Extras", name: "Borde relleno de queso", extraPrice: 2, maxSelect: 3 },
+              { group: "Extras", name: "Extra queso", extraPrice: 1.5, maxSelect: 3 },
+            ],
+          },
+          {
+            name: "Pepperoni Lover", description: "Doble pepperoni, mozzarella y orégano.", productType: "pepperoni pizza", price: 9, bgColor: "#9E2A2B", featured: true,
+            floating: ["pepperoni", "cheese", "chili"],
+            options: [
+              { group: "Tamaño", name: "Personal (25 cm)", required: true },
+              { group: "Tamaño", name: "Mediana (33 cm)", extraPrice: 4, required: true },
+              { group: "Tamaño", name: "Familiar (40 cm)", extraPrice: 8, required: true },
+              { group: "Extras", name: "Borde relleno de queso", extraPrice: 2, maxSelect: 2 },
+            ],
+          },
+          {
+            name: "La Andina", description: "Jamón, maíz tierno, queso ahumado y champiñones.", productType: "ham corn and mushroom pizza", price: 10, bgColor: "#E09F3E", featured: true,
+            floating: ["ham", "corn", "mushroom", "cheese"],
+            options: [
+              { group: "Tamaño", name: "Personal (25 cm)", required: true },
+              { group: "Tamaño", name: "Mediana (33 cm)", extraPrice: 4, required: true },
+              { group: "Tamaño", name: "Familiar (40 cm)", extraPrice: 8, required: true },
+            ],
+          },
+          {
+            name: "Cuatro Quesos", description: "Mozzarella, queso de año, parmesano y queso azul.", productType: "four cheese pizza", price: 10, bgColor: "#F4D35E",
+            floating: ["cheese", "basil"],
+            options: [
+              { group: "Tamaño", name: "Personal (25 cm)", required: true },
+              { group: "Tamaño", name: "Mediana (33 cm)", extraPrice: 4, required: true },
+              { group: "Tamaño", name: "Familiar (40 cm)", extraPrice: 8, required: true },
+            ],
+          },
+        ],
+      },
+      {
+        name: "Pastas",
+        products: [
+          { name: "Lasaña de la Nonna", description: "Capas de pasta, boloñesa, bechamel y queso gratinado.", productType: "lasagna portion", price: 8, bgColor: "#BC4749", floating: ["tomato", "cheese", "basil"] },
+          { name: "Spaghetti al Pesto", description: "Pesto de albahaca fresca, parmesano y nueces.", productType: "spaghetti with pesto", price: 7, bgColor: "#386641", floating: ["basil", "garlic", "cheese"] },
+        ],
+      },
+      {
+        name: "Bebidas",
+        products: [
+          { name: "Refresco 1,5 L", description: "Coca-Cola, Pepsi o Frescolita.", productType: "soda bottle", price: 2.5, bgColor: "#9B2226", floating: ["ice"] },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // 3. AL MEDINA — comida árabe — PLACEHOLDER completo
+  // ---------------------------------------------------------------------------
+  {
+    slug: "al-medina",
+    name: "Al Medina",
+    tagline: "Shawarma y sabores del Medio Oriente",
+    brandPhrase: "El sabor que viaja hasta tu mesa",
+    brandHighlight: "viaja",
+    category: "arabe",
+    description: "Shawarmas al trompo, falafel crujiente y platos árabes como en casa de la abuela libanesa.",
+    theme: { primary: "#1B998B", secondary: "#F4E9CD", accent: "#E9C46A", background: "#08110F", text: "#F4E9CD" },
+    phone: "+58 414-000-0003",
+    whatsapp: "584140000003",
+    address: "Carrera 4, Sector El Mirador, La Grita",
+    isOpen: true,
+    openingHours: everyDay("11:00", "22:00"),
+    avgPrepMinutes: 15,
+    minOrder: 3,
+    paymentInfo: demoPayment("Al Medina", "0414-0000003"),
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["todo"],
+    categories: [
+      {
+        name: "Shawarmas",
+        products: [
+          {
+            name: "Shawarma de Pollo", description: "Pollo al trompo, salsa de ajo, tomate, pepinillo y papitas en pan árabe.", productType: "chicken shawarma wrap", price: 5, bgColor: "#1B998B", featured: true,
+            floating: ["garlic", "tomato", "pickle", "pita"],
+            options: [
+              { group: "Extras", name: "Extra pollo", extraPrice: 1.5, maxSelect: 2 },
+              { group: "Extras", name: "Queso", extraPrice: 0.8, maxSelect: 1 },
+              { group: "Quitar", name: "Sin ajo", maxSelect: 2 },
+              { group: "Quitar", name: "Sin pepinillo", maxSelect: 2 },
+            ],
+          },
+          {
+            name: "Shawarma Mixto", description: "Pollo y carne al trompo con tahini, ensalada fresca y salsa de ajo.", productType: "mixed meat shawarma wrap", price: 6.5, bgColor: "#E76F51", featured: true,
+            floating: ["tomato", "onion", "lettuce", "garlic"],
+            options: [
+              { group: "Extras", name: "Extra carne", extraPrice: 1.5, maxSelect: 2 },
+              { group: "Picante", name: "Con ají", maxSelect: 1 },
+            ],
+          },
+          { name: "Falafel Wrap", description: "Falafel de garbanzo, hummus, tomate y hierbabuena.", productType: "falafel wrap", price: 5, bgColor: "#6A994E", featured: true, floating: ["chickpea", "mint", "tomato", "lemon"] },
+        ],
+      },
+      {
+        name: "Platos",
+        products: [
+          { name: "Plato Árabe", description: "Kibbe, tabule, hummus, falafel y pan pita.", productType: "middle eastern platter", price: 9, bgColor: "#E9C46A", floating: ["chickpea", "mint", "lemon", "olive"] },
+          { name: "Kibbe Frito x3", description: "Croquetas de trigo y carne con especias.", productType: "fried kibbeh", price: 3.5, bgColor: "#A44A3F", floating: ["mint", "lemon"] },
+          { name: "Hummus con Pita", description: "Crema de garbanzo con aceite de oliva y pimentón.", productType: "hummus bowl with pita", price: 4, bgColor: "#DDB892", floating: ["chickpea", "pita", "olive"] },
+        ],
+      },
+      {
+        name: "Bebidas",
+        products: [
+          { name: "Limonada con Hierbabuena", description: "Limonada frapé con hierbabuena fresca.", productType: "mint lemonade glass", price: 2, bgColor: "#95D5B2", floating: ["lemon", "mint", "ice"] },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // 4. DULCE PÁRAMO — postres y café — PLACEHOLDER completo
+  // ---------------------------------------------------------------------------
+  {
+    slug: "dulce-paramo",
+    name: "Dulce Páramo",
+    tagline: "Postres andinos y café de altura",
+    brandPhrase: "Lo más dulce de los Andes",
+    brandHighlight: "dulce",
+    category: "postres",
+    description: "Fresas de nuestra tierra, tortas caseras y café tachirense recién colado.",
+    theme: { primary: "#E07A9F", secondary: "#FFF0F3", accent: "#8D5B4C", background: "#140B0F", text: "#FFF0F3" },
+    phone: "+58 414-000-0004",
+    whatsapp: "584140000004",
+    address: "Calle 5 con Carrera 2, Centro, La Grita",
+    isOpen: true,
+    openingHours: everyDay("09:00", "20:00"),
+    avgPrepMinutes: 10,
+    minOrder: 2,
+    paymentInfo: demoPayment("Dulce Páramo", "0414-0000004"),
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["todo"],
+    categories: [
+      {
+        name: "Postres",
+        products: [
+          { name: "Fresas con Crema", description: "Fresas frescas de la zona con crema chantilly casera.", productType: "strawberries with whipped cream cup", price: 3.5, bgColor: "#E5383B", featured: true, floating: ["strawberry", "cream"], options: [{ group: "Toppings", name: "Leche condensada", extraPrice: 0.5, maxSelect: 3 }, { group: "Toppings", name: "Chocolate", extraPrice: 0.5, maxSelect: 3 }, { group: "Toppings", name: "Galleta triturada", extraPrice: 0.5, maxSelect: 3 }] },
+          { name: "Cheesecake de Fresa", description: "Base de galleta, crema de queso y mermelada de fresa natural.", productType: "strawberry cheesecake slice", price: 4, bgColor: "#E07A9F", featured: true, floating: ["strawberry", "cream"] },
+          { name: "Torta Tres Leches", description: "Bizcocho esponjoso bañado en tres leches y merengue.", productType: "tres leches cake slice", price: 3.5, bgColor: "#F2CC8F", featured: true, floating: ["cream", "cinnamon"] },
+          { name: "Quesillo", description: "El clásico venezolano con caramelo.", productType: "venezuelan flan quesillo slice", price: 2.5, bgColor: "#C68B59", floating: ["caramel"] },
+          { name: "Brownie con Helado", description: "Brownie tibio de chocolate con helado de vainilla.", productType: "chocolate brownie with vanilla ice cream", price: 4, bgColor: "#5E3023", floating: ["chocolate", "cream"] },
+        ],
+      },
+      {
+        name: "Café y bebidas calientes",
+        products: [
+          { name: "Café con Leche", description: "Café tachirense de altura con leche cremosa.", productType: "latte coffee cup", price: 1.5, bgColor: "#6F4E37", floating: ["coffee"] },
+          { name: "Chocolate Caliente Andino", description: "Chocolate espeso con queso ahumado, como en el páramo.", productType: "hot chocolate mug", price: 2, bgColor: "#3E1F15", floating: ["chocolate", "cinnamon", "cheese"] },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // 5. EL FOGÓN ANDINO — comida criolla — PLACEHOLDER completo
+  // ---------------------------------------------------------------------------
+  {
+    slug: "el-fogon-andino",
+    name: "El Fogón Andino",
+    tagline: "Comida criolla y desayunos andinos",
+    brandPhrase: "Sabor de casa, como el de mamá",
+    brandHighlight: "casa",
+    category: "criolla",
+    description: "Pastelitos andinos, arepas de trigo y pizca como se hacen en Táchira.",
+    theme: { primary: "#C8553D", secondary: "#F5E6CC", accent: "#588157", background: "#130C09", text: "#F5E6CC" },
+    phone: "+58 414-000-0005",
+    whatsapp: "584140000005",
+    address: "Sector Los Cedros, La Grita",
+    isOpen: true,
+    openingHours: everyDay("06:30", "15:00"),
+    avgPrepMinutes: 15,
+    minOrder: 2,
+    paymentInfo: demoPayment("El Fogón Andino", "0414-0000005"),
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["todo"],
+    categories: [
+      {
+        name: "Desayunos",
+        products: [
+          { name: "Pastelitos Andinos x3", description: "Masa de trigo crujiente rellena de carne, pollo o queso con arroz.", productType: "andean fried pastries pastelitos", price: 2.5, bgColor: "#C8553D", featured: true, floating: ["cheese", "chili"], options: [{ group: "Relleno", name: "Carne", required: true, maxSelect: 3 }, { group: "Relleno", name: "Pollo", required: true, maxSelect: 3 }, { group: "Relleno", name: "Queso con arroz", required: true, maxSelect: 3 }] },
+          { name: "Arepa de Trigo Rellena", description: "Arepa andina de trigo con queso, jamón y mantequilla.", productType: "andean wheat arepa sandwich", price: 3.5, bgColor: "#DDA15E", featured: true, floating: ["cheese", "ham"] },
+          { name: "Pizca Andina", description: "Caldo de papa, huevo, leche, cilantro y queso. Con arepa.", productType: "andean potato soup with egg", price: 4, bgColor: "#588157", featured: true, floating: ["cilantro", "egg", "potato", "cheese"] },
+        ],
+      },
+      {
+        name: "Almuerzos",
+        products: [
+          { name: "Pabellón Criollo", description: "Carne mechada, caraotas, arroz y tajadas.", productType: "venezuelan pabellon criollo plate", price: 7, bgColor: "#9C6644", floating: ["pepper", "onion"] },
+          { name: "Mute Tachirense", description: "Sopa espesa de maíz pelado, carne y verduras.", productType: "hearty corn and meat soup", price: 6, bgColor: "#BC6C25", floating: ["corn", "potato", "cilantro"] },
+        ],
+      },
+      {
+        name: "Bebidas",
+        products: [
+          { name: "Chicha Andina", description: "Bebida tradicional de arroz fermentado, dulce y cremosa.", productType: "chicha rice drink glass", price: 1.5, bgColor: "#EDE0D4", floating: ["cinnamon", "ice"] },
+          { name: "Café Negro", description: "Guayoyo o negrito, recién colado.", productType: "black coffee cup", price: 1, bgColor: "#3D2B1F", floating: ["coffee"] },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // 6. POLLOS LA MONTAÑA — pollo en brasa — PLACEHOLDER completo
+  // ---------------------------------------------------------------------------
+  {
+    slug: "pollos-la-montana",
+    name: "Pollos La Montaña",
+    tagline: "Pollo en brasa con leña",
+    brandPhrase: "Dorado, jugoso y de aquí",
+    brandHighlight: "jugoso",
+    category: "pollo",
+    description: "Pollo marinado 24 horas y asado a la brasa. Con yuca, ensalada y hallaquitas.",
+    theme: { primary: "#E85D04", secondary: "#FFEDD8", accent: "#FFBA08", background: "#140A04", text: "#FFEDD8" },
+    phone: "+58 414-000-0006",
+    whatsapp: "584140000006",
+    address: "Vía principal, Sector San Antonio, La Grita",
+    isOpen: false,
+    openingHours: everyDay("11:00", "21:00"),
+    avgPrepMinutes: 20,
+    minOrder: 3,
+    paymentInfo: demoPayment("Pollos La Montaña", "0414-0000006"),
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["todo"],
+    categories: [
+      {
+        name: "Pollos",
+        products: [
+          { name: "Pollo Entero", description: "Pollo entero en brasa con 2 contornos.", productType: "whole roasted chicken", price: 12, bgColor: "#E85D04", featured: true, floating: ["chicken", "cassava", "lettuce"], options: [{ group: "Contornos", name: "Yuca", required: true, maxSelect: 2 }, { group: "Contornos", name: "Ensalada", required: true, maxSelect: 2 }, { group: "Contornos", name: "Papas", required: true, maxSelect: 2 }, { group: "Contornos", name: "Hallaquitas", required: true, maxSelect: 2 }] },
+          { name: "Medio Pollo", description: "Medio pollo en brasa con 1 contorno.", productType: "half roasted chicken", price: 6.5, bgColor: "#DC2F02", featured: true, floating: ["chicken", "cassava"], options: [{ group: "Contorno", name: "Yuca", required: true }, { group: "Contorno", name: "Ensalada", required: true }, { group: "Contorno", name: "Papas", required: true }] },
+          { name: "Cuarto de Pollo", description: "Cuarto de pollo con hallaquita.", productType: "quarter roasted chicken", price: 3.5, bgColor: "#F48C06", floating: ["chicken"] },
+          { name: "Combo Familiar", description: "Pollo entero, yuca, ensalada, 4 hallaquitas y refresco 1,5 L.", productType: "family roasted chicken meal", price: 18, bgColor: "#FFBA08", featured: true, floating: ["chicken", "cassava", "lettuce", "tomato"] },
+        ],
+      },
+      {
+        name: "Contornos",
+        products: [
+          { name: "Yuca Frita", description: "Porción de yuca frita con guasacaca.", productType: "fried cassava sticks", price: 2, bgColor: "#E9C46A", floating: ["cassava", "avocado"] },
+          { name: "Ensalada Rallada", description: "Repollo, zanahoria y aderezo de la casa.", productType: "coleslaw salad bowl", price: 1.5, bgColor: "#90BE6D", floating: ["lettuce"] },
+          { name: "Hallaquitas x2", description: "Bollitos de maíz tiernos.", productType: "corn dough rolls", price: 1, bgColor: "#F4D35E", floating: ["corn"] },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------------
+  // 7. FRESCA VIDA — jugos y batidos — PLACEHOLDER completo
+  // ---------------------------------------------------------------------------
+  {
+    slug: "fresca-vida",
+    name: "Fresca Vida",
+    tagline: "Jugos, batidos y bowls naturales",
+    brandPhrase: "Frutas del páramo en tu vaso",
+    brandHighlight: "páramo",
+    category: "bebidas",
+    description: "Fruta fresca de los campos de Jáuregui, sin conservantes.",
+    theme: { primary: "#43AA8B", secondary: "#EFFFF8", accent: "#F9844A", background: "#07120E", text: "#EFFFF8" },
+    phone: "+58 414-000-0007",
+    whatsapp: "584140000007",
+    address: "Calle 2, Centro, La Grita",
+    isOpen: true,
+    openingHours: everyDay("08:00", "19:00"),
+    avgPrepMinutes: 8,
+    minOrder: 2,
+    paymentInfo: demoPayment("Fresca Vida", "0414-0000007"),
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["todo"],
+    categories: [
+      {
+        name: "Jugos y batidos",
+        products: [
+          { name: "Jugo de Fresa", description: "Fresas de la zona licuadas al momento.", productType: "strawberry juice glass", price: 2.5, bgColor: "#E5383B", featured: true, floating: ["strawberry", "ice", "mint"], options: [{ group: "Preparación", name: "En agua", required: true }, { group: "Preparación", name: "En leche", extraPrice: 0.5, required: true }, { group: "Azúcar", name: "Sin azúcar", maxSelect: 1 }] },
+          { name: "Batido de Mora", description: "Mora andina, leche y un toque de vainilla.", productType: "blackberry smoothie glass", price: 3, bgColor: "#5A189A", featured: true, floating: ["blackberry", "cream", "ice"] },
+          { name: "Merengada de Fresa", description: "Fresa, leche y helado de vainilla.", productType: "strawberry milkshake", price: 3.5, bgColor: "#F28482", floating: ["strawberry", "cream"] },
+          { name: "Limonada Frapé", description: "Limón, hielo frapé y hierbabuena.", productType: "frozen lemonade glass", price: 2.5, bgColor: "#FFD60A", floating: ["lemon", "mint", "ice"] },
+          { name: "Jugo Verde Detox", description: "Espinaca, piña, pepino y limón.", productType: "green detox juice glass", price: 3, bgColor: "#43AA8B", featured: true, floating: ["spinach", "pineapple", "cucumber", "lemon"] },
+        ],
+      },
+      {
+        name: "Bowls",
+        products: [
+          { name: "Bowl de Frutas", description: "Fresa, cambur, piña, mora, granola y miel.", productType: "fruit bowl with granola", price: 4, bgColor: "#F9844A", floating: ["strawberry", "banana", "pineapple", "blackberry"] },
+        ],
+      },
+    ],
+  },
+];
+
+/** Zonas de envío de La Grita. PLACEHOLDER: reemplazar con /materiales/zonas.md */
+export const SEED_ZONES: { name: string; deliveryFee: number; etaMinutes: number }[] = [
+  { name: "Centro", deliveryFee: 1, etaMinutes: 10 },
+  { name: "Los Cedros", deliveryFee: 1.5, etaMinutes: 15 },
+  { name: "El Mirador", deliveryFee: 1.5, etaMinutes: 15 },
+  { name: "San Antonio", deliveryFee: 2, etaMinutes: 20 },
+  { name: "La Laguna", deliveryFee: 2, etaMinutes: 20 },
+  { name: "Las Flores", deliveryFee: 2.5, etaMinutes: 25 },
+  { name: "Afueras (vía principal)", deliveryFee: 3.5, etaMinutes: 30 },
+];
+
+/** Repartidores de ejemplo. PLACEHOLDER: reemplazar con /materiales/repartidores.md */
+export const SEED_DRIVERS: { fullName: string; phone: string; vehicle: string; plate: string }[] = [
+  { fullName: "Repartidor Uno", phone: "+58 414-100-0001", vehicle: "Moto", plate: "AA0B01C" },
+  { fullName: "Repartidor Dos", phone: "+58 414-100-0002", vehicle: "Moto", plate: "AA0B02C" },
+  { fullName: "Repartidor Tres", phone: "+58 414-100-0003", vehicle: "Moto", plate: "AA0B03C" },
+];

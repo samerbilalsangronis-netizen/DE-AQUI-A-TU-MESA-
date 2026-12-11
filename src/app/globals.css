@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   De Aquí a Tu Mesa — Tokens de diseño
+   Tema base: oscuro cálido + terracota + crema. Cada negocio sobreescribe las
+   variables --brand-* (ver components/theme/BusinessTheme.tsx).
+   ============================================================================= */
+
+:root {
+  --ink: #0f0d0b;
+  --ink-2: #191510;
+  --ink-3: #241e18;
+  --line: rgba(246, 241, 231, 0.08);
+  --cream: #f6f1e7;
+  --muted: #a89f91;
+  --terracotta: #e4572e;
+  --success: #3ccf91;
+  --warning: #f2b705;
+  --danger: #ff4d4f;
+
+  /* Marca activa (plataforma por defecto) */
+  --brand-primary: var(--terracotta);
+  --brand-secondary: var(--cream);
+  --brand-accent: #f2b705;
+  --brand-background: var(--ink);
+  --brand-text: var(--cream);
+  --brand-on-primary: #0f0d0b;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bottom-nav-h: 68px;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+  --color-terracotta: var(--terracotta);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-2: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-bg: var(--brand-background);
+  --color-brand-text: var(--brand-text);
+  --color-on-brand: var(--brand-on-primary);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+html {
+  background: var(--brand-background);
+  color: var(--brand-text);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Sin zoom accidental en iOS: inputs ≥ 16px */
+input, select, textarea { font-size: max(16px, 1rem); }
+
+/* Scroll sin barras visibles */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+::selection { background: var(--brand-primary); color: var(--brand-on-primary); }
+
+:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; border-radius: 8px; }
+
+@layer components {
+  /* Título display condensado itálico (estilo "LA CRUJIENTE") */
+  .display {
+    font-family: var(--font-display);
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+  }
+
+  /* Palabra resaltada tipo marcador */
+  .mark {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.18em;
+    margin: 0 -0.05em;
+    color: var(--brand-on-primary);
+    isolation: isolate;
+  }
+  .mark::before {
+    content: "";
+    position: absolute;
+    inset: 0.08em -0.02em 0.02em;
+    background: var(--brand-primary);
+    border-radius: 0.12em;
+    transform: rotate(-1.5deg) skewX(-6deg);
+    z-index: -1;
+  }
+  /* Variante para usar sobre el color de marca (invierte los colores) */
+  .on-brand .mark { color: var(--brand-primary); }
+  .on-brand .mark::before { background: var(--brand-on-primary); }
+
+  /* Skeleton con shimmer */
+  .skeleton {
+    background: linear-gradient(90deg, var(--ink-2) 0%, var(--ink-3) 50%, var(--ink-2) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 16px;
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--ink) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  .pressable { transition: transform 120ms var(--ease-out-expo); }
+  .pressable:active { transform: scale(0.97); }
+
+  .pb-safe-nav { padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 16px); }
+  .pt-safe { padding-top: var(--safe-top); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
