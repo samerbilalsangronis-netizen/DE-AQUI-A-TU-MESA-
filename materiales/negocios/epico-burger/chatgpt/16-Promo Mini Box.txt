@@ -1,0 +1,8 @@
+[Attach the photo] Recreate THIS exact product following all the rules of this chat.
+Product: "Promo Mini Box" — 4 mini burgers de carne, queso, tocineta y vegetales + papas a la francesa con queso fundido y tocineta.
+EXACT CONTENT, bottom to top (keep this order, quantities and colors): four mini cheeseburgers (golden brioche buns, beef, cheddar, bacon, lettuce, red onion) arranged in a tight group around a pile of french fries covered with melted cheddar and bacon bits.
+KEEP: the fries with melted cheese and bacon (they are part of the combo).
+REMOVE: the blue plate, wooden board, plate, flames, smoke, price tag, text and the whole background.
+It must be recognizably the same box of four mini cheeseburgers with loaded fries, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated, every ingredient visible.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.

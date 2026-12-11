@@ -175,3 +175,12 @@ input, select, textarea { font-size: max(16px, 1rem); }
 .hero-float { animation: hero-float 5s ease-in-out infinite; will-change: transform; }
 .hero-float-slow { animation: hero-float-slow 6s ease-in-out infinite; }
 .hero-marquee { animation: hero-marquee 40s linear infinite; }
+@keyframes embers-flicker {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  23% { opacity: 0.82; transform: scaleY(0.97); }
+  41% { opacity: 0.95; transform: scaleY(1.03); }
+  67% { opacity: 0.78; transform: scaleY(0.98); }
+  84% { opacity: 0.92; transform: scaleY(1.02); }
+}
+.embers-flicker { transform-origin: 50% 100%; animation: embers-flicker 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .embers-flicker { animation: none; } }

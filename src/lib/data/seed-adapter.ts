@@ -28,7 +28,7 @@ export function seedBusinessToDomain(b: SeedBusiness, index: number): BusinessWi
     brand_highlight: b.brandHighlight,
     category: b.category,
     description: b.description,
-    logo_url: null,
+    logo_url: b.logo ?? null,
     cover_url: null,
     theme: b.theme,
     phone: b.phone,

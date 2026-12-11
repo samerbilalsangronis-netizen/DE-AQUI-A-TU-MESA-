@@ -50,6 +50,8 @@ export interface SeedBusiness {
   category: BusinessCategory;
   description: string;
   theme: BusinessTheme;
+  /** Ícono cuadrado (tarjetas, avatares) */
+  logo?: string;
   phone: string;
   whatsapp: string;
   address: string;
@@ -147,7 +149,13 @@ const RAW_BUSINESSES: SeedBusiness[] = [
     brandHighlight: "hazaña",
     category: "hamburguesas",
     description: "Hamburguesas, choripanes y papas cargadas a la parrilla. Todas con papas a la francesa.",
-    theme: { primary: "#F2B705", secondary: "#1A1A1A", accent: "#E85D04", background: "#0D0A07", text: "#FFF8E1" },
+    theme: {
+      primary: "#F2B705", secondary: "#1A1A1A", accent: "#E85D04", background: "#0D0A07", text: "#FFF8E1",
+      hero_effect: "embers",
+      wordmark: "/businesses/epico-burger/logo-claro.webp",
+      wordmark_on_light: "/businesses/epico-burger/logo-oscuro.webp",
+    },
+    logo: "/businesses/epico-burger/icono.webp",
     phone: "+58 414-000-0001", // PLACEHOLDER
     whatsapp: "584140000001", // PLACEHOLDER
     address: "La Grita, Táchira", // PLACEHOLDER: dirección exacta
@@ -157,19 +165,19 @@ const RAW_BUSINESSES: SeedBusiness[] = [
     minOrder: 0,
     paymentInfo: demoPayment("Épico Burger", "0414-0000001"), // PLACEHOLDER
     acceptedPaymentMethods: ALL_METHODS,
-    placeholderFields: ["teléfono", "dirección", "horario", "datos de pago", "precios de refrescos", "logo en PNG"],
+    placeholderFields: ["teléfono", "dirección", "horario", "datos de pago", "precios de refrescos"],
     categories: [
       {
         name: "Hamburguesas",
         products: [
           {
             name: "Mini Burger", description: "100 gr de jugosa carne, en una cama de platanito triturado, queso americano, tocineta y papas a la francesa + jugo de néctar de fruta y huevito sorpresa.",
-            productType: "kids mini cheeseburger with bacon", price: 25000, bgColor: "#E07A9F",
+            productType: "kids mini cheeseburger with bacon", price: 25000, bgColor: "#FF8C1A",
             floating: ["plantain", "cheese", "bacon", "potato"], options: ADICIONALES,
           },
           {
             name: "Nápoles", description: "150 gr de jugosa carne, rebanadas de tomate a la parrilla, hojas de albahaca fresca, queso mozzarella, lechuga y papas a la francesa.",
-            productType: "caprese burger with mozzarella grilled tomato and basil", price: 25000, bgColor: "#386641",
+            productType: "caprese burger with mozzarella grilled tomato and basil", price: 25000, bgColor: "#E85D04",
             floating: ["tomato", "basil", "cheese", "lettuce"], options: ADICIONALES,
           },
           {
@@ -179,47 +187,47 @@ const RAW_BUSINESSES: SeedBusiness[] = [
           },
           {
             name: "Berlín", description: "150 gr de jugosa carne, queso mozzarella, queso cheddar, bañado en salsa de tocineta de la casa y papas a la francesa.",
-            productType: "cheeseburger smothered in creamy bacon sauce", price: 28000, bgColor: "#7B2CBF", featured: true,
+            productType: "cheeseburger smothered in creamy bacon sauce", price: 28000, bgColor: "#FF6B00", featured: true,
             floating: ["bacon", "cheese", "sauce", "potato"], options: ADICIONALES,
           },
           {
             name: "Buenos Aires", description: "150 gr de jugosa carne en una deliciosa salsa blanca de champiñones y pimienta, tocineta, vegetales frescos y papas a la francesa.",
-            productType: "burger with creamy mushroom pepper sauce", price: 30000, bgColor: "#1D3557",
+            productType: "burger with creamy mushroom pepper sauce", price: 30000, bgColor: "#F48C06",
             floating: ["mushroom", "bacon", "lettuce", "tomato"], options: ADICIONALES,
           },
           {
             name: "Dublín", description: "150 gr de jugosa carne marinada y flameada en whisky, tocineta tostada, jamón ahumado, queso americano, cebolla grille, vegetales frescos y papas a la francesa.",
-            productType: "whisky glazed burger with bacon and smoked ham", price: 30000, bgColor: "#6F4E37", featured: true,
+            productType: "whisky glazed burger with bacon and smoked ham", price: 30000, bgColor: "#C1121F", featured: true,
             floating: ["bacon", "ham", "onion", "cheese", "lettuce"], options: ADICIONALES,
           },
           {
             name: "Montreal", description: "200 gr de chuleta ahumada, en una cama de platanito triturado, cebolla caramelizada con salsa BBQ, queso mozzarella, lechuga, tomate y papas a la francesa.",
-            productType: "smoked pork chop burger with bbq caramelized onion", price: 30000, bgColor: "#9C6644",
+            productType: "smoked pork chop burger with bbq caramelized onion", price: 30000, bgColor: "#FF9E00",
             floating: ["plantain", "onion", "tomato", "lettuce", "cheese"], options: ADICIONALES,
           },
           {
             name: "Londres", description: "150 gr de croqueta de pollo crispy bañado en fondue de queso cheddar, chips de tocineta tostada, maíz, vegetales frescos y papas a la francesa.",
-            productType: "crispy chicken burger drenched in cheddar fondue with bacon bits and corn", price: 35000, bgColor: "#E85D04", featured: true,
+            productType: "crispy chicken burger drenched in cheddar fondue with bacon bits and corn", price: 35000, bgColor: "#FFA31A", featured: true,
             floating: ["cheese", "corn", "bacon", "lettuce"], options: ADICIONALES,
           },
           {
             name: "Manhattan", description: "250 gr de pechuga crispy bañado en una deliciosa salsa Chick-Fil-A, doble tocineta crujiente, vegetales frescos y papas a la francesa.",
-            productType: "crispy chicken breast burger with honey mustard sauce and double bacon", price: 35000, bgColor: "#5A189A",
+            productType: "crispy chicken breast burger with honey mustard sauce and double bacon", price: 35000, bgColor: "#DC2F02",
             floating: ["chicken", "bacon", "sauce", "lettuce"], options: ADICIONALES,
           },
           {
             name: "Rosario", description: "100 gr de pechuga al grill, 100 gr de carne de res al grill, chorizo parrillero, todo bañado en el auténtico chimichurri, vegetales frescos y papas a la francesa.",
-            productType: "mixed grill burger with chicken beef and chorizo in chimichurri", price: 38000, bgColor: "#2D6A4F", featured: true,
+            productType: "mixed grill burger with chicken beef and chorizo in chimichurri", price: 38000, bgColor: "#E85D04", featured: true,
             floating: ["parsley", "sausage", "garlic", "chili", "lettuce"], options: ADICIONALES,
           },
           {
             name: "Nueva York", description: "300 gr de jugosa carne, doble queso cheddar, doble tocineta caramelizada y papas a la francesa.",
-            productType: "double cheeseburger with double caramelized bacon", price: 38000, bgColor: "#C1121F", featured: true,
+            productType: "double cheeseburger with double caramelized bacon", price: 38000, bgColor: "#D00000", featured: true,
             floating: ["cheese", "bacon", "beef", "potato"], options: ADICIONALES,
           },
           {
             name: "Chicago", description: "300 gr de jugosa carne o pollo, doble queso americano, doble tocineta, huevo, vegetales frescos y papas a la francesa.",
-            productType: "towering double cheeseburger with bacon and egg", price: 40000, bgColor: "#F2B705", featured: true,
+            productType: "towering double cheeseburger with bacon and egg", price: 40000, bgColor: "#FFB000", featured: true,
             floating: ["cheese", "bacon", "lettuce", "tomato", "onion", "egg"], options: [...PROTEINA, ...ADICIONALES],
           },
         ],
@@ -229,17 +237,17 @@ const RAW_BUSINESSES: SeedBusiness[] = [
         products: [
           {
             name: "Córdoba", description: "Pan brioche, 200 gr de chorizo, chimichurri, queso mozzarella y papas a la francesa.",
-            productType: "choripan chorizo sandwich in brioche with chimichurri and melted mozzarella", price: 30000, bgColor: "#2E933C",
+            productType: "choripan chorizo sandwich in brioche with chimichurri and melted mozzarella", price: 30000, bgColor: "#E85D04",
             floating: ["sausage", "parsley", "cheese", "potato"], options: [...CHORIZO, ...ADICIONALES],
           },
           {
             name: "Roma", description: "Pan brioche, 200 gr de chorizo, queso mozzarella, tomates a la parrilla, pesto y papas a la francesa.",
-            productType: "choripan chorizo sandwich with mozzarella grilled tomato and pesto", price: 30000, bgColor: "#BC4749",
+            productType: "choripan chorizo sandwich with mozzarella grilled tomato and pesto", price: 30000, bgColor: "#D7263D",
             floating: ["sausage", "tomato", "basil", "cheese"], options: [...CHORIZO, ...ADICIONALES],
           },
           {
             name: "Oklahoma", description: "Pan brioche, 200 gr de chorizo, cebolla caramelizada, queso cheddar, chips de tocineta y papas a la francesa.",
-            productType: "choripan chorizo sandwich with cheddar caramelized onion and bacon bits", price: 30000, bgColor: "#E1AD01",
+            productType: "choripan chorizo sandwich with cheddar caramelized onion and bacon bits", price: 30000, bgColor: "#FF9E00",
             floating: ["sausage", "onion", "cheese", "bacon"], options: [...CHORIZO, ...ADICIONALES],
           },
         ],
@@ -254,7 +262,7 @@ const RAW_BUSINESSES: SeedBusiness[] = [
           },
           {
             name: "Papas Épico", description: "300 gr de papas a la francesa, fondue de queso cheddar, tocineta y maíz.",
-            productType: "loaded french fries with cheddar fondue bacon and corn", price: 25000, bgColor: "#F6BD60",
+            productType: "loaded french fries with cheddar fondue bacon and corn", price: 25000, bgColor: "#FFB000",
             floating: ["potato", "cheese", "bacon", "corn"],
             options: [
               { group: "Agrégale proteína", name: "Pollo crispy", extraPrice: 7000 },
@@ -266,17 +274,17 @@ const RAW_BUSINESSES: SeedBusiness[] = [
           },
           {
             name: "Nuggets Kids", description: "240 gr de papas a la francesa, 4 nuggets de pollo, jugo de néctar de fruta y huevito sorpresa.",
-            productType: "kids meal chicken nuggets with french fries", price: 25000, bgColor: "#4CC9F0",
+            productType: "kids meal chicken nuggets with french fries", price: 25000, bgColor: "#FF8C1A",
             floating: ["chicken", "potato"],
           },
           {
             name: "Nuggets Épico", description: "240 gr de papas a la francesa y 4 nuggets de pollo.",
-            productType: "chicken nuggets with french fries", price: 20000, bgColor: "#F4A261",
+            productType: "chicken nuggets with french fries", price: 20000, bgColor: "#E85D04",
             floating: ["chicken", "potato"],
           },
           {
             name: "Servicio de Papas", description: "Porción de papas a la francesa.",
-            productType: "portion of golden french fries", price: 12000, bgColor: "#E9A23B",
+            productType: "portion of golden french fries", price: 12000, bgColor: "#FFA31A",
             floating: ["potato"],
           },
         ],

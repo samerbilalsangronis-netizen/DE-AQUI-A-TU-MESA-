@@ -9,8 +9,11 @@ export function HeroTopBar({
   subtitle,
   backHref,
   links = [],
+  logo,
 }: {
   title: string;
+  /** Logo horizontal del negocio (reemplaza el nombre en texto) */
+  logo?: string | null;
   subtitle?: string;
   backHref?: string;
   links?: { href: string; label: string }[];
@@ -26,8 +29,13 @@ export function HeroTopBar({
           <LogoMark />
         )}
         <div className="min-w-0 leading-tight">
-          <p className="display truncate text-xl md:text-2xl">{title}</p>
-          {subtitle && <p className="hidden truncate text-[10px] font-bold uppercase tracking-[0.25em] opacity-70 md:block">{subtitle}</p>}
+          {logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logo} alt={title} className="h-9 w-auto md:h-12" />
+          ) : (
+            <p className="display truncate text-xl md:text-2xl">{title}</p>
+          )}
+          {subtitle && !logo && <p className="hidden truncate text-[10px] font-bold uppercase tracking-[0.25em] opacity-70 md:block">{subtitle}</p>}
         </div>
         <nav className="ml-auto hidden items-center gap-6 text-sm font-semibold md:flex">
           {links.map((l) => (

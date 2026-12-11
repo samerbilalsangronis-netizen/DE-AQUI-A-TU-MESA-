@@ -1,0 +1,7 @@
+[Attach the photo] Recreate THIS exact product following all the rules of this chat.
+Product: "Nueva York" — 300 gr de jugosa carne, doble queso cheddar, doble tocineta caramelizada y papas a la francesa.
+EXACT CONTENT, bottom to top (keep this order, quantities and colors): golden bottom bun; thick seared beef patty; square cheddar cheese slice melting over the edges; strips of glossy caramelized bacon; second thick seared beef patty; second cheddar slice; more caramelized bacon strips sticking out; shiny golden brioche top bun.
+REMOVE: fries, wooden board, plate, flames, smoke, price tag, text and the whole background.
+It must be recognizably the same double cheeseburger with double caramelized bacon, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated, every ingredient visible.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.

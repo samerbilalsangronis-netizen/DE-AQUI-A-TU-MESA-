@@ -1,0 +1,8 @@
+[Attach the photo] Recreate THIS exact product following all the rules of this chat.
+Product: "Papas Épico" — 300 gr de papas a la francesa, fondue de queso cheddar, tocineta y maíz.
+EXACT CONTENT, bottom to top (keep this order, quantities and colors): a generous pile of thick golden french fries completely covered with glossy cheddar fondue, crispy bacon bits and sweet corn kernels, in a simple matte black paper food tray (no logo).
+KEEP: the fries (they are the product) and a plain matte black paper tray instead of the checkered paper.
+REMOVE: wooden board, plate, flames, smoke, price tag, text and the whole background.
+It must be recognizably the same loaded french fries with cheddar fondue bacon and corn, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated, every ingredient visible.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.

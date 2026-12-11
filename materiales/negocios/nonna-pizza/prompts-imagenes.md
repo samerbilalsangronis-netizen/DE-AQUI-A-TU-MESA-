@@ -15,13 +15,13 @@
 ## 0. Prompt maestro (pegar primero)
 
 ```
-You are my food photographer and retoucher for "Nonna Pizza". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
+You are my food photographer and retoucher for "Nonna Pizza". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with its real ingredients flying around it (I will also ask you for those ingredients one by one). I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
 
 FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
 REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
 
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 
@@ -61,7 +61,7 @@ Fondo en la app: `#D7263D` · Ingredientes flotantes: Tomate, Albahaca, Queso
 ```
 Ultra-realistic commercial food photo of "La Margarita", a margherita pizza: Salsa de tomate casera, mozzarella fresca y albahaca.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the margherita pizza seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -76,7 +76,7 @@ Fondo en la app: `#9E2A2B` · Ingredientes flotantes: Pepperoni, Queso, Ají pic
 ```
 Ultra-realistic commercial food photo of "Pepperoni Lover", a pepperoni pizza: Doble pepperoni, mozzarella y orégano.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the pepperoni pizza seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -91,7 +91,7 @@ Fondo en la app: `#E09F3E` · Ingredientes flotantes: Jamón, Maíz, Champiñón
 ```
 Ultra-realistic commercial food photo of "La Andina", a ham corn and mushroom pizza: Jamón, maíz tierno, queso ahumado y champiñones.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the ham corn and mushroom pizza seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -106,7 +106,7 @@ Fondo en la app: `#F4D35E` · Ingredientes flotantes: Queso, Albahaca
 ```
 Ultra-realistic commercial food photo of "Cuatro Quesos", a four cheese pizza: Mozzarella, queso de año, parmesano y queso azul.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the four cheese pizza seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -123,7 +123,7 @@ Fondo en la app: `#BC4749` · Ingredientes flotantes: Tomate, Queso, Albahaca
 ```
 Ultra-realistic commercial food photo of "Lasaña de la Nonna", a lasagna portion: Capas de pasta, boloñesa, bechamel y queso gratinado.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the lasagna portion seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -138,7 +138,7 @@ Fondo en la app: `#386641` · Ingredientes flotantes: Albahaca, Ajo, Queso
 ```
 Ultra-realistic commercial food photo of "Spaghetti al Pesto", a spaghetti with pesto: Pesto de albahaca fresca, parmesano y nueces.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the spaghetti with pesto seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -155,7 +155,7 @@ Fondo en la app: `#9B2226` · Ingredientes flotantes: Hielo
 ```
 Ultra-realistic commercial food photo of "Refresco 1,5 L", a soda bottle: Coca-Cola, Pepsi o Frescolita.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the soda bottle seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.

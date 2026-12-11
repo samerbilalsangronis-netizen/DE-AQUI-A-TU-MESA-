@@ -86,6 +86,7 @@ export function BusinessExperience({ business }: { business: BusinessWithMenu })
           <HeroTopBar
             title={business.name}
             subtitle={business.tagline ?? undefined}
+            logo={business.theme.wordmark}
             backHref="/"
             links={[
               { href: "#menu", label: "Menú" },

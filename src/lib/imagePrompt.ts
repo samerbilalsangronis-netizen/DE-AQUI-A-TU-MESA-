@@ -19,7 +19,24 @@ export interface ImagePromptInput {
   productType: string | null;
   bgColor: string;
   floating?: string[];
+  /** Notas de fidelidad escritas mirando la foto original */
+  notes?: ProductPhotoNotes;
 }
+
+export interface ProductPhotoNotes {
+  /** Capas / contenido exacto, de abajo hacia arriba */
+  layers: string;
+  /** Qué se conserva aunque normalmente se quite (ej. papas en un combo) */
+  keep?: string;
+  /** Qué quitar además de lo habitual (ej. cajita de jugo de marca) */
+  remove?: string;
+}
+
+export type LightingMood = "embers" | undefined;
+
+const MOOD: Record<NonNullable<LightingMood>, string> = {
+  embers: `MOOD: the website background is pure black with glowing embers and sparks, so light every product as if it floats above a hot charcoal grill: strong warm orange-amber rim light from below and behind, soft white key light from the top-left, deep rich shadows, glistening surfaces. Do NOT draw flames, embers or smoke in the image (the website adds them).`,
+};
 
 const OUTPUT_RULES = [
   `OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background ${CHROMA_HEX}: no gradient, no vignette, no floor, no shadow, no reflection.`,
@@ -28,20 +45,21 @@ const OUTPUT_RULES = [
 
 const STYLE_RULES = [
   `STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.`,
-  `Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.`,
+  `Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).`,
   `Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.`,
   `Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.`,
 ].join("\n");
 
 /** Mensaje maestro: se pega UNA vez al inicio del chat; fija las reglas para toda la serie. */
-export function masterPrompt(businessName: string): string {
+export function masterPrompt(businessName: string, mood?: LightingMood): string {
   return [
-    `You are my food photographer and retoucher for "${businessName}". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.`,
+    `You are my food photographer and retoucher for "${businessName}". Its menu website shows every product huge, cut out and floating over ${mood === "embers" ? "a black background with glowing embers" : "a solid color background that changes between products"}, with its real ingredients flying around it (I will also ask you for those ingredients one by one). I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.`,
     ``,
     `FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.`,
     `REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.`,
     ``,
     STYLE_RULES,
+    ...(mood ? [MOOD[mood]] : []),
     ``,
     OUTPUT_RULES,
     ``,
@@ -52,10 +70,14 @@ export function masterPrompt(businessName: string): string {
 
 /** Mejorar una foto existente del menú (se adjunta la foto original). */
 export function improvePrompt(p: ImagePromptInput): string {
+  const n = p.notes;
   return [
-    `[Attach the original photo] Recreate this product following all the rules of this chat.`,
+    `[Attach the photo] Recreate THIS exact product following all the rules of this chat.`,
     `Product: "${p.name}" — ${clean(p.description)}`,
-    `It must look like the same ${p.productType ?? "dish"}, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated.`,
+    ...(n ? [`EXACT CONTENT, bottom to top (keep this order, quantities and colors): ${clean(n.layers)}`] : []),
+    ...(n?.keep ? [`KEEP: ${clean(n.keep)}`] : []),
+    `REMOVE: ${n?.remove ? `${n.remove.replace(/\.$/, "")}, ` : ""}${n?.keep ? "" : "fries, "}wooden board, plate, flames, smoke, price tag, text and the whole background.`,
+    `It must be recognizably the same ${p.productType ?? "dish"}, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated, every ingredient visible.`,
     OUTPUT_RULES,
   ].join("\n");
 }

@@ -33,6 +33,7 @@ import { formatPrice } from "@/lib/format";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { FloatingElement } from "@/types/domain";
+import { Embers } from "./Embers";
 import { ProductArt } from "./ProductArt";
 
 export interface HeroSlide {
@@ -60,6 +61,11 @@ export interface HeroSlide {
   href?: string;
   badge?: string;
   available?: boolean;
+  /** Fondo especial: "embers" = negro con brasas (glow = tono del fuego) */
+  effect?: "embers";
+  glow?: string;
+  /** Logo del negocio sobre el título (hero del inicio) */
+  logo?: string | null;
 }
 
 interface ProductHeroProps {
@@ -199,8 +205,17 @@ export function ProductHero({
         transition={{ duration: reduced ? 0.2 : 0.9, ease: EASE_OUT_EXPO }}
         onAnimationComplete={() => setBaseColor(slide.bg)}
       />
+      {slide.effect === "embers" && (
+        <Embers
+          glow={slide.glow ?? "#E85D04"}
+          flareKey={slide.id}
+          density={tier === "high" ? 110 : 40}
+          reduced={!!reduced}
+        />
+      )}
       {/* viñeta para profundidad y legibilidad */}
       <div
+        hidden={slide.effect === "embers"}
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
@@ -310,6 +325,9 @@ export function ProductHero({
             exit="exit"
             variants={{ show: { transition: { staggerChildren: 0.06 } }, exit: { transition: { staggerChildren: 0.02 } } }}
           >
+            {slide.logo && (
+              <motion.img variants={fadeItem} src={slide.logo} alt="" className="mb-3 h-12 w-auto md:mb-4 md:h-20" />
+            )}
             <motion.p variants={fadeItem} className="text-[11px] font-extrabold uppercase tracking-[0.25em] opacity-80">
               {slide.badge ? <span className="mr-2 rounded-full px-2 py-0.5" style={{ background: withAlpha(fg, 0.12) }}>{slide.badge}</span> : null}
               {slide.eyebrow}

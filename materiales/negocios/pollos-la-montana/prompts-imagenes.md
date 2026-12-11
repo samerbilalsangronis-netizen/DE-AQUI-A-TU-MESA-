@@ -15,13 +15,13 @@
 ## 0. Prompt maestro (pegar primero)
 
 ```
-You are my food photographer and retoucher for "Pollos La Montaña". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
+You are my food photographer and retoucher for "Pollos La Montaña". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with its real ingredients flying around it (I will also ask you for those ingredients one by one). I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
 
 FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
 REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
 
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 
@@ -61,7 +61,7 @@ Fondo en la app: `#E85D04` · Ingredientes flotantes: Pollo, Yuca, Lechuga
 ```
 Ultra-realistic commercial food photo of "Pollo Entero", a whole roasted chicken: Pollo entero en brasa con 2 contornos.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the whole roasted chicken seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -76,7 +76,7 @@ Fondo en la app: `#DC2F02` · Ingredientes flotantes: Pollo, Yuca
 ```
 Ultra-realistic commercial food photo of "Medio Pollo", a half roasted chicken: Medio pollo en brasa con 1 contorno.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the half roasted chicken seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -91,7 +91,7 @@ Fondo en la app: `#F48C06` · Ingredientes flotantes: Pollo
 ```
 Ultra-realistic commercial food photo of "Cuarto de Pollo", a quarter roasted chicken: Cuarto de pollo con hallaquita.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the quarter roasted chicken seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -106,7 +106,7 @@ Fondo en la app: `#FFBA08` · Ingredientes flotantes: Pollo, Yuca, Lechuga, Toma
 ```
 Ultra-realistic commercial food photo of "Combo Familiar", a family roasted chicken meal: Pollo entero, yuca, ensalada, 4 hallaquitas y refresco 1,5 L.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the family roasted chicken meal seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -123,7 +123,7 @@ Fondo en la app: `#E9C46A` · Ingredientes flotantes: Yuca, Aguacate
 ```
 Ultra-realistic commercial food photo of "Yuca Frita", a fried cassava sticks: Porción de yuca frita con guasacaca.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the fried cassava sticks seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -138,7 +138,7 @@ Fondo en la app: `#90BE6D` · Ingredientes flotantes: Lechuga
 ```
 Ultra-realistic commercial food photo of "Ensalada Rallada", a coleslaw salad bowl: Repollo, zanahoria y aderezo de la casa.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the coleslaw salad bowl seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -153,7 +153,7 @@ Fondo en la app: `#F4D35E` · Ingredientes flotantes: Maíz
 ```
 Ultra-realistic commercial food photo of "Hallaquitas x2", a corn dough rolls: Bollitos de maíz tiernos.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the corn dough rolls seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.

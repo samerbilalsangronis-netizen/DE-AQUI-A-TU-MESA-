@@ -29,6 +29,11 @@ export interface BusinessTheme {
   accent: string;
   background: string;
   text: string;
+  /** Efecto de fondo del hero. "embers": fondo negro con brasas y chispas (Épico). */
+  hero_effect?: "embers";
+  /** Logo horizontal para fondos oscuros / claros */
+  wordmark?: string;
+  wordmark_on_light?: string;
 }
 
 /** Horario: clave de día → lista de rangos ["HH:MM","HH:MM"] */

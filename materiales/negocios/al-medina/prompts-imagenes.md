@@ -15,13 +15,13 @@
 ## 0. Prompt maestro (pegar primero)
 
 ```
-You are my food photographer and retoucher for "Al Medina". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with ingredients flying around it. I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
+You are my food photographer and retoucher for "Al Medina". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with its real ingredients flying around it (I will also ask you for those ingredients one by one). I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
 
 FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
 REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
 
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 
@@ -61,7 +61,7 @@ Fondo en la app: `#1B998B` · Ingredientes flotantes: Ajo, Tomate, Pepinillo, Pa
 ```
 Ultra-realistic commercial food photo of "Shawarma de Pollo", a chicken shawarma wrap: Pollo al trompo, salsa de ajo, tomate, pepinillo y papitas en pan árabe.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the chicken shawarma wrap seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -76,7 +76,7 @@ Fondo en la app: `#E76F51` · Ingredientes flotantes: Tomate, Cebolla, Lechuga, 
 ```
 Ultra-realistic commercial food photo of "Shawarma Mixto", a mixed meat shawarma wrap: Pollo y carne al trompo con tahini, ensalada fresca y salsa de ajo.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the mixed meat shawarma wrap seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -91,7 +91,7 @@ Fondo en la app: `#6A994E` · Ingredientes flotantes: Garbanzo, Hierbabuena, Tom
 ```
 Ultra-realistic commercial food photo of "Falafel Wrap", a falafel wrap: Falafel de garbanzo, hummus, tomate y hierbabuena.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the falafel wrap seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -108,7 +108,7 @@ Fondo en la app: `#E9C46A` · Ingredientes flotantes: Garbanzo, Hierbabuena, Lim
 ```
 Ultra-realistic commercial food photo of "Plato Árabe", a middle eastern platter: Kibbe, tabule, hummus, falafel y pan pita.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the middle eastern platter seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -123,7 +123,7 @@ Fondo en la app: `#A44A3F` · Ingredientes flotantes: Hierbabuena, Limón
 ```
 Ultra-realistic commercial food photo of "Kibbe Frito x3", a fried kibbeh: Croquetas de trigo y carne con especias.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the fried kibbeh seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -138,7 +138,7 @@ Fondo en la app: `#DDB892` · Ingredientes flotantes: Garbanzo, Pan pita, Aceitu
 ```
 Ultra-realistic commercial food photo of "Hummus con Pita", a hummus bowl with pita: Crema de garbanzo con aceite de oliva y pimentón.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the hummus bowl with pita seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
@@ -155,7 +155,7 @@ Fondo en la app: `#95D5B2` · Ingredientes flotantes: Limón, Hierbabuena, Hielo
 ```
 Ultra-realistic commercial food photo of "Limonada con Hierbabuena", a mint lemonade glass: Limonada frapé con hierbabuena fresca.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Hero 3/4 front view of the mint lemonade glass seen slightly from below, tilted about 5°, the product floating in the air.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.

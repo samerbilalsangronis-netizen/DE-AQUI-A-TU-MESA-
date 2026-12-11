@@ -3,7 +3,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { FloatingCartButton } from "@/components/cart/CartButton";
 import { HeroTopBar } from "@/components/hero/HeroTopBar";
 import { ProductHero } from "@/components/hero/ProductHero";
-import { showcaseSlides } from "@/components/hero/slides";
+import { heroProducts, showcaseSlides } from "@/components/hero/slides";
 import { BrandPhrase } from "@/components/ui/BrandPhrase";
 import { BUSINESS_CATEGORIES } from "@/config/businesses.seed";
 import { getBusinesses, getBusinessWithMenu, getZones } from "@/lib/data/catalog";
@@ -15,8 +15,10 @@ export default async function HomePage() {
   const minFee = zones.length ? Math.min(...zones.map((z) => z.delivery_fee)) : 0;
   // Producto estrella de cada negocio (para la tarjeta)
   const menus = await Promise.all(businesses.map((b) => getBusinessWithMenu(b.slug)));
-  const heroOf = (slug: string) =>
-    menus.find((m) => m?.slug === slug)?.categories.flatMap((c) => c.products).find((p) => p.is_featured);
+  const heroOf = (slug: string) => {
+    const m = menus.find((x) => x?.slug === slug);
+    return m ? heroProducts(m)[0]?.product : undefined;
+  };
   const openCount = businesses.filter((b) => b.is_open).length;
   const categories = [...new Set(businesses.map((b) => b.category))];
   // Hero: primero los abiertos

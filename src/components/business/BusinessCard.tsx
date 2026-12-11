@@ -1,4 +1,5 @@
 import { Clock, Star } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { BUSINESS_CATEGORIES, type BusinessCategory } from "@/config/businesses.seed";
 import { themeStyle } from "@/components/theme/BusinessTheme";
@@ -26,14 +27,28 @@ export function BusinessCard({
     >
       <div
         className="relative aspect-[16/10] overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${business.theme.primary}, ${withAlpha(business.theme.primary, 0.55)})` }}
+        style={{
+          background:
+            business.theme.hero_effect === "embers"
+              ? `radial-gradient(ellipse 70% 60% at 65% 110%, ${withAlpha(business.theme.accent, 0.85)}, ${withAlpha(business.theme.accent, 0.2)} 45%, transparent 75%), ${business.theme.background}`
+              : `linear-gradient(135deg, ${business.theme.primary}, ${withAlpha(business.theme.primary, 0.55)})`,
+        }}
       >
-        <span className="display pointer-events-none absolute -left-2 bottom-0 select-none text-[88px] leading-none text-black/10">
-          {business.name}
-        </span>
+        {business.theme.wordmark ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={business.theme.wordmark} alt="" className="pointer-events-none absolute bottom-3 left-3 z-10 h-12 w-auto drop-shadow-lg" />
+        ) : (
+          <span className="display pointer-events-none absolute -left-2 bottom-0 select-none text-[88px] leading-none text-black/10">
+            {business.name}
+          </span>
+        )}
         {heroProduct && (
-          <div className="absolute -right-6 -top-4 w-[58%] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105">
-            <ProductPlaceholder name={heroProduct.name} color={heroProduct.bg_color} />
+          <div className="absolute -right-6 -top-4 aspect-square w-[58%] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105">
+            {heroProduct.image_cutout_url ? (
+              <Image src={heroProduct.image_cutout_url} alt="" fill sizes="(min-width: 768px) 20vw, 50vw" className="object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)]" />
+            ) : (
+              <ProductPlaceholder name={heroProduct.name} color={heroProduct.bg_color} />
+            )}
           </div>
         )}
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />

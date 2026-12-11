@@ -1,0 +1,7 @@
+[Attach the photo] Recreate THIS exact product following all the rules of this chat.
+Product: "Córdoba" — Pan brioche, 200 gr de chorizo, chimichurri, queso mozzarella y papas a la francesa.
+EXACT CONTENT, bottom to top (keep this order, quantities and colors): long toasted golden brioche roll (hot-dog style) filled with a split grilled chorizo, covered with melted golden mozzarella and generous green chimichurri on top.
+REMOVE: fries, wooden board, plate, flames, smoke, price tag, text and the whole background.
+It must be recognizably the same choripan chorizo sandwich in brioche with chimichurri and melted mozzarella, but shot in a premium studio: tack sharp, juicy, perfectly lit, isolated, every ingredient visible.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.

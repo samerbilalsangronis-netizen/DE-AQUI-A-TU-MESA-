@@ -19,6 +19,21 @@ export function heroProducts(b: BusinessWithMenu): { product: FullProduct; categ
   return (featured.length >= 2 ? featured : all).slice(0, 8);
 }
 
+/** Fondo del slide: color del producto, o negro con brasas (el color del producto pasa a ser el fuego). */
+function surface(b: BusinessWithMenu, p: Product): Pick<HeroSlide, "bg" | "accent" | "effect" | "glow"> {
+  if (b.theme.hero_effect === "embers") {
+    const bg = b.theme.background;
+    return { bg, effect: "embers", glow: p.bg_color, accent: ctaColor(bg, [b.theme.primary, b.theme.accent]) };
+  }
+  return { bg: p.bg_color, accent: ctaColor(p.bg_color, [b.theme.accent, b.theme.primary, b.theme.secondary]) };
+}
+
+/** Logo horizontal que se lee sobre ese fondo. */
+export function wordmarkFor(b: BusinessWithMenu, bg: string): string | null {
+  const lightBg = readableOn(bg) === "#0F0D0B";
+  return (lightBg ? b.theme.wordmark_on_light : b.theme.wordmark) ?? b.theme.wordmark ?? null;
+}
+
 export function productSlides(b: BusinessWithMenu): HeroSlide[] {
   const list = heroProducts(b);
   return list.map(({ product: p, category }, i) => {
@@ -30,8 +45,7 @@ export function productSlides(b: BusinessWithMenu): HeroSlide[] {
       subtitle: p.description,
       description: null,
       price: p.price,
-      bg: p.bg_color,
-      accent: ctaColor(p.bg_color, [b.theme.accent, b.theme.primary, b.theme.secondary]),
+      ...surface(b, p),
       watermark: p.name.replace(/^(la|el|los|las)\s+/i, ""),
       emoji: productEmoji(p.product_type),
       imageUrl: p.image_cutout_url,
@@ -61,8 +75,8 @@ export function showcaseSlides(businesses: BusinessWithMenu[]): HeroSlide[] {
         highlight: b.brand_highlight,
         description: p.description,
         price: p.price,
-        bg: p.bg_color,
-        accent: ctaColor(p.bg_color, [b.theme.accent, b.theme.secondary, b.theme.primary]),
+        ...surface(b, p),
+        logo: wordmarkFor(b, surface(b, p).bg),
         watermark: b.name,
         emoji: productEmoji(p.product_type),
         imageUrl: p.image_cutout_url,
