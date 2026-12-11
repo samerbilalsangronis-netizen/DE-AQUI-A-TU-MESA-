@@ -74,6 +74,7 @@ negocios del seed (`src/config/businesses.seed.ts`) y los paneles piden configur
 | `npm run db:seed:users` | Crea los usuarios de prueba en Supabase Auth |
 | `npm run prompts` | Regenera `materiales/negocios/<slug>/prompts-imagenes.md` (prompts para ChatGPT) |
 | `npm run images` | Copia las fotos de `/materiales/negocios/<slug>/productos/` a `public/products` (recorte de fondo + WebP) |
+| `npm run preview:build` | Vista previa estática de la tienda en `preview/site/` (para compartir como página; correr después de `npm run build`) |
 | `npm run placeholders` | Copia los emojis Twemoji usados como imagen provisional |
 | `npm run db:types` | Genera tipos de Supabase (`supabase link` antes) |
 
