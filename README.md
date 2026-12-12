@@ -11,7 +11,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 |---|---|---|
 | 1 | Base: proyecto, migraciones, RLS, auth con roles, seed de 7 negocios, layout y tokens | ✅ |
 | 2 | Tienda pública (hero animado, carrito, checkout, seguimiento, buscador, mis pedidos) | ✅ (falta cargar menús y datos reales) |
-| 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ⏳ |
+| 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ✅ |
 | 4 | Delivery (disponibilidad, despacho atómico) | ⏳ |
 | 5 | PWA + Web Push | ⏳ |
 | 6 | Métricas, reportes y admin | ⏳ |
@@ -35,6 +35,21 @@ negocios del seed (`src/config/businesses.seed.ts`) y los paneles piden configur
 En modo demo también se puede **hacer un pedido completo**: queda guardado en el teléfono y su estado
 avanza solo (aceptado a los 15 s, en camino a los 2 min, entregado a los 3 min) para probar el seguimiento
 y la calificación.
+
+### Panel del negocio
+
+| Ruta | Quién | Pantalla |
+|---|---|---|
+| `/panel` | Dueño | Inicio con accesos |
+| `/panel/cocina` | Dueño y cocina | Pedidos en vivo (KDS): Nuevos · En preparación · Listos · En camino, alarma repetida, comprobantes, pago verificado, pantalla encendida |
+| `/panel/menu` | Dueño | Categorías, productos y extras; arrastrar para ordenar; agotado con un toque; fotos |
+| `/panel/ajustes` | Dueño | Abierto/cerrado, horarios, preparación, pedido mínimo, contacto, pagos y usuarios de cocina |
+
+**Sin Supabase (modo demo):** en `/login` eliges un negocio y entras a su panel. Abre la tienda en otra
+pestaña y haz un pedido: llega a la cocina con alarma, y lo que hagas (aceptar, listo…) se ve en el
+seguimiento del cliente. Los cambios del menú y los ajustes se ven en la tienda de ese mismo navegador.
+
+La cocina necesita que alguien toque la pantalla una vez para poder sonar (regla de los navegadores).
 
 ### Rutas de la tienda
 

@@ -7,5 +7,7 @@ export async function POST(request: NextRequest) {
     const supabase = await getSupabaseServerClient();
     await supabase.auth.signOut();
   }
-  return NextResponse.redirect(new URL("/login", request.url), { status: 303 });
+  const res = NextResponse.redirect(new URL("/login", request.url), { status: 303 });
+  res.cookies.delete("dam-demo-panel");
+  return res;
 }

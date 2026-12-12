@@ -5,12 +5,14 @@ export function toHash(href: string): string {
   const path = pathPart.replace(/^\/+|\/+$/g, "");
   const known = (window as unknown as { __SLUGS__: string[] }).__SLUGS__ ?? [];
   if (!path) return "#inicio";
+  if (path === "login") return "#panel";
   const [first, second] = path.split("/");
   const ok =
     (known.includes(first) && (!second || second === "pedido")) ||
     (first === "pedido" && !!second) ||
     path === "pedidos" ||
-    path === "buscar";
+    path === "buscar" ||
+    first === "panel";
   return ok ? `#${path}${query ? `?${query}` : ""}` : "#proximamente";
 }
 type Props = React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean; scroll?: boolean; replace?: boolean };

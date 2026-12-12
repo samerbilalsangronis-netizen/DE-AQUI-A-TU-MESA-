@@ -5,14 +5,12 @@ import { getPanelContext } from "@/lib/panel";
 export const dynamic = "force-dynamic";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-  const { profile, business } = await getPanelContext("/panel");
-  const isOwner = profile.role === "business_owner";
+  const { profile, business, isOwner, demo } = await getPanelContext("/panel");
   const nav = isOwner
     ? [
-        { href: "/panel", label: "Métricas" },
+        { href: "/panel", label: "Inicio" },
         { href: "/panel/cocina", label: "Cocina" },
         { href: "/panel/menu", label: "Menú" },
-        { href: "/panel/reportes", label: "Reportes" },
         { href: "/panel/ajustes", label: "Ajustes" },
       ]
     : [{ href: "/panel/cocina", label: "Cocina" }];
@@ -21,7 +19,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       title={business.name}
       subtitle={`${profile.full_name ?? profile.email} · ${isOwner ? "Dueño" : "Cocina"}`}
       theme={business.theme}
+      logo={business.logo_url}
       nav={nav}
+      notice={demo ? "Modo demo: los pedidos y cambios se guardan solo en este navegador." : undefined}
     >
       {children}
     </PanelShell>

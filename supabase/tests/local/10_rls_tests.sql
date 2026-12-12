@@ -238,6 +238,21 @@ select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001
 select t_assert((select count(*) from orders) = 1, 'admin: ve todos los pedidos');
 reset role;
 
+-- Menú: la cocina solo marca agotado; el dueño edita; otro negocio no toca nada
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a2', false); -- staff Épico
+update products set is_available = false where id = (select v::uuid from t_vars where k = 'p_epica');
+select t_assert((select not is_available from products where id = (select v::uuid from t_vars where k = 'p_epica')), 'menú: la cocina marca agotado');
+select t_expect_error($$ update products set price = 1 where id = (select v::uuid from t_vars where k = 'p_epica') $$,
+  'DAM_FORBIDDEN', 'menú: la cocina no puede cambiar precios');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a1', false); -- dueño Épico
+update products set price = price + 1000, is_available = true where id = (select v::uuid from t_vars where k = 'p_epica');
+select t_assert((select is_available from products where id = (select v::uuid from t_vars where k = 'p_epica')), 'menú: el dueño edita su producto');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000b1', false); -- dueño Nonna
+update products set price = 1 where id = (select v::uuid from t_vars where k = 'p_epica');
+select t_assert((select price <> 1 from products where id = (select v::uuid from t_vars where k = 'p_epica')), 'menú: otro negocio no puede editar productos ajenos');
+reset role;
+
 -- Pedido para la prueba de concurrencia (aceptado y sin repartidor)
 insert into t_vars
 select 'order2', (place_order(

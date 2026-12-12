@@ -15,13 +15,15 @@ import { Sheet } from "@/components/ui/Sheet";
 import { productEmoji } from "@/config/productVisuals";
 import { formatPrice, toWhatsAppNumber } from "@/lib/format";
 import { fadeUp, stagger } from "@/lib/motion";
+import { useDemoBusiness } from "@/hooks/useDemoBusiness";
 import { useCart } from "@/stores/cart";
 import type { BusinessWithMenu, Product, ProductOption } from "@/types/domain";
 
 type FullProduct = Product & { options: ProductOption[] };
 
 /** Perfil de negocio: hero de producto + menú por categorías + carrito. */
-export function BusinessExperience({ business, minFee }: { business: BusinessWithMenu; minFee?: number }) {
+export function BusinessExperience({ business: initialBusiness, minFee }: { business: BusinessWithMenu; minFee?: number }) {
+  const business = useDemoBusiness(initialBusiness);
   const slides = useMemo(() => productSlides(business, minFee), [business, minFee]);
   const products = useMemo(() => business.categories.flatMap((c) => c.products), [business]);
   const [sheetProduct, setSheetProduct] = useState<FullProduct | null>(null);

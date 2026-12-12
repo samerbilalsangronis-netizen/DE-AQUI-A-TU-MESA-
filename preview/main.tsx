@@ -14,6 +14,10 @@ import { MyOrders } from "@/components/orders/MyOrders";
 import { OrderTracker } from "@/components/orders/OrderTracker";
 import { SearchView } from "@/components/search/SearchView";
 import { buildSearchIndex } from "@/lib/search";
+import { Kitchen } from "@/components/kitchen/Kitchen";
+import { MenuEditor } from "@/components/menu/MenuEditor";
+import { PanelShell } from "@/components/panel/PanelShell";
+import { Settings } from "@/components/settings/Settings";
 import { BrandPhrase } from "@/components/ui/BrandPhrase";
 import { BUSINESS_CATEGORIES } from "@/config/businesses.seed";
 import { demoBusinesses, demoZones } from "@/lib/data/seed-adapter";
@@ -34,7 +38,7 @@ function Home() {
       <ProductHero
         slides={slides}
         autoplayMs={4000}
-        header={<HeroTopBar title="De Aquí a Tu Mesa" subtitle="Delivery en La Grita" links={[{ href: "#negocios", label: "Negocios" }]} />}
+        header={<HeroTopBar title="De Aquí a Tu Mesa" subtitle="Delivery en La Grita" links={[{ href: "#negocios", label: "Negocios" }, { href: "#panel", label: "Soy aliado" }]} />}
       />
       <main className="mx-auto max-w-6xl px-4">
         <section className="py-10 md:py-16">
@@ -68,6 +72,56 @@ function Home() {
   );
 }
 
+/** Panel del negocio en modo demo: #panel/<negocio>/<cocina|menu|ajustes> */
+function PanelPicker() {
+  return (
+    <main className="mx-auto max-w-sm px-5 py-14">
+      <h1 className="display text-5xl">Panel de aliados</h1>
+      <p className="mb-6 mt-3 text-muted">Modo demo: entra al panel de un negocio. Haz un pedido en la tienda (en otra pestaña) y llegará a su cocina con alarma.</p>
+      <div className="grid gap-2">
+        {menus.map((b) => (
+          <a key={b.slug} href={`#panel/${b.slug}/cocina`} className="pressable flex h-14 items-center gap-3 rounded-2xl bg-ink-2 px-4 font-bold hover:bg-cream/5">
+            <span className="h-6 w-6 shrink-0 rounded-full" style={{ backgroundColor: b.theme.primary }} />
+            {b.name}
+          </a>
+        ))}
+      </div>
+      <a href="#inicio" className="mt-8 inline-block text-sm font-bold text-muted underline">Volver a la tienda</a>
+    </main>
+  );
+}
+
+function PanelView({ slug, section }: { slug: string; section: string }) {
+  const b = menus.find((m) => m.slug === slug);
+  if (!b) return <PanelPicker />;
+  const base = `/panel/${b.slug}`;
+  const { categories, ...business } = b;
+  return (
+    <PanelShell
+      title={b.name}
+      subtitle={`Dueño de ${b.name} · Dueño`}
+      theme={b.theme}
+      logo={b.logo_url}
+      logoutHref="/login"
+      notice="Modo demo: los pedidos y cambios se guardan solo en este navegador."
+      nav={[
+        { href: `${base}/cocina`, label: "Cocina" },
+        { href: `${base}/menu`, label: "Menú" },
+        { href: `${base}/ajustes`, label: "Ajustes" },
+        { href: "/", label: "Ver tienda" },
+      ]}
+    >
+      {section === "menu" ? (
+        <MenuEditor businessId={b.id} initial={categories} />
+      ) : section === "ajustes" ? (
+        <Settings business={business} staff={[]} demo />
+      ) : (
+        <Kitchen businessId={b.id} businessName={b.name} avgPrep={b.avg_prep_minutes} />
+      )}
+    </PanelShell>
+  );
+}
+
 function Soon() {
   return (
     <main className="grid min-h-[70dvh] place-items-center px-6 text-center">
@@ -75,6 +129,7 @@ function Soon() {
         <p className="display text-4xl text-cream">En construcción</p>
         <p className="mt-3 text-muted">Esta parte llega en las siguientes fases. Esta es una vista previa de la tienda.</p>
         <a href="#inicio" className="mt-6 inline-block rounded-full bg-terracotta px-6 py-3 font-bold text-ink">Volver al inicio</a>
+        <a href="#panel" className="mt-4 block text-sm font-bold text-muted underline">¿Tienes un negocio? Entra al panel de aliados (demo)</a>
       </div>
     </main>
   );
@@ -94,14 +149,15 @@ function App() {
   else if (first === "pedido" && second) view = <OrderTracker key={second} code={decodeURIComponent(second)} token={params.get("t")} />;
   else if (path === "pedidos") view = <MyOrders />;
   else if (path === "buscar") view = <SearchView index={searchIndex} initialQuery={params.get("q") ?? ""} />;
+  else if (first === "panel") view = second ? <PanelView slug={second} section={path.split("/")[2] ?? "cocina"} /> : <PanelPicker />;
   else if (path === "proximamente") view = <Soon />;
   else view = <Home />;
   return (
     <Providers>
-      <div className="pb-safe-nav md:pb-0">
+      <div className={first === "panel" ? "" : "pb-safe-nav md:pb-0"}>
         {view}
       </div>
-      <BottomNav />
+      {first !== "panel" && <BottomNav />}
     </Providers>
   );
 }

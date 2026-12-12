@@ -205,3 +205,13 @@ input, select, textarea { font-size: max(16px, 1rem); }
 @media (prefers-reduced-motion: reduce) {
   .hero-rays, .hero-shadow { animation: none; }
 }
+
+/* Cocina: pedido nuevo parpadea hasta que lo atiendan */
+@keyframes kds-blink {
+  0%, 100% { box-shadow: 0 0 0 3px var(--brand-primary), 0 0 0 0 color-mix(in oklab, var(--brand-primary) 50%, transparent); }
+  50% { box-shadow: 0 0 0 3px var(--brand-primary), 0 0 0 12px color-mix(in oklab, var(--brand-primary) 0%, transparent); }
+}
+.kds-new { animation: kds-blink 1.1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kds-new { animation: none; box-shadow: 0 0 0 3px var(--brand-primary); }
+}

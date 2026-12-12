@@ -42,3 +42,16 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
   const role = (profile?.role ?? "customer") as UserRole;
   redirect(safeNext(parsed.data.next, role));
 }
+
+/** Modo demo (sin Supabase): entra al panel de un negocio del seed. */
+export async function enterDemoPanel(formData: FormData) {
+  if (isSupabaseConfigured) redirect("/login");
+  const slug = String(formData.get("slug") ?? "");
+  const { getBusinesses } = await import("@/lib/data/catalog");
+  if (!(await getBusinesses()).some((b) => b.slug === slug)) redirect("/login");
+  const { cookies } = await import("next/headers");
+  const { DEMO_PANEL_COOKIE } = await import("@/lib/panel");
+  (await cookies()).set(DEMO_PANEL_COOKIE, slug, { path: "/", httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30 });
+  const next = String(formData.get("next") ?? "");
+  redirect(next.startsWith("/panel") ? next : "/panel/cocina");
+}

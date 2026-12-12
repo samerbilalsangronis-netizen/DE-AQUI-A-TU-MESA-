@@ -18,6 +18,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ProductArt } from "@/components/hero/ProductArt";
 import { themeStyle } from "@/components/theme/BusinessTheme";
 import { Button } from "@/components/ui/Button";
+import { useDemoBusiness } from "@/hooks/useDemoBusiness";
 import { useHydrated } from "@/hooks/useHydrated";
 import { parseDbError } from "@/lib/errors";
 import { formatPrice, PAYMENT_METHOD_LABEL } from "@/lib/format";
@@ -68,7 +69,8 @@ const inputCls =
   "h-14 w-full rounded-2xl border bg-ink-2 px-4 text-cream outline-none transition-colors placeholder:text-muted/70 focus:border-brand";
 
 /** Checkout de un negocio: datos, zona (calcula el envío), pago y comprobante. */
-export function Checkout({ business, zones }: { business: CheckoutBusiness; zones: Zone[] }) {
+export function Checkout({ business: initialBusiness, zones }: { business: CheckoutBusiness; zones: Zone[] }) {
+  const business = useDemoBusiness(initialBusiness);
   const hydrated = useHydrated();
   const { items, business: cartBusiness, clear } = useCart();
   const saved = useSavedCustomer((s) => s.customer);
