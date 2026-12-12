@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claves de avisos</title>
+<meta name="claude:search" content="Generador de claves VAPID para notificaciones Web Push, que funciona por completo en el navegador. Crea la clave pública, la privada y un secreto aleatorio, con botones para copiar cada uno y una guía de dónde pegarlos en Supabase. Parecido a un generador de contraseñas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#0f0d0b);--card:light-dark(#fffaf1,#191510);--ink:light-dark(#0f0d0b,#f6f1e7);--muted:light-dark(#6d6457,#a89f91);--line:light-dark(#e4dbcb,#2c251d);--brand:#e4572e;--warn:light-dark(#8a5a00,#f2b705)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#0f0d0b;padding:28px 20px 30px}
+header div,main{max-width:760px;margin:0 auto}
+h1{font:400 clamp(34px,7vw,52px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+header p{margin:10px 0 0;font-weight:600;max-width:60ch}
+main{padding:22px 16px 48px}
+.note{border-radius:18px;padding:14px 16px;background:light-dark(#fff3d6,#2a2210);color:var(--warn);font-weight:600;margin:0 0 20px}
+.key{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{font-size:17px}
+.tag{font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:light-dark(#efe7d8,#2c251d);color:var(--muted)}
+.tag.secret{background:#e4572e22;color:var(--brand)}
+.name{font:600 13px/1.4 ui-monospace,Menlo,monospace;color:var(--muted);margin:8px 0 6px}
+textarea{width:100%;font:14px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:none;overflow-wrap:anywhere}
+input{width:100%;font:16px Manrope,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
+.where{margin:8px 0 0;color:var(--muted);font-size:15px}
+button{font:800 15px Manrope,sans-serif;border:0;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.copy{margin-left:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+h2{font-size:20px;margin:30px 0 10px}
+ol{padding-left:22px;margin:0}
+li{margin:0 0 10px}
+code{font:14px ui-monospace,Menlo,monospace;background:light-dark(#efe7d8,#241e18);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.err{color:var(--brand);font-weight:800}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Claves de avisos</h1>
+  <p>Para las notificaciones de De Aquí a Tu Mesa. Se generan aquí mismo, en tu navegador: no se envían a ningún sitio.</p>
+</div></header>
+<main>
+  <p class="note">Cópialas ya en un lugar seguro (notas privadas o gestor de contraseñas). Si recargas la página salen otras nuevas. Nunca compartas la privada ni el secreto.</p>
+
+  <section class="key">
+    <div class="top"><b>Tu correo de contacto</b><span class="tag">VAPID_SUBJECT</span></div>
+    <p class="where">Los servicios de avisos (Google, Apple) lo usan solo si hay un problema. Se guarda como <code>mailto:tu@correo.com</code>.</p>
+    <input id="mail" type="email" placeholder="tu@correo.com" autocomplete="email">
+  </section>
+
+  <div id="keys"><p>Generando…</p></div>
+
+  <div class="row">
+    <button id="again" class="ghost" type="button">Generar otras</button>
+  </div>
+
+  <h2>Dónde va cada una</h2>
+  <ol>
+    <li>Supabase → <b>Edge Functions</b> → <b>Secrets</b> → agrega las 4 que dicen “Supabase” con el nombre exacto de la etiqueta.</li>
+    <li>La <b>pública</b> también va en tu hosting (Vercel → Settings → Environment Variables) como <code>NEXT_PUBLIC_VAPID_PUBLIC_KEY</code>.</li>
+    <li>El <b>secreto de la función</b> se usa una vez más en el SQL Editor (te lo indico en el siguiente paso).</li>
+  </ol>
+</main>
+<script>
+{
+  const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const hex = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => x.toString(16).padStart(2, "0")).join("");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const box = document.getElementById("keys");
+  const mail = document.getElementById("mail");
+  let rows = [];
+
+  function render() {
+    const m = mail.value.trim();
+    const subject = { label: "Contacto", name: "VAPID_SUBJECT", value: m ? "mailto:" + m : "", secret: false, where: "Supabase", ph: "Escribe tu correo arriba" };
+    box.innerHTML = [...rows, subject].map((r, i) => `
+      <section class="key">
+        <div class="top"><b>${esc(r.label)}</b><span class="tag${r.secret ? " secret" : ""}">${r.secret ? "secreta" : "se puede ver"}</span>
+          <button class="copy" type="button" data-i="${i}">Copiar</button></div>
+        <p class="name">${esc(r.name)}</p>
+        <textarea readonly rows="${r.value.length > 60 ? 3 : 1}" placeholder="${esc(r.ph || "")}">${esc(r.value)}</textarea>
+        <p class="where">Va en: ${esc(r.where)}</p>
+      </section>`).join("");
+    box.querySelectorAll(".copy").forEach((btn) => btn.addEventListener("click", async () => {
+      const ta = btn.closest(".key").querySelector("textarea");
+      if (!ta.value) return;
+      try { await navigator.clipboard.writeText(ta.value); btn.textContent = "Copiada ✓"; }
+      catch { ta.select(); btn.textContent = "Seleccionada: copia con Ctrl/⌘ C"; }
+      setTimeout(() => (btn.textContent = "Copiar"), 2200);
+    }));
+  }
+
+  async function generate() {
+    try {
+      const kp = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+      const pub = b64u(await crypto.subtle.exportKey("raw", kp.publicKey));
+      const priv = (await crypto.subtle.exportKey("jwk", kp.privateKey)).d;
+      rows = [
+        { label: "Clave pública", name: "VAPID_PUBLIC_KEY  y  NEXT_PUBLIC_VAPID_PUBLIC_KEY", value: pub, secret: false, where: "Supabase y Vercel" },
+        { label: "Clave privada", name: "VAPID_PRIVATE_KEY", value: priv, secret: true, where: "Supabase (solo ahí)" },
+        { label: "Secreto de la función", name: "PUSH_WEBHOOK_SECRET", value: hex(24), secret: true, where: "Supabase y una vez en el SQL Editor" },
+      ];
+      render();
+    } catch (e) {
+      box.innerHTML = '<p class="err">Este navegador no pudo generar las claves. Prueba en Chrome o Safari actualizados.</p>';
+    }
+  }
+
+  mail.addEventListener("input", render);
+  document.getElementById("again").addEventListener("click", generate);
+  generate();
+}
+</script>
+</body>
+</html>
