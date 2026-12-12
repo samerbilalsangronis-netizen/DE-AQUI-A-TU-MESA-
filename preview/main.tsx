@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { BusinessCard } from "@/components/business/BusinessCard";
 import { BusinessExperience } from "@/components/business/BusinessExperience";
@@ -18,6 +18,8 @@ import { Kitchen } from "@/components/kitchen/Kitchen";
 import { MenuEditor } from "@/components/menu/MenuEditor";
 import { PanelShell } from "@/components/panel/PanelShell";
 import { Settings } from "@/components/settings/Settings";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { DEMO_DOMAIN, DEMO_PASSWORD, matchDemoAccount } from "@/config/demoAccounts";
 import { BrandPhrase } from "@/components/ui/BrandPhrase";
 import { BUSINESS_CATEGORIES } from "@/config/businesses.seed";
 import { demoBusinesses, demoZones } from "@/lib/data/seed-adapter";
@@ -38,7 +40,7 @@ function Home() {
       <ProductHero
         slides={slides}
         autoplayMs={4000}
-        header={<HeroTopBar title="De Aquí a Tu Mesa" subtitle="Delivery en La Grita" links={[{ href: "#negocios", label: "Negocios" }, { href: "#panel", label: "Soy aliado" }]} />}
+        header={<HeroTopBar title="De Aquí a Tu Mesa" subtitle="Delivery en La Grita" links={[{ href: "#negocios", label: "Negocios" }] } />}
       />
       <main className="mx-auto max-w-6xl px-4">
         <section className="py-10 md:py-16">
@@ -66,34 +68,57 @@ function Home() {
           </div>
         </section>
       </main>
+      <SiteFooter />
       <CartDrawer />
       <FloatingCartButton />
     </>
   );
 }
 
-/** Panel del negocio en modo demo: #panel/<negocio>/<cocina|menu|ajustes> */
-function PanelPicker() {
+/** Sesión del panel en la vista previa (solo demo: la contraseña real la valida Supabase Auth) */
+const SESSION_KEY = "dam-demo-panel-session";
+
+/** Acceso de aliados: correo + contraseña de cada negocio (#panel o #aliados) */
+function PanelLogin() {
+  const [error, setError] = useState<string | null>(null);
   return (
-    <main className="mx-auto max-w-sm px-5 py-14">
+    <main className="pt-safe mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5 py-10">
       <h1 className="display text-5xl">Panel de aliados</h1>
-      <p className="mb-6 mt-3 text-muted">Modo demo: entra al panel de un negocio. Haz un pedido en la tienda (en otra pestaña) y llegará a su cocina con alarma.</p>
-      <div className="grid gap-2">
-        {menus.map((b) => (
-          <a key={b.slug} href={`#panel/${b.slug}/cocina`} className="pressable flex h-14 items-center gap-3 rounded-2xl bg-ink-2 px-4 font-bold hover:bg-cream/5">
-            <span className="h-6 w-6 shrink-0 rounded-full" style={{ backgroundColor: b.theme.primary }} />
-            {b.name}
-          </a>
-        ))}
-      </div>
-      <a href="#inicio" className="mt-8 inline-block text-sm font-bold text-muted underline">Volver a la tienda</a>
+      <p className="mb-6 mt-3 text-muted">Acceso para negocios. Cada cuenta tiene su propia contraseña.</p>
+      <p className="mb-6 rounded-2xl bg-warning/10 px-4 py-3 text-sm text-warning">
+        Modo demo: entra con <b>&lt;negocio&gt;@{DEMO_DOMAIN}</b> (ej. <b>fatness@{DEMO_DOMAIN}</b>) y la contraseña <b>{DEMO_PASSWORD}</b>.
+      </p>
+      <form
+        className="space-y-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          const slug = matchDemoAccount(String(f.get("email")), String(f.get("password")), menus.map((m) => m.slug));
+          if (!slug) return setError("Correo o contraseña incorrectos");
+          sessionStorage.setItem(SESSION_KEY, slug);
+          location.hash = `panel/${slug}/cocina`;
+        }}
+      >
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold text-muted">Correo</span>
+          <input name="email" type="email" required autoComplete="username" placeholder="tu@correo.com" className="h-14 w-full rounded-2xl border border-line bg-ink-2 px-4 text-cream outline-none focus:border-terracotta" />
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold text-muted">Contraseña</span>
+          <input name="password" type="password" required autoComplete="current-password" placeholder="••••••••" className="h-14 w-full rounded-2xl border border-line bg-ink-2 px-4 text-cream outline-none focus:border-terracotta" />
+        </label>
+        {error && <p role="alert" className="rounded-2xl bg-danger/10 px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
+        <button className="pressable h-14 w-full rounded-full bg-terracotta text-base font-bold text-ink">Entrar</button>
+      </form>
+      <a href="#inicio" className="mt-8 text-center text-sm text-muted">¿Eres cliente? No necesitas cuenta: <b className="text-cream underline">pide aquí</b>.</a>
     </main>
   );
 }
 
 function PanelView({ slug, section }: { slug: string; section: string }) {
   const b = menus.find((m) => m.slug === slug);
-  if (!b) return <PanelPicker />;
+  // cada negocio solo entra a SU panel
+  if (!b || sessionStorage.getItem(SESSION_KEY) !== b.slug) return <PanelLogin />;
   const base = `/panel/${b.slug}`;
   const { categories, ...business } = b;
   return (
@@ -102,7 +127,7 @@ function PanelView({ slug, section }: { slug: string; section: string }) {
       subtitle={`Dueño de ${b.name} · Dueño`}
       theme={b.theme}
       logo={b.logo_url}
-      logoutHref="/login"
+      logoutHref="/panel/salir"
       notice="Modo demo: los pedidos y cambios se guardan solo en este navegador."
       nav={[
         { href: `${base}/cocina`, label: "Cocina" },
@@ -129,7 +154,6 @@ function Soon() {
         <p className="display text-4xl text-cream">En construcción</p>
         <p className="mt-3 text-muted">Esta parte llega en las siguientes fases. Esta es una vista previa de la tienda.</p>
         <a href="#inicio" className="mt-6 inline-block rounded-full bg-terracotta px-6 py-3 font-bold text-ink">Volver al inicio</a>
-        <a href="#panel" className="mt-4 block text-sm font-bold text-muted underline">¿Tienes un negocio? Entra al panel de aliados (demo)</a>
       </div>
     </main>
   );
@@ -149,15 +173,19 @@ function App() {
   else if (first === "pedido" && second) view = <OrderTracker key={second} code={decodeURIComponent(second)} token={params.get("t")} />;
   else if (path === "pedidos") view = <MyOrders />;
   else if (path === "buscar") view = <SearchView index={searchIndex} initialQuery={params.get("q") ?? ""} />;
-  else if (first === "panel") view = second ? <PanelView slug={second} section={path.split("/")[2] ?? "cocina"} /> : <PanelPicker />;
+  else if (path === "panel/salir") {
+    sessionStorage.removeItem(SESSION_KEY);
+    view = <PanelLogin />;
+  } else if (first === "panel") view = second ? <PanelView slug={second} section={path.split("/")[2] ?? "cocina"} /> : <PanelLogin />;
+  else if (path === "aliados") view = <PanelLogin />;
   else if (path === "proximamente") view = <Soon />;
   else view = <Home />;
   return (
     <Providers>
-      <div className={first === "panel" ? "" : "pb-safe-nav md:pb-0"}>
+      <div className={first === "panel" || path === "aliados" ? "" : "pb-safe-nav md:pb-0"}>
         {view}
       </div>
-      {first !== "panel" && <BottomNav />}
+      {first !== "panel" && path !== "aliados" && <BottomNav />}
     </Providers>
   );
 }

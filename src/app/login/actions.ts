@@ -1,7 +1,11 @@
 "use server";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { matchDemoAccount } from "@/config/demoAccounts";
 import { homeForRole } from "@/lib/auth";
+import { getBusinesses } from "@/lib/data/catalog";
+import { DEMO_PANEL_COOKIE } from "@/lib/panel";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import type { UserRole } from "@/types/domain";
@@ -25,11 +29,17 @@ function safeNext(next: string | undefined, role: UserRole): string {
 }
 
 export async function signIn(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  if (!isSupabaseConfigured) {
-    return { error: "Supabase no está configurado todavía (modo demo). Revisa el README." };
-  }
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+
+  // Modo demo: cuentas de prueba por negocio (misma contraseña que db:seed:users)
+  if (!isSupabaseConfigured) {
+    const slugs = (await getBusinesses()).map((b) => b.slug);
+    const slug = matchDemoAccount(parsed.data.email, parsed.data.password, slugs);
+    if (!slug) return { error: "Correo o contraseña incorrectos" };
+    (await cookies()).set(DEMO_PANEL_COOKIE, slug, { path: "/", httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30 });
+    redirect(safeNext(parsed.data.next, "business_owner"));
+  }
 
   const supabase = await getSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -43,15 +53,3 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
   redirect(safeNext(parsed.data.next, role));
 }
 
-/** Modo demo (sin Supabase): entra al panel de un negocio del seed. */
-export async function enterDemoPanel(formData: FormData) {
-  if (isSupabaseConfigured) redirect("/login");
-  const slug = String(formData.get("slug") ?? "");
-  const { getBusinesses } = await import("@/lib/data/catalog");
-  if (!(await getBusinesses()).some((b) => b.slug === slug)) redirect("/login");
-  const { cookies } = await import("next/headers");
-  const { DEMO_PANEL_COOKIE } = await import("@/lib/panel");
-  (await cookies()).set(DEMO_PANEL_COOKIE, slug, { path: "/", httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30 });
-  const next = String(formData.get("next") ?? "");
-  redirect(next.startsWith("/panel") ? next : "/panel/cocina");
-}

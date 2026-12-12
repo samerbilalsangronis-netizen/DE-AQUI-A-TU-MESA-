@@ -73,3 +73,4 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 67. **Tras guardar en el panel se revalida la tienda** (`revalidatePath` de la portada, el negocio, su checkout y el buscador) para que el cambio se vea al instante y no tras el minuto de caché.
 68. **UI del panel propia** (mismos tokens y componentes de la tienda) en lugar de shadcn/ui: mantiene el bundle pequeño y la marca del negocio en todo el panel. Botones de mínimo 44–56 px para usar con los dedos en la cocina.
 
+69. **El acceso de aliados no se muestra al cliente.** Se quitó "Soy aliado" de la portada, el encabezado y Perfil; queda un enlace discreto al pie de la portada y la dirección aparte `/aliados` (sin indexar en buscadores). Cada negocio entra con su propio correo y contraseña (Supabase Auth en producción; en demo, las mismas cuentas de `scripts/seed-users.ts`). Un negocio no puede abrir el panel de otro. Cambiar las contraseñas antes de producción.

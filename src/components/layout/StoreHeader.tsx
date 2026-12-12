@@ -13,9 +13,6 @@ export function StoreHeader() {
           {!isSupabaseConfigured && (
             <span className="rounded-full bg-warning/15 px-3 py-1 text-xs font-bold text-warning">Modo demo</span>
           )}
-          <Link href="/login" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-muted hover:text-cream md:block">
-            Soy aliado
-          </Link>
         </div>
       </div>
     </header>

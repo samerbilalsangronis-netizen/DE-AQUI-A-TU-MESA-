@@ -45,7 +45,12 @@ y la calificación.
 | `/panel/menu` | Dueño | Categorías, productos y extras; arrastrar para ordenar; agotado con un toque; fotos |
 | `/panel/ajustes` | Dueño | Abierto/cerrado, horarios, preparación, pedido mínimo, contacto, pagos y usuarios de cocina |
 
-**Sin Supabase (modo demo):** en `/login` eliges un negocio y entras a su panel. Abre la tienda en otra
+**Acceso:** el cliente nunca ve el botón del panel. Los negocios entran por el enlace discreto al pie de la
+portada ("Acceso para negocios aliados") o directo por `/aliados` (o `/login`), con su correo y contraseña.
+Cada cuenta solo abre el panel de SU negocio.
+
+**Sin Supabase (modo demo):** entra con `<slug>@deaquiatumesa.test` y la clave `DeAqui2026!`
+(ej. `fatness@deaquiatumesa.test`). Abre la tienda en otra
 pestaña y haz un pedido: llega a la cocina con alarma, y lo que hagas (aceptar, listo…) se ve en el
 seguimiento del cliente. Los cambios del menú y los ajustes se ven en la tienda de ese mismo navegador.
 

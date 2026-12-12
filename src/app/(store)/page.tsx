@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BusinessCard } from "@/components/business/BusinessCard";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { FloatingCartButton } from "@/components/cart/CartButton";
@@ -36,10 +37,7 @@ export default async function HomePage() {
           <HeroTopBar
             title="De Aquí a Tu Mesa"
             subtitle="Delivery en La Grita"
-            links={[
-              { href: "#negocios", label: "Negocios" },
-              { href: "/login", label: "Soy aliado" },
-            ]}
+            links={[{ href: "#negocios", label: "Negocios" }]}
           />
         }
       />
@@ -77,6 +75,7 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
       <CartDrawer />
       <FloatingCartButton />
     </>
