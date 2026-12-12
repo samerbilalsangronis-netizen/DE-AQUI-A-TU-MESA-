@@ -30,6 +30,7 @@ OUTPUT: transparent background PNG with alpha. If transparency is not possible, 
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
 
 CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
+Some messages bring their own camera or styling notes (drinks, hot dogs, fries): follow those over the general ones, keeping the same light and scale.
 Answer only with the image. Ready? I'll send the first product.
 ```
 
@@ -339,12 +340,12 @@ Fondo en la app: `#FFA31A` · Ingredientes flotantes: Papa
 ```
 Ultra-realistic commercial food photo of "Servicio de Papas", a portion of golden french fries: Porción de papas a la francesa.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
+Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 ### Bebidas
@@ -355,13 +356,13 @@ Fondo en la app: `#9B2226` · Ingredientes flotantes: Hielo
 
 ```
 Ultra-realistic commercial food photo of "Refresco", a soda bottle: Refresco frío.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Nestea — ✨ crear desde cero
@@ -370,13 +371,13 @@ Fondo en la app: `#C68B59` · Ingredientes flotantes: Limón, Hielo
 
 ```
 Ultra-realistic commercial food photo of "Nestea", a iced tea bottle: Té frío Nestea.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Jugo Natural — ✨ crear desde cero
@@ -385,13 +386,13 @@ Fondo en la app: `#E5383B` · Ingredientes flotantes: Fresa, Mora, Limón, Hierb
 
 ```
 Ultra-realistic commercial food photo of "Jugo Natural", a fresh fruit juice glass with lime slice: Jugo natural en agua.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Jugo en Leche — ✨ crear desde cero
@@ -400,13 +401,13 @@ Fondo en la app: `#F28482` · Ingredientes flotantes: Fresa, Mora, Crema
 
 ```
 Ultra-realistic commercial food photo of "Jugo en Leche", a creamy fruit milkshake glass: Batido de fruta natural en leche.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Limonada de Coco — ✨ crear desde cero
@@ -415,13 +416,13 @@ Fondo en la app: `#95D5B2` · Ingredientes flotantes: Coco, Limón, Hielo
 
 ```
 Ultra-realistic commercial food photo of "Limonada de Coco", a creamy coconut lemonade glass: Limonada cremosa de coco.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Cerezada — ✨ crear desde cero
@@ -430,13 +431,13 @@ Fondo en la app: `#9B2226` · Ingredientes flotantes: Cereza, Hielo
 
 ```
 Ultra-realistic commercial food photo of "Cerezada", a frozen cherry slush drink glass: Bebida frapé de cereza.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Frappuccino — ✨ crear desde cero
@@ -451,7 +452,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 ### Cócteles
@@ -462,13 +463,13 @@ Fondo en la app: `#52B788` · Ingredientes flotantes: Limón, Hierbabuena, Hielo
 
 ```
 Ultra-realistic commercial food photo of "Mojito", a mojito cocktail glass with lime and mint: Mojito preparado al momento.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Daiquirí — ✨ crear desde cero
@@ -477,13 +478,13 @@ Fondo en la app: `#E63946` · Ingredientes flotantes: Fresa, Parchita, Hielo
 
 ```
 Ultra-realistic commercial food photo of "Daiquirí", a frozen fruit daiquiri cocktail glass: Daiquirí frapé de fruta.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Piña Colada — ✨ crear desde cero
@@ -492,13 +493,13 @@ Fondo en la app: `#FFD60A` · Ingredientes flotantes: Piña, Coco, Hielo
 
 ```
 Ultra-realistic commercial food photo of "Piña Colada", a pina colada cocktail glass with pineapple wedge: Piña, coco y frapé cremoso.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
+STYLE: ultra-realistic high-end commercial food photography, like a premium bar's cocktail campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
+Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 ---

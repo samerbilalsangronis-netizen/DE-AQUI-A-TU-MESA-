@@ -60,6 +60,9 @@ export const INGREDIENTS = {
   sauce: { label: "Salsa de la casa", en: "drop of creamy white sauce", emoji: "🥛", color: "#FFF8E7" },
   coconut: { label: "Coco", en: "half coconut", emoji: "🥥", color: "#F5EBE0" },
   cherry: { label: "Cereza", en: "pair of red cherries", emoji: "🍒", color: "#9B2226" },
+  jalapeno: { label: "Jalapeño", en: "sliced green jalapeño pepper rings", emoji: "🌶️", color: "#38A169" },
+  mango: { label: "Mango", en: "ripe mango cube", emoji: "🥭", color: "#FFA62B" },
+  kiwi: { label: "Kiwi", en: "kiwi slice", emoji: "🥝", color: "#7CB518" },
   passionfruit: { label: "Parchita", en: "halved passion fruit", emoji: "🥭", color: "#FFC300" },
 } as const satisfies Record<string, IngredientDef>;
 

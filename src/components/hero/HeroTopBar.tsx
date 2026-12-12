@@ -10,8 +10,11 @@ export function HeroTopBar({
   backHref,
   links = [],
   logo,
+  logoMono = false,
 }: {
   title: string;
+  /** Logo de un solo color: se pinta con el color de texto actual (contrasta con cualquier fondo) */
+  logoMono?: boolean;
   /** Logo horizontal del negocio (reemplaza el nombre en texto) */
   logo?: string | null;
   subtitle?: string;
@@ -29,7 +32,17 @@ export function HeroTopBar({
           <LogoMark />
         )}
         <div className="min-w-0 leading-tight">
-          {logo ? (
+          {logo && logoMono ? (
+            <span className="relative block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={logo} alt={title} className="h-9 w-auto opacity-0 md:h-12" />
+              <span
+                aria-hidden
+                className="absolute inset-0 bg-current transition-colors duration-500"
+                style={{ mask: `url("${logo}") center / contain no-repeat`, WebkitMask: `url("${logo}") center / contain no-repeat` }}
+              />
+            </span>
+          ) : logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logo} alt={title} className="h-9 w-auto md:h-12" />
           ) : (

@@ -71,6 +71,7 @@ export const BUSINESS_CATEGORIES = {
   pizza: { label: "Pizza", emoji: "🍕" },
   arabe: { label: "Árabe", emoji: "🥙" },
   postres: { label: "Postres", emoji: "🍰" },
+  perros: { label: "Perros y bar", emoji: "🌭" },
   criolla: { label: "Criolla", emoji: "🫓" },
   pollo: { label: "Pollo", emoji: "🍗" },
   bebidas: { label: "Bebidas", emoji: "🥤" },
@@ -113,6 +114,42 @@ const CHORIZO: SeedOption[] = [
   { group: "Tipo de chorizo", name: "Parrillero", required: true },
   { group: "Tipo de chorizo", name: "Ahumado", required: true },
 ];
+
+// Opciones del menú real de Fatness. PLACEHOLDER: precios de adicionales (el menú no los trae)
+const FAT_ADICIONALES: SeedOption[] = [
+  { group: "Adicionales", name: "Carne mechada", extraPrice: 6000, maxSelect: 8 },
+  { group: "Adicionales", name: "Pechuga a la plancha", extraPrice: 6000, maxSelect: 8 },
+  { group: "Adicionales", name: "Huevo", extraPrice: 2000, maxSelect: 8 },
+  { group: "Adicionales", name: "Pepinillos", extraPrice: 2000, maxSelect: 8 },
+  { group: "Adicionales", name: "Champiñones", extraPrice: 4000, maxSelect: 8 },
+  { group: "Adicionales", name: "Jalapeños", extraPrice: 2000, maxSelect: 8 },
+  { group: "Adicionales", name: "Maíz", extraPrice: 2000, maxSelect: 8 },
+  { group: "Adicionales", name: "Queso fundido", extraPrice: 4000, maxSelect: 8 },
+];
+const FAT_SALCHICHA_EXTRA: SeedOption[] = [
+  { group: "Salchicha extra", name: "Viena, alemana o chorifrito", extraPrice: 4000, maxSelect: 3 },
+  { group: "Salchicha extra", name: "Kosaca, antioqueño o selva negra", extraPrice: 5000, maxSelect: 3 },
+  { group: "Salchicha extra", name: "Polaca o bavaria", extraPrice: 6000, maxSelect: 3 },
+];
+const FAT_PERRO: SeedOption[] = [
+  { group: "Queso", name: "Queso blanco", required: true },
+  { group: "Queso", name: "Queso amarillo", required: true },
+  ...FAT_SALCHICHA_EXTRA,
+  ...FAT_ADICIONALES,
+];
+const FAT_CEBOLLA: SeedOption[] = [
+  { group: "Cebolla", name: "Morada", required: true },
+  { group: "Cebolla", name: "Caramelizada", required: true },
+];
+const FAT_SALCHICHA_PAPAS: SeedOption[] = ["Viena", "Alemana", "Chorifrito"].map((name) => ({ group: "Salchicha", name, required: true }));
+const FAT_RES_PAPAS: SeedOption[] = [
+  { group: "Carne de res", name: "Croqueta", required: true },
+  { group: "Carne de res", name: "Mechada", required: true },
+];
+const flavors = (names: string[]): SeedOption[] => names.map((name) => ({ group: "Sabor", name, required: true }));
+const FAT_SABOR_JUGO = flavors(["Piña", "Mango", "Parchita", "Mora", "Limonada", "Fresa"]);
+const FAT_SABOR_MERENGADA = flavors(["Piña", "Mango", "Parchita", "Mora", "Fresa"]);
+const FAT_SABOR_FRAPPE = flavors(["Piña", "Mango", "Parchita", "Mora", "Limón", "Fresa"]);
 
 /**
  * Los negocios de ejemplo se escribieron en USD; la plataforma trabaja en COP
@@ -542,48 +579,166 @@ const RAW_BUSINESSES: SeedBusiness[] = [
   },
 
   // ---------------------------------------------------------------------------
-  // 5. EL FOGÓN ANDINO — comida criolla — PLACEHOLDER completo
+  // 5. FATNESS — bar and food — menú REAL (materiales/negocios/fatness/menu-fatness.pdf)
+  //    El menú NO trae precios: todos los precios son PLACEHOLDER (estimados en COP).
   // ---------------------------------------------------------------------------
   {
-    slug: "el-fogon-andino",
-    name: "El Fogón Andino",
-    tagline: "Comida criolla y desayunos andinos",
-    brandPhrase: "Sabor de casa, como el de mamá",
-    brandHighlight: "casa",
-    category: "criolla",
-    description: "Pastelitos andinos, arepas de trigo y pizca como se hacen en Táchira.",
-    theme: { primary: "#C8553D", secondary: "#F5E6CC", accent: "#588157", background: "#130C09", text: "#F5E6CC" },
-    phone: "+58 414-000-0005",
-    whatsapp: "584140000005",
-    address: "Sector Los Cedros, La Grita",
+    slug: "fatness",
+    name: "Fatness",
+    tagline: "Bar and food",
+    brandPhrase: "Antojo grande, sin remordimiento", // PLACEHOLDER
+    brandHighlight: "grande",
+    category: "perros",
+    description: "Perros calientes en pan brioche, hamburguesas, papas cargadas y cócteles. @fatness.ve",
+    theme: {
+      primary: "#EBC88C", secondary: "#1A1410", accent: "#B8561B", background: "#0B0907", text: "#F6E7C8",
+      wordmark: "/businesses/fatness/logo-claro.webp",
+      wordmark_on_light: "/businesses/fatness/logo-oscuro.webp",
+      wordmark_mono: true,
+      hero_product: "Perro Fatness",
+    },
+    logo: "/businesses/fatness/icono.webp",
+    phone: "+58 414-000-0005", // PLACEHOLDER
+    whatsapp: "584140000005", // PLACEHOLDER
+    address: "La Grita, Táchira", // PLACEHOLDER
     isOpen: true,
-    openingHours: everyDay("06:30", "15:00"),
-    avgPrepMinutes: 15,
-    minOrder: 2,
-    paymentInfo: demoPayment("El Fogón Andino", "0414-0000005"),
+    openingHours: everyDay("17:00", "23:59", ["mon"]), // PLACEHOLDER
+    avgPrepMinutes: 20,
+    minOrder: 0,
+    paymentInfo: demoPayment("Fatness", "0414-0000005"), // PLACEHOLDER
     acceptedPaymentMethods: ALL_METHODS,
-    placeholderFields: ["todo"],
+    placeholderFields: ["precios (el menú no los trae)", "teléfono", "dirección", "horario", "datos de pago", "frase de marca"],
     categories: [
       {
-        name: "Desayunos",
+        name: "Entradas",
         products: [
-          { name: "Pastelitos Andinos x3", description: "Masa de trigo crujiente rellena de carne, pollo o queso con arroz.", productType: "andean fried pastries pastelitos", price: 2.5, bgColor: "#C8553D", featured: true, floating: ["cheese", "chili"], options: [{ group: "Relleno", name: "Carne", required: true, maxSelect: 3 }, { group: "Relleno", name: "Pollo", required: true, maxSelect: 3 }, { group: "Relleno", name: "Queso con arroz", required: true, maxSelect: 3 }] },
-          { name: "Arepa de Trigo Rellena", description: "Arepa andina de trigo con queso, jamón y mantequilla.", productType: "andean wheat arepa sandwich", price: 3.5, bgColor: "#DDA15E", featured: true, floating: ["cheese", "ham"] },
-          { name: "Pizca Andina", description: "Caldo de papa, huevo, leche, cilantro y queso. Con arepa.", productType: "andean potato soup with egg", price: 4, bgColor: "#588157", featured: true, floating: ["cilantro", "egg", "potato", "cheese"] },
+          { name: "Tequeños", description: "Servicio de tequeños de queso acompañados de salsa Big Mac.", productType: "venezuelan tequenos cheese sticks with dipping sauce", price: 15000, bgColor: "#E9A23B", floating: ["cheese", "sauce"] },
         ],
       },
       {
-        name: "Almuerzos",
+        name: "Perros calientes",
         products: [
-          { name: "Pabellón Criollo", description: "Carne mechada, caraotas, arroz y tajadas.", productType: "venezuelan pabellon criollo plate", price: 7, bgColor: "#9C6644", floating: ["pepper", "onion"] },
-          { name: "Mute Tachirense", description: "Sopa espesa de maíz pelado, carne y verduras.", productType: "hearty corn and meat soup", price: 6, bgColor: "#BC6C25", floating: ["corn", "potato", "cilantro"] },
+          { name: "Perro Fatness", description: "Perro caliente con salchicha polaca, chorifrito y huevo. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "loaded gourmet hot dog with two sausages and fried egg", price: 24000, bgColor: "#E9A23B", featured: true, floating: ["sausage", "egg", "corn", "cheese", "onion", "potato"], options: FAT_PERRO },
+          { name: "Viena", description: "Salchicha de carne de res. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "classic beef hot dog", price: 15000, bgColor: "#F2B33D", floating: ["sausage", "corn", "onion", "cheese"], options: FAT_PERRO },
+          { name: "Chorifrito", description: "Chorizo ahumado de carne de cerdo y res. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "smoked chorizo hot dog", price: 17000, bgColor: "#C8553D", floating: ["sausage", "corn", "onion", "cheese"], options: FAT_PERRO },
+          { name: "Alemana", description: "Salchicha de carne de cerdo, ahumada. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "smoked german pork sausage hot dog", price: 17000, bgColor: "#D98E32", floating: ["sausage", "corn", "onion", "cheese"], options: FAT_PERRO },
+          { name: "Antioqueño", description: "Chorizo de cerdo y res con especias naturales (pimentón, ají…). Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "spiced colombian chorizo hot dog", price: 18000, bgColor: "#B23A2A", featured: true, floating: ["sausage", "pepper", "chili", "corn", "cheese"], options: FAT_PERRO },
+          { name: "Kosaca", description: "Salchicha picante. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "spicy sausage hot dog", price: 18000, bgColor: "#D00000", floating: ["sausage", "chili", "corn", "cheese"], options: FAT_PERRO },
+          { name: "Selva Negra", description: "Chorizo jamonado. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "ham chorizo hot dog", price: 18000, bgColor: "#6B3A22", floating: ["sausage", "ham", "corn", "cheese"], options: FAT_PERRO },
+          { name: "Polaca", description: "Salchicha de cerdo con hierbas frescas, especias y semillas de mostaza. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "polish kielbasa hot dog with mustard seeds", price: 19000, bgColor: "#C98B2B", floating: ["sausage", "parsley", "corn", "cheese"], options: FAT_PERRO },
+          { name: "Bavaria", description: "Salchicha de carne y finas especias. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.", productType: "bavarian sausage hot dog", price: 19000, bgColor: "#A86A2C", floating: ["sausage", "corn", "onion", "cheese"], options: FAT_PERRO },
+        ],
+      },
+      {
+        name: "Hamburguesas",
+        products: [
+          { name: "Chesse Burger", description: "180 gr de croqueta de res, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.", productType: "classic bacon cheeseburger", price: 25000, bgColor: "#F2B33D", floating: ["beef", "bacon", "cheese", "tomato", "lettuce"], options: [...FAT_CEBOLLA, ...FAT_ADICIONALES] },
+          { name: "Pig Burger", description: "200 gr de chuleta de cerdo ahumada, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.", productType: "smoked pork chop burger with bacon and cheese", price: 27000, bgColor: "#E07A5F", floating: ["ham", "bacon", "cheese", "onion", "lettuce"], options: [...FAT_CEBOLLA, ...FAT_ADICIONALES] },
+          { name: "Chicken Burger", description: "180 gr de pechuga asada, champiñones en crema de leche, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.", productType: "grilled chicken burger with creamy mushrooms", price: 27000, bgColor: "#E9C46A", floating: ["chicken", "mushroom", "bacon", "cheese", "tomato"], options: [...FAT_CEBOLLA, ...FAT_ADICIONALES] },
+          { name: "Mommy Burger", description: "180 gr de croqueta de res rellena de queso amarillo y tocineta, con cebolla caramelizada y salsa americana. Con papas a la francesa.", productType: "cheese and bacon stuffed beef burger with caramelized onion", price: 29000, bgColor: "#D98E32", featured: true, floating: ["cheese", "bacon", "onion", "beef"], options: FAT_ADICIONALES },
+          { name: "Ranchera", description: "Picante. 180 gr de croqueta de res, salchicha kosaca, jalapeños, salsa agria, queso blanco, maíz, cebolla morada, tomate y lechuga. Con papas a la francesa.", productType: "spicy ranch burger with sausage and jalapenos", price: 29000, bgColor: "#D00000", featured: true, floating: ["jalapeno", "sausage", "corn", "onion", "tomato"], options: FAT_ADICIONALES },
+          { name: "Mechada Burger", description: "150 gr de carne mechada, huevo, tocineta, queso, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.", productType: "shredded beef burger with fried egg and bacon", price: 27000, bgColor: "#9C6644", floating: ["beef", "egg", "bacon", "cheese", "lettuce"], options: [...FAT_CEBOLLA, ...FAT_ADICIONALES] },
+          { name: "Bye Gym", description: "180 gr de croqueta de res, 200 gr de chuleta de cerdo ahumada, 150 gr de pechuga asada, champiñones en crema de leche, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.", productType: "towering triple protein burger with beef pork chop and chicken", price: 42000, bgColor: "#B23A2A", featured: true, floating: ["beef", "chicken", "ham", "mushroom", "tomato", "lettuce"], options: [...FAT_CEBOLLA, ...FAT_ADICIONALES] },
+          { name: "Fitness Burger", description: "360 gr de croqueta de res, tocineta, queso amarillo, champiñones, pepinillos, cebolla morada, tomate y lechuga. Sin pan y sin salsas. Con papas a la francesa.", productType: "bunless lettuce wrapped double beef burger", price: 32000, bgColor: "#6A994E", floating: ["lettuce", "beef", "mushroom", "pickle", "tomato"], options: FAT_ADICIONALES },
+          { name: "Crispy Burger", description: "200 gr de pollo crispy, salsa de pepinillos y queso crema con cebollín. Con papas a la francesa.", productType: "crispy fried chicken burger", price: 28000, bgColor: "#E9A23B", featured: true, floating: ["chicken", "pickle", "sauce", "lettuce"], options: FAT_ADICIONALES },
+          {
+            name: "Smash Burger", description: "Doble o triple croqueta de res smash, queso amarillo, pepinillos, tocineta y salsa americana. Con papas a la francesa.", productType: "double smash burger with melted cheese", price: 28000, bgColor: "#F2B33D", featured: true,
+            floating: ["beef", "cheese", "pickle", "bacon"],
+            options: [{ group: "Croquetas", name: "Doble", required: true }, { group: "Croquetas", name: "Triple", extraPrice: 6000, required: true }, ...FAT_ADICIONALES],
+          },
+        ],
+      },
+      {
+        name: "Papas a la francesa",
+        products: [
+          { name: "Papas Clásicas", description: "Papas a la francesa con sal.", productType: "golden french fries", price: 8000, bgColor: "#F2B33D", floating: ["potato"] },
+          { name: "Papas Cheddar", description: "Papas a la francesa bañadas en queso cheddar.", productType: "cheddar cheese fries", price: 12000, bgColor: "#F4A100", floating: ["potato", "cheese"] },
+          { name: "Papas con Salchicha", description: "Papas a la francesa con salchicha viena, alemana o chorifrito.", productType: "fries topped with sliced sausage", price: 14000, bgColor: "#D98E32", floating: ["potato", "sausage"], options: FAT_SALCHICHA_PAPAS },
+          { name: "Papas Salchicha y Cheddar", description: "Papas a la francesa con salchicha (viena, alemana o chorifrito) y queso cheddar.", productType: "cheddar fries topped with sliced sausage", price: 17000, bgColor: "#E07A1F", floating: ["potato", "sausage", "cheese"], options: FAT_SALCHICHA_PAPAS },
+          { name: "Papas Gringas", description: "Papas a la francesa con cheddar, tocineta y maíz.", productType: "loaded fries with cheddar bacon and corn", price: 17000, bgColor: "#E9A23B", floating: ["potato", "cheese", "bacon", "corn"] },
+          { name: "Papas Pollo y Cheddar", description: "Papas a la francesa con trozos de pechuga asada y queso cheddar.", productType: "loaded fries with grilled chicken and cheddar", price: 18000, bgColor: "#E9C46A", floating: ["potato", "chicken", "cheese"] },
+          {
+            name: "Papas Fatness", description: "Para 3-4 personas: croqueta de res o mechada (180 gr), chuleta ahumada (200 gr), pechuga (200 gr), salchicha polaca, chorizo antioqueño, cheddar, maíz y tocineta sobre papas a la francesa.", productType: "huge loaded fries platter with mixed meats cheddar and bacon", price: 60000, bgColor: "#B8561B", featured: true,
+            floating: ["potato", "beef", "sausage", "chicken", "cheese", "bacon"], options: FAT_RES_PAPAS,
+          },
+          {
+            name: "½ Papas Fatness", description: "Para 1-2 personas: la misma montaña de carnes, cheddar, maíz y tocineta sobre papas a la francesa, en tamaño personal.", productType: "loaded fries with mixed meats cheddar and bacon", price: 32000, bgColor: "#C8682A",
+            floating: ["potato", "sausage", "cheese", "bacon"], options: FAT_RES_PAPAS,
+          },
+        ],
+      },
+      {
+        name: "Otros platos",
+        products: [
+          { name: "Piggy", description: "Chuleta de cerdo ahumada con salsa BBQ, acompañada de ensalada (lechuga, tomate y cebolla) y papas a la francesa.", productType: "smoked pork chop plate with bbq sauce salad and fries", price: 30000, bgColor: "#9C4A1A", floating: ["ham", "sauce", "lettuce", "potato"] },
+          { name: "Suculento", description: "Pechuga a la plancha bañada en crema de leche, champiñones y maíz, acompañada de ensalada y papas a la francesa.", productType: "grilled chicken breast plate in creamy mushroom corn sauce with fries", price: 30000, bgColor: "#E9C46A", floating: ["chicken", "mushroom", "corn", "potato"] },
+        ],
+      },
+      {
+        name: "Kids",
+        products: [
+          { name: "Tenders de Pollo", description: "Tenders de pollo con papas a la francesa.", productType: "crispy chicken tenders with fries", price: 18000, bgColor: "#F2B33D", floating: ["chicken", "potato"] },
+          {
+            name: "Mini Burger", description: "Hamburguesa mini con papas.", productType: "kids mini burger", price: 18000, bgColor: "#E9A23B",
+            floating: ["beef", "cheese", "potato"],
+            options: [{ group: "Tipo", name: "Chesse", required: true }, { group: "Tipo", name: "Pig", required: true }, { group: "Tipo", name: "Chicken", required: true }],
+          },
+          {
+            name: "Mini Hot Dog", description: "Perro caliente mini con papas.", productType: "kids mini hot dog", price: 14000, bgColor: "#D98E32",
+            floating: ["sausage", "potato"],
+            options: [
+              { group: "Salchicha", name: "Viena, alemana o chorifrito", required: true },
+              { group: "Salchicha", name: "Kosaca, antioqueño, selva negra o polaca", extraPrice: 2000, required: true },
+            ],
+          },
+        ],
+      },
+      {
+        name: "Cócteles",
+        products: [
+          { name: "Gin Tonic Frutos Rojos", description: "Ginebra, soda, limón y frutos rojos.", productType: "gin tonic balloon glass with red berries", price: 22000, bgColor: "#9B2242", featured: true, floating: ["strawberry", "blackberry", "lemon", "ice"] },
+          { name: "Mojito", description: "Mojito preparado al momento.", productType: "mojito cocktail glass with lime and mint", price: 18000, bgColor: "#52B788", floating: ["lemon", "mint", "ice"], options: [{ group: "Sabor", name: "Clásico", required: true }, { group: "Sabor", name: "Kiwi", required: true }] },
+          { name: "Daiquirí", description: "Daiquirí frapé de fruta.", productType: "frozen fruit daiquiri cocktail glass", price: 18000, bgColor: "#F28C28", floating: ["mango", "strawberry", "ice"], options: [{ group: "Sabor", name: "Mango", required: true }, { group: "Sabor", name: "Fresa", required: true }] },
+          { name: "Piña Colada", description: "Piña, coco y frapé cremoso.", productType: "pina colada cocktail glass with pineapple wedge", price: 18000, bgColor: "#FFD60A", floating: ["pineapple", "coconut", "ice"] },
+          { name: "Blue Margarita", description: "Tequila, blue curaçao, triple sec, limón y azúcar.", productType: "blue margarita glass with salted rim", price: 20000, bgColor: "#0077B6", floating: ["lemon", "ice"] },
+          { name: "Sangría con Frutas", description: "Sangría con fresa, piña, mango y manzana.", productType: "red sangria pitcher glass with fruit", price: 20000, bgColor: "#9B2226", floating: ["strawberry", "pineapple", "mango", "orange"] },
+          { name: "Polvo de Medianoche", description: "Licor de café, tequila, vodka y canela.", productType: "dark coffee liqueur cocktail glass with cinnamon", price: 20000, bgColor: "#3D2B1F", floating: ["coffee", "cinnamon", "ice"] },
+          { name: "Chelada Maracuyá", description: "Cerveza, limón, parchita y sal.", productType: "passion fruit michelada beer glass with salted rim", price: 16000, bgColor: "#F4A100", floating: ["passionfruit", "lemon", "ice"] },
+          { name: "Cuba Libre", description: "Ron, cola y limón.", productType: "cuba libre highball glass with lime", price: 16000, bgColor: "#6F2C14", floating: ["lemon", "ice"] },
+          { name: "Sneyk Pen", description: "Whisky, licor de café y crema de coco o de leche.", productType: "creamy whisky coffee cocktail glass", price: 20000, bgColor: "#C9A27E", floating: ["coffee", "coconut", "cream"] },
+          { name: "Delta Sunset", description: "Sambuca, triple sec y limón.", productType: "sunset orange cocktail glass", price: 20000, bgColor: "#F3722C", floating: ["lemon", "orange", "ice"] },
+        ],
+      },
+      {
+        name: "Shots",
+        products: [
+          { name: "Shot de Tequila", description: "Tequila con limón y sal.", productType: "tequila shot glass with lime and salt", price: 8000, bgColor: "#E9C46A", floating: ["lemon"] },
+          { name: "Submarino", description: "Tequila y cerveza.", productType: "submarino tequila shot inside beer glass", price: 12000, bgColor: "#F2B33D", floating: ["lemon", "ice"] },
+          { name: "Layers", description: "Tequila, blue curaçao y granadina en capas.", productType: "layered tequila shot glass", price: 10000, bgColor: "#3A86FF", floating: ["cherry"] },
         ],
       },
       {
         name: "Bebidas",
         products: [
-          { name: "Chicha Andina", description: "Bebida tradicional de arroz fermentado, dulce y cremosa.", productType: "chicha rice drink glass", price: 1.5, bgColor: "#EDE0D4", floating: ["cinnamon", "ice"] },
-          { name: "Café Negro", description: "Guayoyo o negrito, recién colado.", productType: "black coffee cup", price: 1, bgColor: "#3D2B1F", floating: ["coffee"] },
+          { name: "Breeze Ice", description: "Bebida Breeze Ice bien fría.", productType: "chilled flavored drink bottle", price: 8000, bgColor: "#48CAE4", floating: ["ice"] },
+          { name: "Refresco", description: "Refresco bien frío.", productType: "soda glass with ice", price: 4000, bgColor: "#C1121F", floating: ["ice"] },
+          { name: "Nestea", description: "Té frío, normal o con frutas.", productType: "iced tea glass with lemon", price: 5000, bgColor: "#BC6C25", floating: ["lemon", "ice"], options: [{ group: "Preparación", name: "Normal", required: true }, { group: "Preparación", name: "Con frutas", extraPrice: 2000, required: true }] },
+          { name: "Jugo Natural", description: "Jugo de fruta natural.", productType: "fresh fruit juice glass", price: 8000, bgColor: "#FFB703", floating: ["pineapple", "mango", "strawberry"], options: FAT_SABOR_JUGO },
+          { name: "Merengada", description: "Fruta, leche y helado.", productType: "fruit milkshake glass", price: 12000, bgColor: "#F28482", floating: ["strawberry", "cream", "mango"], options: FAT_SABOR_MERENGADA },
+          { name: "Frappé", description: "Fruta frapé con hielo.", productType: "frozen fruit frappe glass", price: 10000, bgColor: "#FFD166", floating: ["mango", "lemon", "ice"], options: FAT_SABOR_FRAPPE },
+          { name: "Limonada de Coco", description: "Limonada cremosa de coco.", productType: "creamy coconut lemonade glass", price: 12000, bgColor: "#F5EBE0", floating: ["coconut", "lemon", "ice"] },
+          { name: "Toddy", description: "Toddy frío.", productType: "chocolate milk glass", price: 7000, bgColor: "#5E3023", floating: ["chocolate", "ice"] },
+          {
+            name: "Cerveza", description: "Cerveza nacional bien fría.", productType: "cold beer bottle", price: 6000, bgColor: "#E9A23B",
+            floating: ["ice", "lemon"],
+            options: [{ group: "Marca", name: "Polar", required: true }, { group: "Marca", name: "Zulia", required: true }, { group: "Marca", name: "Solera", required: true }],
+          },
+        ],
+      },
+      {
+        name: "Postres",
+        products: [
+          { name: "Brownie con Helado", description: "Brownie de chocolate con helado.", productType: "warm chocolate brownie with ice cream scoop", price: 15000, bgColor: "#5E3023", floating: ["chocolate", "cream"] },
         ],
       },
     ],
@@ -675,8 +830,10 @@ const RAW_BUSINESSES: SeedBusiness[] = [
   },
 ];
 
+/** Negocios cuyo menú ya está en COP (los demás se convierten desde USD) */
+const PRICED_IN_COP = new Set(["epico-burger", "fatness"]);
 export const SEED_BUSINESSES: SeedBusiness[] = RAW_BUSINESSES.map((b) =>
-  b.slug === "epico-burger" ? b : placeholderInCop(b),
+  PRICED_IN_COP.has(b.slug) ? b : placeholderInCop(b),
 );
 
 /** Zonas de envío de La Grita. PLACEHOLDER: reemplazar con /materiales/zonas.md */

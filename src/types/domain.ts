@@ -34,6 +34,10 @@ export interface BusinessTheme {
   /** Logo horizontal para fondos oscuros / claros */
   wordmark?: string;
   wordmark_on_light?: string;
+  /** El logo es de un solo color: en el hero se pinta con el color de texto del producto actual */
+  wordmark_mono?: boolean;
+  /** Nombre del producto estrella: abre el hero del negocio y lo representa en la portada */
+  hero_product?: string;
 }
 
 /** Horario: clave de día → lista de rangos ["HH:MM","HH:MM"] */

@@ -29,6 +29,7 @@ OUTPUT: transparent background PNG with alpha. If transparency is not possible, 
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
 
 CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
+Some messages bring their own camera or styling notes (drinks, hot dogs, fries): follow those over the general ones, keeping the same light and scale.
 Answer only with the image. Ready? I'll send the first product.
 ```
 
@@ -66,7 +67,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Medio Pollo ⭐ — ✨ crear desde cero
@@ -81,7 +82,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Cuarto de Pollo — ✨ crear desde cero
@@ -96,7 +97,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Combo Familiar ⭐ — ✨ crear desde cero
@@ -111,7 +112,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 ### Contornos
@@ -128,7 +129,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Ensalada Rallada — ✨ crear desde cero
@@ -143,7 +144,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 #### Hallaquitas x2 — ✨ crear desde cero
@@ -158,7 +159,7 @@ Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh c
 Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
 OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
 Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.
+No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
 ```
 
 ---

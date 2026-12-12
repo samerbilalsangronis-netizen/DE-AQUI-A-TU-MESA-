@@ -87,6 +87,7 @@ export function BusinessExperience({ business }: { business: BusinessWithMenu })
             title={business.name}
             subtitle={business.tagline ?? undefined}
             logo={business.theme.wordmark}
+            logoMono={business.theme.wordmark_mono}
             backHref="/"
             links={[
               { href: "#menu", label: "Menú" },

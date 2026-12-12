@@ -1,0 +1,6 @@
+[Attach the original photo if there is one] EPIC HERO VERSION of "Perro Fatness" — the signature product that opens the website. Same recipe as the photo/description: Perro caliente con salchicha polaca, chorifrito y huevo. Pan brioche, cebolla, maíz, papitas cabello de ángel, salsas y queso.
+COMPOSITION — "ingredient burst": the product in the center while its ingredients (grilled chorizo sausage, fried egg, sweet corn kernels, melted cheddar cheese slice, red onion ring, golden french fries) burst outward around it in slow motion, splashes and drops frozen mid-air (1/8000 s high-speed flash look).
+LIGHT: cinematic. Warm orange-gold rim light from behind and below (a subtle nod to fire and the grill, but NO flames, NO smoke in the image), soft cool fill from the front, deep contrast, every surface glistening.
+Ultra-realistic photography, medium format, f/11, everything tack sharp. Not illustrated, not 3D render, no text, no logos.
+OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
+Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.

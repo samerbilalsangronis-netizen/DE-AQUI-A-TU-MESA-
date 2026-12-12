@@ -64,6 +64,7 @@ export function masterPrompt(businessName: string, mood?: LightingMood): string 
     OUTPUT_RULES,
     ``,
     `CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.`,
+    `Some messages bring their own camera or styling notes (drinks, hot dogs, fries): follow those over the general ones, keeping the same light and scale.`,
     `Answer only with the image. Ready? I'll send the first product.`,
   ].join("\n");
 }
@@ -82,14 +83,43 @@ export function improvePrompt(p: ImagePromptInput): string {
   ].join("\n");
 }
 
+const DRINK = /glass|drink|cocktail|beer|juice|shot|bottle|lemonade|milkshake|frappe|tea|soda|sangria|michelada|margarita|mojito|daiquiri|colada/i;
+
+/** Las reglas de estilo están pensadas para hamburguesas: se adaptan a bebidas y perros calientes. */
+function styleFor(type: string): string {
+  if (DRINK.test(type)) {
+    return STYLE_RULES.replace(
+      /Juicy and appetizing:.*$/m,
+      `Refreshing and appetizing: cold condensation droplets on the glass, crystal-clear ice, vivid true liquid color, fresh garnish exactly as described. Show the whole glass or bottle, upright.`,
+    ).replace("like a global burger chain's hero campaign", "like a premium bar's cocktail campaign");
+  }
+  if (/hot dog/i.test(type)) {
+    return STYLE_RULES.replace(
+      /Camera:.*$/m,
+      `Camera: 3/4 side view slightly from above (about 20°) so the whole length of the hot dog and every topping is visible; product centered, tilted 3–5°, floating in the air.`,
+    ).replace(
+      /Juicy and appetizing:.*$/m,
+      `Juicy and appetizing: soft glossy toasted brioche bun, snappy grilled sausage with grill marks, generous sauces in neat zig-zags, crispy shoestring potato sticks ("papitas cabello de ángel") on top, sweet corn kernels and melted cheese.`,
+    );
+  }
+  if (/fries|plate|platter/i.test(type)) {
+    return STYLE_RULES.replace(
+      /Juicy and appetizing:.*$/m,
+      `Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).`,
+    ).replace("product centered and upright", "product centered");
+  }
+  return STYLE_RULES;
+}
+
 /** Crear desde cero (el menú no trae foto). */
 export function productImagePrompt(p: ImagePromptInput): string {
   const type = p.productType?.trim() || "dish";
+  const container = /fries|plate|platter/i.test(type) ? "no plate (only the black paper tray)" : "no plate";
   return [
     `Ultra-realistic commercial food photo of "${p.name}", a ${type}: ${clean(p.description)}`,
-    STYLE_RULES.replace("Hero 3/4 front view", `Hero 3/4 front view of the ${type}`),
+    styleFor(type),
     OUTPUT_RULES,
-    `No plate, no board, no table, no props, no hands, no text, no logos. Not illustrated, not a 3D render.`,
+    `${container[0].toUpperCase() + container.slice(1)}, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.`,
   ].join("\n");
 }
 

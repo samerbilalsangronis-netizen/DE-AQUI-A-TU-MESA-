@@ -16,7 +16,12 @@ export function heroProducts(b: BusinessWithMenu): { product: FullProduct; categ
   const all = b.categories.flatMap((c) => c.products.map((product) => ({ product, category: c.name })));
   // Los destacados, del más "top" (más caro) al más sencillo: el hero abre con el plato estrella
   const featured = all.filter((x) => x.product.is_featured).sort((a, b) => b.product.price - a.product.price);
-  return (featured.length >= 2 ? featured : all).slice(0, 8);
+  const list = featured.length >= 2 ? featured : all;
+  // Si el negocio fijó su producto estrella, ese abre siempre
+  const star = b.theme.hero_product;
+  const i = star ? list.findIndex((x) => x.product.name === star) : -1;
+  if (i > 0) list.unshift(...list.splice(i, 1));
+  return list.slice(0, 8);
 }
 
 /** Fondo del slide: color del producto, o negro con brasas (el color del producto pasa a ser el fuego). */

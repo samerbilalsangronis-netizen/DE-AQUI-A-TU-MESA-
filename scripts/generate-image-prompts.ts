@@ -11,7 +11,9 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { heroProducts } from "../src/components/hero/slides";
+import { SEED_BUSINESSES } from "../src/config/businesses.seed";
 import { IMAGE_NOTES } from "../src/config/imageNotes";
+import { INGREDIENT_IMAGES, PRODUCT_IMAGES } from "../src/config/images.generated";
 import { ingredient } from "../src/config/ingredients";
 import { demoBusinesses } from "../src/lib/data/seed-adapter";
 import {
@@ -122,7 +124,11 @@ for (const b of demoBusinesses()) {
   console.log(`✔ ${b.slug}/prompts-imagenes.md`);
 
   // ---------- Paquete para ChatGPT: foto + prompt exacto, en orden ----------
-  if (!originals.length) continue;
+  // Se arma para los negocios reales (con o sin fotos en el menú), no para los de ejemplo
+  const isReal = !SEED_BUSINESSES.find((x) => x.slug === b.slug)?.placeholderFields.includes("todo");
+  if (!originals.length && !isReal) continue;
+  // Ya están todas sus fotos finales: el paquete queda como está
+  if (products.every(({ p }) => PRODUCT_IMAGES[`${b.slug}/${p.slug}`])) continue;
   const pack = join(dir, "chatgpt");
   rmSync(pack, { recursive: true, force: true });
   mkdirSync(join(pack, "ingredientes"), { recursive: true });
@@ -134,6 +140,7 @@ for (const b of demoBusinesses()) {
   const pad = (n: number) => String(n).padStart(2, "0");
   const fileSafe = (n: string) => n.replace(/[\\/:*?"<>|]/g, "");
   writeFileSync(join(pack, "00-PRIMERO-prompt-maestro.txt"), masterPrompt(b.name, mood) + "\n");
+  if (hero) writeFileSync(join(pack, `00b-HERO-EPICO-${fileSafe(hero.p.name)}.txt`), epicHeroPrompt(input(hero.p)) + "\n");
   const index: string[] = [];
   ordered.forEach(({ p }, i) => {
     const orig = findOriginal(p.name);
@@ -142,7 +149,10 @@ for (const b of demoBusinesses()) {
     writeFileSync(join(pack, `${base}.txt`), (orig ? improvePrompt(input(p)) : productImagePrompt(input(p))) + "\n");
     index.push(`| ${pad(i + 1)} | ${p.name}${i === 0 ? " ⭐ estrella" : ""} | ${orig ? "📷 adjuntar foto + prompt" : "✨ solo prompt"} | \`${p.name}.png\` |`);
   });
-  const ingKeys = [...new Set(ordered.flatMap(({ p }) => p.floating_elements.map((f) => f.key)))];
+  // Los ingredientes ya hechos (los comparten todos los negocios) no se repiten
+  const allKeys = [...new Set(ordered.flatMap(({ p }) => p.floating_elements.map((f) => f.key)))];
+  const ingKeys = allKeys.filter((k) => !INGREDIENT_IMAGES[k]);
+  const reused = allKeys.filter((k) => INGREDIENT_IMAGES[k]);
   ingKeys.forEach((k, i) => {
     writeFileSync(join(pack, "ingredientes", `${pad(i + 1)}-${ingredient(k).label}.txt`), ingredientImagePrompt(k) + "\n");
   });
@@ -152,6 +162,7 @@ for (const b of demoBusinesses()) {
       `# ${b.name}: fotos para ChatGPT`,
       "",
       "1. Abre **un chat nuevo** en ChatGPT y pega `00-PRIMERO-prompt-maestro.txt`.",
+      ...(hero ? [`   Opcional: \`00b-HERO-EPICO-…txt\` es la versión épica del plato estrella (${hero.p.name}) para la portada; guárdala como \`${hero.p.name} - epico.png\`.`] : []),
       "2. Para cada número: si hay foto (`.jpg`), **adjúntala** y pega el `.txt` con el mismo número. Si no hay foto, pega solo el `.txt`.",
       "3. Un producto por mensaje, en orden (el 01 es el plato estrella que abre el hero).",
       `4. Descarga cada PNG y guárdalo en \`materiales/negocios/${b.slug}/productos/\` con el nombre de la última columna.`,
@@ -165,8 +176,9 @@ for (const b of demoBusinesses()) {
       "",
       "## Ingredientes",
       "",
-      ...ingKeys.map((k, i) => `- ${pad(i + 1)} · ${ingredient(k).label} → \`${ingredient(k).label}.png\``),
+      ...(ingKeys.length ? ingKeys.map((k, i) => `- ${pad(i + 1)} · ${ingredient(k).label} → \`${ingredient(k).label}.png\``) : ["- Ninguno nuevo."]),
       "",
+      ...(reused.length ? [`Ya hechos (se reutilizan, no hay que generarlos): ${reused.map((k) => ingredient(k).label).join(", ")}.`, ""] : []),
     ].join("\n"),
   );
   console.log(`✔ ${b.slug}/chatgpt/ (${ordered.length} productos, ${ingKeys.length} ingredientes)`);

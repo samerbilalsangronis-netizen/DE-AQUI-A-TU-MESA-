@@ -4,6 +4,11 @@
  * Los SVG viven en /public/placeholders/emoji (Twemoji, CC-BY 4.0).
  */
 const RULES: [RegExp, string][] = [
+  [/hot dog/, "🌭"],
+  [/beer|michelada/, "🍺"],
+  [/shot\b/, "🥃"],
+  [/margarita|gin|cuba libre|sangria|martini|cocktail glass with coffee/, "🍸"],
+  [/mojito|daiquiri|colada|cocktail/, "🍹"],
   [/fries/, "🍟"],
   [/onion ring/, "🧅"],
   [/teque|cheese stick/, "🧀"],
