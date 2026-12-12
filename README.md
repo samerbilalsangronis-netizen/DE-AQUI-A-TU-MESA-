@@ -94,6 +94,11 @@ como antes. Para ver la carrera de dos repartidores usa la vista previa (cada pe
   cada minuto: pedidos sin repartidor y reintentos.
 - **Sin Supabase/VAPID (demo):** los avisos se muestran mientras la app está abierta o en otra pestaña.
 
+**Sin CLI (todo desde supabase.com):** los SQL para pegar en el SQL Editor están en `supabase/sql-web/`
+(0 revisar · 1 esquema · 2 datos · 3 roles de usuarios · 4 activar avisos; se regeneran con `npm run sql:web`),
+la función en un archivo en `supabase/functions/send-push-web.ts` (`npm run push:bundle`) y las claves se pueden
+generar en el navegador con `tools/claves-avisos.html`.
+
 **Activarlo en producción (una vez):**
 
 1. Claves: `npx web-push generate-vapid-keys`. La pública va en `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (Vercel y `.env.local`).
