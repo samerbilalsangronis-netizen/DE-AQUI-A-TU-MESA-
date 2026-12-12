@@ -14,6 +14,7 @@ const eslintConfig = [
   {
     ignores: [
       "preview/**",
+      "supabase/functions/**",
       "node_modules/**",
       ".next/**",
       "out/**",

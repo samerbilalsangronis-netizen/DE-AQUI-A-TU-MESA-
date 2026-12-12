@@ -14,7 +14,8 @@ export function toHash(href: string): string {
     path === "buscar" ||
     first === "panel" ||
     path === "aliados" ||
-    path === "delivery";
+    path === "delivery" ||
+    path === "perfil";
   return ok ? `#${path}${query ? `?${query}` : ""}` : "#proximamente";
 }
 type Props = React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean; scroll?: boolean; replace?: boolean };

@@ -29,3 +29,7 @@ enabled = true
 
 [storage]
 file_size_limit = "10MiB"
+
+# Web Push: la llama la base (pg_net / pg_cron) con su propio secreto, no con un JWT de usuario
+[functions.send-push]
+verify_jwt = false

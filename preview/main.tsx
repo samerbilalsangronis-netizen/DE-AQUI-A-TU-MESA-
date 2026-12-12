@@ -20,6 +20,7 @@ import { MenuEditor } from "@/components/menu/MenuEditor";
 import { PanelShell } from "@/components/panel/PanelShell";
 import { Settings } from "@/components/settings/Settings";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ProfileView } from "@/components/pwa/ProfileView";
 import { DEMO_DOMAIN, DEMO_PASSWORD, demoDriverAccount, matchDemoAccount } from "@/config/demoAccounts";
 import { BrandPhrase } from "@/components/ui/BrandPhrase";
 import { BUSINESS_CATEGORIES } from "@/config/businesses.seed";
@@ -205,6 +206,7 @@ function App() {
   } else if (first === "panel") view = second ? <PanelView slug={second} section={path.split("/")[2] ?? "cocina"} /> : <PanelLogin />;
   else if (path === "aliados") view = <PanelLogin />;
   else if (path === "delivery") view = <DriverView />;
+  else if (path === "perfil") view = <ProfileView />;
   else if (path === "proximamente") view = <Soon />;
   else view = <Home />;
   return (

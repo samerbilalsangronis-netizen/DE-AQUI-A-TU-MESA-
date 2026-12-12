@@ -20,7 +20,7 @@ mkdirSync(join(OUT, "media"), { recursive: true });
 await build({
   entryPoints: [join(HERE, "main.tsx")], bundle: true, minify: true, format: "esm", target: "es2020",
   outfile: join(OUT, "app.js"), jsx: "automatic", tsconfig: join(ROOT, "tsconfig.json"), logLevel: "warning",
-  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_SUPABASE_URL": '""', "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY": '""' },
+  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_SUPABASE_URL": '""', "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY": '""', "process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY": '""' },
   alias: {
     "next/link": join(HERE, "shims/link.tsx"),
     "next/image": join(HERE, "shims/image.tsx"),

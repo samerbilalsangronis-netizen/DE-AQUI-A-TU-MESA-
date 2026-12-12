@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F0D0B">
+<title>Sin conexión · De Aquí a Tu Mesa</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#0F0D0B;color:#F6F1E7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{min-height:100dvh;max-width:22rem;margin:0 auto;padding:2.5rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+  img{width:64px;height:64px;border-radius:18px}
+  h1{font-size:2.4rem;line-height:1;margin:1.5rem 0 .75rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+  p{color:#A79F92;line-height:1.5;margin:0}
+  button{margin-top:2rem;width:100%;height:56px;border:0;border-radius:999px;background:#E4572E;color:#0F0D0B;font-size:1rem;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="">
+  <h1>Sin conexión</h1>
+  <p>Revisa tus datos o el wifi. Tu carrito y tus pedidos siguen guardados en este teléfono.</p>
+  <button type="button" onclick="location.reload()">Reintentar</button>
+</main>
+<script>addEventListener("online",function(){location.reload()})</script>
+</body>
+</html>

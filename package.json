@@ -15,7 +15,9 @@
     "prompts": "tsx scripts/generate-image-prompts.ts",
     "placeholders": "tsx scripts/copy-emoji-placeholders.ts",
     "images": "tsx scripts/sync-images.ts",
-    "preview:build": "node preview/build.mjs"
+    "preview:build": "node preview/build.mjs",
+    "icons:pwa": "tsx scripts/generate-pwa-icons.ts",
+    "test:push": "tsx scripts/tests/send-push.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

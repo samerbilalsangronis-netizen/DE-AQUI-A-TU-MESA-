@@ -1,5 +1,13 @@
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { StoreHeader } from "@/components/layout/StoreHeader";
+import { ProfileView } from "@/components/pwa/ProfileView";
+
 export const metadata = { title: "Perfil" };
+
 export default function Page() {
-  return <ComingSoon title="Perfil" phase="una próxima fase (tus datos y direcciones guardadas)" />;
+  return (
+    <>
+      <StoreHeader />
+      <ProfileView />
+    </>
+  );
 }

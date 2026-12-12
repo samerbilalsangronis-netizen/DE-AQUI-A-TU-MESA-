@@ -292,3 +292,94 @@ select t_expect_error($$ select release_order_as_driver((select v::uuid from t_v
 reset role;
 select t_assert((select count(*) from order_events where order_id = (select v::uuid from t_vars where k='order3') and note like 'driver_released:%') = 1,
   'auditoría: queda registrado quién devolvió el pedido');
+
+-- -----------------------------------------------------------------------------
+-- 6. Web Push: qué se avisa y a quién
+-- -----------------------------------------------------------------------------
+delete from push_outbox;
+update drivers set is_online = true, last_seen_at = now() where id in ('00000000-0000-4000-8000-0000000000d1', '00000000-0000-4000-8000-0000000000d2');
+update drivers set is_online = false where id = '00000000-0000-4000-8000-0000000000d3';
+insert into push_subscriptions (profile_id, endpoint, keys) values
+  ('00000000-0000-4000-8000-0000000000a1', 'https://push.test/epico-owner', '{"p256dh":"x","auth":"y"}'),
+  ('00000000-0000-4000-8000-0000000000a2', 'https://push.test/epico-staff', '{"p256dh":"x","auth":"y"}'),
+  ('00000000-0000-4000-8000-0000000000b1', 'https://push.test/nonna-owner', '{"p256dh":"x","auth":"y"}'),
+  ('00000000-0000-4000-8000-0000000000d1', 'https://push.test/driver1', '{"p256dh":"x","auth":"y"}'),
+  ('00000000-0000-4000-8000-0000000000d3', 'https://push.test/driver3', '{"p256dh":"x","auth":"y"}'),
+  ('00000000-0000-4000-8000-000000000001', 'https://push.test/admin', '{"p256dh":"x","auth":"y"}');
+
+set role anon;
+select set_config('request.jwt.claim.sub', '', false);
+insert into t_vars
+select 'order4', (place_order(
+  (select v::uuid from t_vars where k = 'epico'),
+  jsonb_build_object('name', 'Pedro', 'phone', '0414-9998877', 'address', 'Calle 5', 'zone_id', (select v from t_vars where k = 'zone_centro')),
+  '{"method":"efectivo_cop"}',
+  jsonb_build_array(jsonb_build_object('product_id', (select v from t_vars where k = 'p_epica'), 'quantity', 2))
+))::text;
+reset role;
+select t_assert((select count(*) = 1 and bool_and(title like '🔔 Nuevo pedido DAM-%' and body like '2 productos · $%' and require_interaction)
+                   from push_outbox where audience = 'business'), 'push: pedido nuevo avisa al negocio (con productos y total)');
+select t_assert((select array_agg(endpoint order by endpoint) from push_targets((select id from push_outbox where audience = 'business')))
+                = array['https://push.test/epico-owner', 'https://push.test/epico-staff'], 'push: solo le llega al dueño y a la cocina de ESE negocio');
+
+-- Cliente invitado se suscribe con su código y token
+set role anon;
+select set_config('request.jwt.claim.sub', '', false);
+select t_expect_error($$ select save_push_subscription('https://push.test/cliente', '{"p256dh":"x","auth":"y"}', null,
+  (select v::jsonb ->> 'code' from t_vars where k = 'order4'), gen_random_uuid()) $$, 'DAM_ORDER_NOT_FOUND', 'push: invitado con token falso no se suscribe');
+select t_expect_error($$ select save_push_subscription('https://push.test/x', '{"p256dh":"x","auth":"y"}') $$, 'DAM_FORBIDDEN', 'push: sin sesión ni pedido no se suscribe');
+select t_expect_error($$ select save_push_subscription('http://inseguro', '{"p256dh":"x","auth":"y"}') $$, 'DAM_INVALID_SUBSCRIPTION', 'push: rechaza endpoints no https');
+select save_push_subscription('https://push.test/cliente', '{"p256dh":"x","auth":"y"}', 'test',
+  (select v::jsonb ->> 'code' from t_vars where k = 'order4'), (select (v::jsonb ->> 'tracking_token')::uuid from t_vars where k = 'order4'));
+select t_assert((select count(*) from push_outbox) = 0, 'push: anon no lee la bandeja');
+select t_expect_error($$ select * from push_targets(1) $$, 'permission denied', 'push: anon no puede consultar destinatarios');
+reset role;
+select t_assert((select count(*) from push_subscriptions where endpoint = 'https://push.test/cliente') = 1, 'push: invitado suscrito a su pedido');
+
+-- La cocina acepta → cliente + repartidores disponibles
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a1', false);
+select t_assert((select count(*) from push_outbox) = 0, 'push: el negocio no lee la bandeja');
+select set_order_status((select (v::jsonb->>'id')::uuid from t_vars where k='order4'), 'accepted', null, 20);
+reset role;
+select t_assert((select title like '✅ Épico Burger aceptó tu pedido' and body like '%20 min%' from push_outbox where audience = 'customer'),
+  'push: el cliente sabe que lo aceptaron y en cuánto');
+select t_assert((select array_agg(endpoint) from push_targets((select id from push_outbox where audience = 'customer'))) = array['https://push.test/cliente'],
+  'push: el aviso del cliente solo le llega a él');
+select t_assert((select title like '🛵 Pedido disponible en Épico Burger' and body like '→ Centro · Ganas $3.000 · Cobras $%' from push_outbox where audience = 'drivers'),
+  'push: repartidores reciben negocio, zona, ganancia y efectivo');
+select t_assert((select array_agg(endpoint) from push_targets((select id from push_outbox where audience = 'drivers'))) = array['https://push.test/driver1'],
+  'push: solo a repartidores disponibles (no al que está en pausa)');
+
+-- Repartidor toma → negocio; negocio cancela → repartidor y cliente
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d1', false);
+select accept_order_as_driver((select (v::jsonb->>'id')::uuid from t_vars where k='order4'));
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a1', false);
+select set_order_status((select (v::jsonb->>'id')::uuid from t_vars where k='order4'), 'cancelled', 'Se fue la luz');
+reset role;
+select t_assert((select count(*) from push_outbox where audience = 'business' and title like '🛵 Repartidor 1 va por DAM-%') = 1, 'push: el negocio sabe qué repartidor viene');
+select t_assert((select array_agg(endpoint) from push_targets((select id from push_outbox where audience = 'driver'))) = array['https://push.test/driver1'],
+  'push: el repartidor asignado se entera de la cancelación');
+select t_assert((select count(*) from push_outbox where audience = 'customer' and body = 'Se fue la luz') = 1, 'push: el cliente ve el motivo de la cancelación');
+
+-- Un teléfono que cambia de usuario deja de recibir los avisos del anterior
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d2', false);
+select save_push_subscription('https://push.test/driver1', '{"p256dh":"x","auth":"y"}');
+reset role;
+select t_assert((select array_agg(profile_id::text) from push_subscriptions where endpoint = 'https://push.test/driver1') = array['00000000-0000-4000-8000-0000000000d2'],
+  'push: el teléfono pasa al nuevo usuario');
+
+-- Pedido que nadie toma: se reenvía y se avisa al admin
+delete from push_outbox;
+update orders set accepted_at = now() - interval '10 minutes', last_dispatched_at = null, dispatch_attempts = 0
+ where id = (select v::uuid from t_vars where k = 'order2');
+select t_assert(redispatch_stale_orders() >= 1, 'push: detecta pedidos sin repartidor pasado el tiempo');
+select t_assert((select count(*) from push_outbox where audience = 'drivers' and title like '🔁 Sigue disponible%' and order_id = (select v::uuid from t_vars where k = 'order2')) = 1,
+  'push: reenvía la alerta a los repartidores');
+select t_assert((select array_agg(endpoint) from push_targets((select id from push_outbox where audience = 'admin' and order_id = (select v::uuid from t_vars where k = 'order2'))))
+                = array['https://push.test/admin'], 'push: avisa al admin');
+select t_assert(redispatch_stale_orders() = 0, 'push: no repite el aviso en la misma pasada');
+select t_assert((select count(*) from claim_push_outbox(100)) >= 2, 'push: la función reclama los avisos pendientes');
+select t_assert((select count(*) from claim_push_outbox(100)) = 0, 'push: un aviso reclamado no se envía dos veces');

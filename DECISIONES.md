@@ -85,3 +85,15 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 75. **Efectivo por entregar** = total cobrado en efectivo − tarifa del repartidor (misma cuenta que `driver_earnings`). El pedido en efectivo se resalta en amarillo en todo el panel.
 76. **Datos del cliente antes de aceptar:** el RLS actual (`orders_read_driver_available`) deja leer la fila completa de los pedidos disponibles, incluido el teléfono del cliente. La interfaz no lo muestra hasta aceptar. Con 2–3 repartidores de confianza se acepta; si el equipo crece, mover la lista de disponibles a una RPC con columnas limitadas.
 77. **Demo con varios repartidores:** los pedidos de prueba se toman con Web Locks (`navigator.locks`) para que dos pestañas no se lo lleven a la vez. Las cuentas son `repartidorN@deaquiatumesa.test`; en la app Next una sesión de prueba a la vez (cookie), en la vista previa una por pestaña.
+
+## Fase 5
+
+78. **La base decide qué avisar y a quién** (trigger → `push_outbox` → `push_targets()`), la Edge Function solo cifra y envía. Así el aislamiento ("un negocio nunca recibe avisos de otro") se prueba en SQL con el resto del RLS (`npm run db:test`, 23 pruebas de push) y la función queda mínima. La lógica de envío está separada en `process.ts` y probada con Node (`npm run test:push`).
+79. **Envío inmediato con pg_net + Vault** (la URL de la función y su secreto no viven en el código ni en migraciones) y **pg_cron cada minuto** como red de seguridad y para los pedidos que nadie toma. Si pg_net o Vault no están, el pedido no falla: el aviso queda en la bandeja.
+80. **`claim_push_outbox` con `FOR UPDATE SKIP LOCKED`**: dos ejecuciones simultáneas de la función nunca envían el mismo aviso. Hasta 5 intentos; los avisos viejos se borran a los 7 días.
+81. **Pedido nuevo con aviso diferido al COMMIT** (constraint trigger `deferrable initially deferred`): al insertar el pedido aún no existen sus productos; así el aviso dice "2 productos".
+82. **Repartidores reciben push si están "disponibles" y dieron señal en las últimas 4 horas**: con la app cerrada no hay latido, pero deben seguir recibiendo (es el objetivo del push); pasado ese tiempo se asume que olvidaron pausarse.
+83. **Admin: aviso de pedido atascado la primera vez y luego cada 3 reenvíos**, para no saturarlo.
+84. **Cliente sin cuenta:** se suscribe con el código + token de su seguimiento (`save_push_subscription` lo valida). Un mismo teléfono puede seguir varios pedidos. Si un teléfono del panel cambia de usuario, la suscripción pasa al nuevo; al cerrar sesión se borra.
+85. **Service worker propio** (sin next-pwa/Workbox, que no soportan bien Next 15): páginas siempre desde la red con `offline.html` sin señal (HTML autónomo, sin JS de Next que podría no estar en caché), archivos con hash en caché permanente y fotos con "stale-while-revalidate" (máx. 300). Se registra solo en producción.
+86. **Avisos locales por el service worker** (`notifyLocal`): en Android `new Notification()` no existe. En modo push la página no duplica el aviso que ya llega del servidor. Se corrigió además un error de hidratación de `useWakeLock` (detectaba el soporte durante el render).

@@ -3,7 +3,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Bike, ChefHat, CircleCheck, Clock, Loader2, MessageCircle, Package, Phone, Receipt, Star, XCircle } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { PushCard } from "@/components/pwa/PushCard";
+import { usePush } from "@/components/pwa/usePush";
 import { themeStyle } from "@/components/theme/BusinessTheme";
 import { Button } from "@/components/ui/Button";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -12,6 +14,7 @@ import { formatPrice, ORDER_STATUS_LABEL, PAYMENT_METHOD_LABEL, toWhatsAppNumber
 import { fetchTracking, submitReview } from "@/lib/orders/api";
 import type { OrderTracking } from "@/lib/orders/types";
 import { PROOF_METHODS, TRACKING_STEPS } from "@/lib/orders/types";
+import { notifyLocal } from "@/lib/push/client";
 import { cn } from "@/lib/utils";
 import { useMyOrders } from "@/stores/myOrders";
 import type { OrderStatus } from "@/types/domain";
@@ -62,6 +65,9 @@ export function OrderTracker({ code, token: tokenFromUrl }: { code: string; toke
   const hydrated = useHydrated();
   const mine = useMyOrders((s) => s.orders.find((o) => o.code === code.toUpperCase()));
   const token = tokenFromUrl ?? mine?.token ?? null;
+  const push = usePush(token ? { kind: "order", code: code.toUpperCase(), token } : null);
+  // Sin Web Push (demo), la pestaña en segundo plano sigue consultando para poder avisar
+  const watchInBackground = push.state === "on" && push.localNotices;
 
   const q = useQuery({
     queryKey: ["tracking", code, token],
@@ -71,11 +77,24 @@ export function OrderTracker({ code, token: tokenFromUrl }: { code: string; toke
       const s = query.state.data?.status;
       return s && FINAL.includes(s) ? false : TRACKING_POLL_MS;
     },
-    refetchIntervalInBackground: false,
+    refetchIntervalInBackground: watchInBackground,
     staleTime: 0,
   });
 
   const t = q.data;
+
+  // Aviso local cuando cambia el estado y la app no está a la vista (con Web Push llega del servidor)
+  const lastStatus = useRef<OrderStatus | null>(null);
+  useEffect(() => {
+    if (!t) return;
+    const prev = lastStatus.current;
+    lastStatus.current = t.status;
+    if (!prev || prev === t.status || !watchInBackground || document.visibilityState === "visible") return;
+    if (!["accepted", "picked_up", "delivered", "rejected", "cancelled"].includes(t.status)) return;
+    const h = headline(t);
+    notifyLocal({ title: h.title, body: h.text, url: location.pathname + location.search, tag: `track-${t.id}` });
+  }, [t, watchInBackground]);
+
   const style = useMemo(() => (t?.business ? themeStyle(t.business.theme) : undefined), [t?.business]);
 
   const header = (
@@ -164,6 +183,10 @@ export function OrderTracker({ code, token: tokenFromUrl }: { code: string; toke
             </motion.div>
           </AnimatePresence>
         </section>
+
+        {!FINAL.includes(t.status) && (
+          <PushCard push={push} compact title="Avísame cuando cambie mi pedido" text="Te avisamos cuando lo acepten, salga y llegue." />
+        )}
 
         {/* Línea de tiempo */}
         {!failed ? (

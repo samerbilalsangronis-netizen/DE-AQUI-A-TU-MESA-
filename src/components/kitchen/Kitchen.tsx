@@ -3,6 +3,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, BellOff, Maximize, Minimize, Sun, SunDim, Volume2, VolumeX, Wifi, WifiOff, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { InstallCard } from "@/components/pwa/Install";
+import { PushCard } from "@/components/pwa/PushCard";
+import { usePush } from "@/components/pwa/usePush";
 import { Sheet } from "@/components/ui/Sheet";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { parseDbError } from "@/lib/errors";
@@ -10,6 +13,7 @@ import { formatPrice, ORDER_STATUS_LABEL } from "@/lib/format";
 import { audioReady, playAlarm, playTick, unlockAudio } from "@/lib/kitchen/alarm";
 import { createKitchenRepo } from "@/lib/kitchen/repo";
 import { FINISHED, KITCHEN_COLUMNS, type KitchenOrder } from "@/lib/kitchen/types";
+import { notifyLocal } from "@/lib/push/client";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/types/domain";
 import { KitchenTicket, type TicketAction } from "./KitchenTicket";
@@ -42,9 +46,9 @@ export function Kitchen({ businessId, businessName, avgPrep }: { businessId: str
   const [proof, setProof] = useState<{ code: string; url: string | null } | null>(null);
   const [soundOn, setSoundOn] = useState(true);
   const [audioOk, setAudioOk] = useState(false);
-  const [notif, setNotif] = useState<NotificationPermission | "unsupported">("default");
   const [fullscreen, setFullscreen] = useState(false);
   const wake = useWakeLock();
+  const push = usePush({ kind: "user" });
 
   // Tiempo real + reloj para los minutos transcurridos
   useEffect(() => {
@@ -66,7 +70,6 @@ export function Kitchen({ businessId, businessName, avgPrep }: { businessId: str
   useEffect(() => {
     setSoundOn(localStorage.getItem(SOUND_KEY) !== "off");
     setAudioOk(audioReady());
-    setNotif(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
     // cualquier toque en la pantalla habilita el audio
     const unlock = () => unlockAudio().then(setAudioOk);
     document.addEventListener("pointerdown", unlock);
@@ -105,15 +108,22 @@ export function Kitchen({ businessId, businessName, avgPrep }: { businessId: str
       if (fresh.length) {
         navigator.vibrate?.([300, 120, 300, 120, 300]);
         setTab("new");
-        if (document.visibilityState !== "visible" && typeof Notification !== "undefined" && Notification.permission === "granted") {
+        // con Web Push activo el aviso ya llega del servidor; si no, lo muestra esta pestaña
+        if (document.visibilityState !== "visible" && push.localNotices) {
           for (const o of fresh) {
-            new Notification(`Pedido nuevo ${o.code}`, { body: `${o.customer_name} · ${formatPrice(o.total)}`, tag: o.id, requireInteraction: true });
+            notifyLocal({
+              title: `🔔 Nuevo pedido ${o.code}`,
+              body: `${o.items.reduce((n, i) => n + i.quantity, 0)} productos · ${formatPrice(o.total)} · ${o.customer_name}`,
+              url: "/panel/cocina",
+              tag: `order-${o.id}`,
+              requireInteraction: true,
+            });
           }
         }
       }
     }
     seen.current = ids;
-  }, [pending, isPending]);
+  }, [pending, isPending, push.localNotices]);
 
   const flash = (text: string, isError = false) => {
     setToast({ text, error: isError });
@@ -170,10 +180,6 @@ export function Kitchen({ businessId, businessName, avgPrep }: { businessId: str
       if (ok) playTick();
     }
   };
-  const askNotifications = async () => {
-    if (typeof Notification === "undefined") return;
-    setNotif(await Notification.requestPermission());
-  };
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else document.documentElement.requestFullscreen?.().catch(() => {});
@@ -199,9 +205,14 @@ export function Kitchen({ businessId, businessName, avgPrep }: { businessId: str
         <ToolButton onClick={toggleSound} active={soundOn && audioOk} label={soundOn ? "Silenciar alarma" : "Activar alarma"}>
           {soundOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
         </ToolButton>
-        {notif !== "unsupported" && (
-          <ToolButton onClick={askNotifications} active={notif === "granted"} label="Avisos del sistema" disabled={notif !== "default"}>
-            {notif === "granted" ? <Bell className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
+        {push.state !== "unsupported" && push.state !== "loading" && (
+          <ToolButton
+            onClick={() => push.state !== "on" && push.enable()}
+            active={push.state === "on"}
+            label={push.state === "on" ? "Avisos activados" : "Activar avisos con la app cerrada"}
+            disabled={push.state === "denied" || push.busy}
+          >
+            {push.state === "on" ? <Bell className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
           </ToolButton>
         )}
         {wake.supported && (
@@ -213,6 +224,13 @@ export function Kitchen({ businessId, businessName, avgPrep }: { businessId: str
           {fullscreen ? <Minimize className="h-5 w-5" /> : <Maximize className="h-5 w-5" />}
         </ToolButton>
       </div>
+
+      <PushCard push={push} title="Activa los avisos de pedidos" text="Te llegan aunque la pantalla esté apagada o la app cerrada." />
+      <InstallCard
+        storageKey="dam-install-kitchen"
+        title="Instala la app en esta tablet"
+        text="Abre directo en la cocina y recibe los pedidos con la pantalla apagada."
+      />
 
       <AnimatePresence>
         {(soundBlocked || !soundOn) && (

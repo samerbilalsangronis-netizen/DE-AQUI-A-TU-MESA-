@@ -8,6 +8,6 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Todo excepto estáticos, imágenes, manifest y service worker
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|icons/|materiales/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|mp3|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|icons/|materiales/|offline.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|mp3|ico)$).*)",
   ],
 };

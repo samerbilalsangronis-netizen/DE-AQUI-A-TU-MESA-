@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LogoMark } from "@/components/brand/Logo";
 import { themeStyle } from "@/components/theme/BusinessTheme";
 import type { BusinessTheme } from "@/types/domain";
+import { LogoutButton } from "./LogoutButton";
 import { PanelNav } from "./PanelNav";
 
 export interface PanelNavItem {
@@ -58,11 +59,7 @@ export function PanelShell({
               <LogOut className="h-5 w-5" />
             </Link>
           ) : (
-            <form action="/auth/signout" method="post">
-              <button className="pressable grid h-12 w-12 place-items-center rounded-full text-muted hover:bg-cream/5 hover:text-cream" aria-label="Cerrar sesión">
-                <LogOut className="h-5 w-5" />
-              </button>
-            </form>
+            <LogoutButton />
           )}
         </div>
         {nav.length > 1 && <PanelNav items={nav} mobile />}

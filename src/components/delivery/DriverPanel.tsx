@@ -3,6 +3,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, BellOff, Bike, Camera, Power, Sun, SunDim, Volume2, VolumeX, Wifi, WifiOff } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { InstallCard } from "@/components/pwa/Install";
+import { PushCard } from "@/components/pwa/PushCard";
+import { usePush } from "@/components/pwa/usePush";
 import { Sheet } from "@/components/ui/Sheet";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { createDriverRepo, presenceEvery } from "@/lib/delivery/repo";
@@ -10,6 +13,7 @@ import type { DriverOrder } from "@/lib/delivery/types";
 import { parseDbError } from "@/lib/errors";
 import { formatPrice } from "@/lib/format";
 import { audioReady, playDriverAlarm, playTick, unlockAudio } from "@/lib/kitchen/alarm";
+import { notifyLocal } from "@/lib/push/client";
 import { cn } from "@/lib/utils";
 import { ActiveCard, AvailableCard, minsSince, waitingSince } from "./DriverCards";
 import { DriverEarningsView } from "./DriverEarnings";
@@ -47,9 +51,11 @@ export function DriverPanel({ driverId, driverName }: { driverId: string; driver
   const [delivering, setDelivering] = useState<DriverOrder | null>(null);
   const [soundOn, setSoundOn] = useState(true);
   const [audioOk, setAudioOk] = useState(false);
-  const [notif, setNotif] = useState<NotificationPermission | "unsupported">("default");
   const [acked, setAcked] = useState<Set<string>>(() => new Set());
   const wake = useWakeLock();
+  const push = usePush({ kind: "user" });
+  const localNotices = useRef(push.localNotices);
+  localNotices.current = push.localNotices;
 
   const refresh = useCallback(() => qc.invalidateQueries({ queryKey: ["driver"] }), [qc]);
 
@@ -80,7 +86,6 @@ export function DriverPanel({ driverId, driverName }: { driverId: string; driver
   useEffect(() => {
     setSoundOn(localStorage.getItem(SOUND_KEY) !== "off");
     setAudioOk(audioReady());
-    setNotif(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
     const unlock = () => unlockAudio().then(setAudioOk);
     document.addEventListener("pointerdown", unlock);
     return () => document.removeEventListener("pointerdown", unlock);
@@ -112,11 +117,14 @@ export function DriverPanel({ driverId, driverName }: { driverId: string; driver
     const fresh = data.available.filter((o) => !oldIds.has(o.id));
     if (fresh.length && data.online) {
       navigator.vibrate?.([400, 150, 400]);
-      if (document.visibilityState !== "visible" && typeof Notification !== "undefined" && Notification.permission === "granted") {
+      // con Web Push activo el aviso ya llega del servidor; si no, lo muestra esta pestaña
+      if (document.visibilityState !== "visible" && localNotices.current) {
         for (const o of fresh) {
-          new Notification(`🛵 Pedido disponible en ${o.business.name}`, {
+          notifyLocal({
+            title: `🛵 Pedido disponible en ${o.business.name}`,
             body: `→ ${o.zone_name ?? "Sin zona"} · Ganas ${formatPrice(o.earning)}`,
-            tag: o.id,
+            url: "/delivery",
+            tag: `dispatch-${o.id}`,
             requireInteraction: true,
           });
         }
@@ -218,14 +226,14 @@ export function DriverPanel({ driverId, driverName }: { driverId: string; driver
         <IconToggle onClick={toggleSound} active={soundOn && audioOk} label={soundOn ? "Silenciar alerta" : "Activar alerta"}>
           {soundOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
         </IconToggle>
-        {notif !== "unsupported" && (
+        {push.state !== "unsupported" && push.state !== "loading" && (
           <IconToggle
-            onClick={async () => setNotif(await Notification.requestPermission())}
-            active={notif === "granted"}
-            disabled={notif !== "default"}
-            label="Avisos del sistema"
+            onClick={() => push.state !== "on" && push.enable()}
+            active={push.state === "on"}
+            disabled={push.state === "denied" || push.busy}
+            label={push.state === "on" ? "Avisos activados" : "Activar avisos con la app cerrada"}
           >
-            {notif === "granted" ? <Bell className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
+            {push.state === "on" ? <Bell className="h-5 w-5" /> : <BellOff className="h-5 w-5" />}
           </IconToggle>
         )}
         {wake.supported && (
@@ -260,6 +268,9 @@ export function DriverPanel({ driverId, driverName }: { driverId: string; driver
           <motion.span layout className={cn("absolute top-1 h-6 w-6 rounded-full", online ? "right-1 bg-ink" : "left-1 bg-cream")} />
         </span>
       </button>
+
+      <PushCard push={push} title="Activa los avisos" text="Te llegan los pedidos disponibles aunque tengas la app cerrada." />
+      <InstallCard storageKey="dam-install-driver" title="Instala la app" text="Ábrela con un toque desde tu pantalla de inicio." />
 
       {soundOn && !audioOk && online && (
         <button

@@ -13,7 +13,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 2 | Tienda pública (hero animado, carrito, checkout, seguimiento, buscador, mis pedidos) | ✅ (falta cargar menús y datos reales) |
 | 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ✅ |
 | 4 | Panel del repartidor (disponibilidad, despacho "el primero que acepta", entrega, ganancias) | ✅ |
-| 5 | PWA + Web Push | ⏳ |
+| 5 | PWA instalable + Web Push (negocio, repartidores, cliente y admin) | ✅ |
 | 6 | Métricas, reportes y admin | ⏳ |
 | 7 | Módulo de imágenes (prompts ChatGPT, quitar fondo) | ⏳ |
 | 8 | Pulido y rendimiento | ⏳ |
@@ -72,6 +72,46 @@ La cocina necesita que alguien toque la pantalla una vez para poder sonar (regla
 **Modo demo:** entra con `repartidor1@deaquiatumesa.test` (1 a 3) y `DeAqui2026!`, ponte disponible y haz un
 pedido en otra pestaña. Si ningún repartidor de prueba está disponible, el pedido lo lleva el repartidor simulado
 como antes. Para ver la carrera de dos repartidores usa la vista previa (cada pestaña es una sesión).
+
+### App instalable y notificaciones (Fase 5)
+
+- **PWA:** `public/sw.js` (caché de archivos y fotos, pantalla `offline.html` sin señal), manifiesto con íconos PNG
+  (`npm run icons:pwa`) y guía para instalar (botón en Android; pasos de Safari en iPhone) en **Perfil** y en los paneles.
+- **Quién recibe qué:**
+
+| Evento | Aviso |
+|---|---|
+| Pedido nuevo | Negocio (dueño y cocina): "🔔 Nuevo pedido DAM-0427 · 2 productos · $30.000" |
+| Pedido aceptado (o "Listo", según `app_settings.dispatch_on`) | Repartidores disponibles: "🛵 Pedido disponible en Épico Burger → Centro · Ganas $3.000" |
+| Nadie lo toma en `dispatch_timeout_minutes` | Se reenvía a los repartidores y se avisa al admin |
+| Repartidor lo toma / lo devuelve | Negocio / se reenvía a los repartidores |
+| Aceptado, en camino, entregado, rechazado, cancelado | Cliente (si tocó "Avísame" en su seguimiento, sin cuenta) |
+| El negocio cancela uno ya asignado | Ese repartidor |
+
+- **Cómo funciona:** un trigger en `orders` escribe en `push_outbox`; `pg_net` despierta la Edge Function
+  `send-push`, que pide los destinatarios a `push_targets()` (la base decide, con las mismas reglas de aislamiento
+  que el RLS), cifra con VAPID y envía. Las suscripciones muertas (410) se borran. `pg_cron` corre `push_tick()`
+  cada minuto: pedidos sin repartidor y reintentos.
+- **Sin Supabase/VAPID (demo):** los avisos se muestran mientras la app está abierta o en otra pestaña.
+
+**Activarlo en producción (una vez):**
+
+1. Claves: `npx web-push generate-vapid-keys`. La pública va en `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (Vercel y `.env.local`).
+2. Secretos y despliegue de la función:
+   ```bash
+   supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:tu@correo.com PUSH_WEBHOOK_SECRET=$(openssl rand -hex 24)
+   supabase functions deploy send-push
+   ```
+3. En Supabase → Database → Extensions activa **pg_net** y **pg_cron**, y en el SQL Editor:
+   ```sql
+   select vault.create_secret('https://<proyecto>.supabase.co/functions/v1/send-push', 'push_function_url');
+   select vault.create_secret('<el mismo PUSH_WEBHOOK_SECRET>', 'push_webhook_secret');
+   -- si las extensiones no estaban activas cuando corrió la migración:
+   select cron.schedule('dam-push-tick', '* * * * *', 'select public.push_tick()');
+   ```
+4. Prueba: activa los avisos en la cocina, haz un pedido y cierra la app.
+
+En iPhone los avisos solo llegan con la app **instalada** desde Safari (iOS 16.4+); la app lo explica en pantalla.
 
 ### Rutas de la tienda
 

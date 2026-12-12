@@ -3,7 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Mantiene la pantalla encendida (Wake Lock API). Se vuelve a pedir al regresar a la pestaña. */
 export function useWakeLock() {
-  const supported = typeof navigator !== "undefined" && "wakeLock" in navigator;
+  // se decide después de montar: en el servidor no hay navigator (evita error de hidratación)
+  const [supported, setSupported] = useState(false);
+  useEffect(() => setSupported("wakeLock" in navigator), []);
   const [active, setActive] = useState(false);
   const want = useRef(false);
   const lock = useRef<WakeLockSentinel | null>(null);
