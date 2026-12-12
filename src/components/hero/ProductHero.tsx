@@ -326,7 +326,8 @@ export function ProductHero({
       )}
 
       {/* ---------------- Texto (izquierda / arriba en móvil) ---------------- */}
-      <div className="pointer-events-none absolute inset-x-0 top-[76px] z-20 px-5 md:top-1/2 md:max-w-[34%] md:-translate-y-[58%] md:pl-[5vw] md:pr-0">
+      {/* En escritorio el bloque vive entre la barra superior y las miniaturas: nunca se monta encima */}
+      <div className="pointer-events-none absolute inset-x-0 top-[76px] z-20 px-5 md:bottom-[124px] md:top-[92px] md:flex md:max-w-[34%] md:flex-col md:justify-center md:pl-[5vw] md:pr-0 short:md:top-[80px] short:md:bottom-[104px]">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`t-${slide.id}`}
@@ -336,13 +337,13 @@ export function ProductHero({
             variants={{ show: { transition: { staggerChildren: 0.06 } }, exit: { transition: { staggerChildren: 0.02 } } }}
           >
             {slide.logo && (
-              <motion.img variants={fadeItem} src={slide.logo} alt="" className="mb-3 h-12 w-auto md:mb-4 md:h-20" />
+              <motion.img variants={fadeItem} src={slide.logo} alt="" className="mb-3 h-12 w-auto md:mb-4 md:h-20 short:md:mb-2 short:md:h-12" />
             )}
             <motion.p variants={fadeItem} className="text-[11px] font-extrabold uppercase tracking-[0.25em] opacity-80">
               {slide.badge ? <span className="mr-2 rounded-full px-2 py-0.5" style={{ background: withAlpha(fg, 0.12) }}>{slide.badge}</span> : null}
               {slide.eyebrow}
             </motion.p>
-            <h2 className="display mt-2 text-[clamp(40px,12vw,58px)] md:text-[clamp(56px,6.4vw,112px)]">
+            <h2 className="display mt-2 text-[clamp(40px,12vw,58px)] md:text-[clamp(56px,6.4vw,112px)] short:md:text-[clamp(44px,5vw,76px)]">
               {splitTitle(slide.title).map((line, li) => (
                 <span key={li} className="-mt-[0.12em] block overflow-hidden pb-[0.04em] pt-[0.12em]">
                   <motion.span className="block" variants={wordVariants}>
@@ -362,13 +363,14 @@ export function ProductHero({
                 className={cn(
                   "mt-2 max-w-[36ch] text-[14px] font-medium leading-snug opacity-85 md:mt-3 md:text-[15px] md:leading-relaxed",
                   slide.subtitle ? "hidden md:block" : "line-clamp-2 md:line-clamp-none",
+                  "short:md:line-clamp-2",
                 )}
               >
                 {slide.description}
               </motion.p>
             )}
             {slide.facts && slide.facts.length > 0 && (
-              <motion.ul variants={fadeItem} className="mt-3 flex flex-wrap gap-1.5 md:order-last md:mt-5" aria-label="Datos del pedido">
+              <motion.ul variants={fadeItem} className="mt-3 flex flex-wrap gap-1.5 md:mt-4 short:md:mt-3" aria-label="Datos del pedido">
                 {slide.facts.map(({ icon, label }) => {
                   const Icon = FACT_ICONS[icon];
                   return (
@@ -384,7 +386,7 @@ export function ProductHero({
               </motion.ul>
             )}
             {/* Precio + CTA en escritorio */}
-            <motion.div variants={fadeItem} className="pointer-events-auto mt-7 hidden items-center gap-5 md:flex">
+            <motion.div variants={fadeItem} className="pointer-events-auto mt-7 hidden items-center gap-5 md:flex short:md:mt-4">
               {slide.price != null && <span className="display text-5xl not-italic">{formatPrice(slide.price)}</span>}
               <Cta slide={slide} accent={accent} onAccent={onAccent} onClick={() => onCta?.(slide, index)} />
             </motion.div>

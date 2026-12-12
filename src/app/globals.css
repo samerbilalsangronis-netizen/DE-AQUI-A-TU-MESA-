@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Pantallas bajas (laptops, ventana de vista previa): el hero se compacta */
+@custom-variant short (@media (max-height: 760px));
+
 /* =============================================================================
    De Aquí a Tu Mesa — Tokens de diseño
    Tema base: oscuro cálido + terracota + crema. Cada negocio sobreescribe las
