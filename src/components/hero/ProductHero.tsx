@@ -21,7 +21,7 @@ import {
   type MotionValue,
   type PanInfo,
 } from "framer-motion";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Bike, ChevronLeft, ChevronRight, Clock, Plus, Star } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ingredient } from "@/config/ingredients";
@@ -34,6 +34,7 @@ import { EASE_OUT_EXPO } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { FloatingElement } from "@/types/domain";
 import { Embers } from "./Embers";
+import { Spotlight } from "./Spotlight";
 import { ProductArt } from "./ProductArt";
 
 export interface HeroSlide {
@@ -54,8 +55,10 @@ export interface HeroSlide {
   emoji: string;
   imageUrl?: string | null;
   floating: FloatingElement[];
-  /** Columna derecha en escritorio ("LLEVA") */
-  details?: { heading: string; items: string[] };
+  /** Columna derecha en escritorio ("LLEVA"), con miniatura de cada elemento */
+  details?: { heading: string; items: { label: string; image?: string | null }[] };
+  /** Datos rápidos del pedido (tiempo, envío, calificación) */
+  facts?: { icon: HeroFactIcon; label: string }[];
   chips?: string[];
   ctaLabel: string;
   href?: string;
@@ -67,6 +70,9 @@ export interface HeroSlide {
   /** Logo del negocio sobre el título (hero del inicio) */
   logo?: string | null;
 }
+
+export type HeroFactIcon = "clock" | "delivery" | "star";
+const FACT_ICONS = { clock: Clock, delivery: Bike, star: Star } as const;
 
 interface ProductHeroProps {
   slides: HeroSlide[];
@@ -172,6 +178,7 @@ export function ProductHero({
   };
 
   if (!slide) return null;
+  const autoplaying = !!autoplayMs && !paused && !reduced && n > 1;
   const fg = readableOn(slide.bg);
   const accent = slide.accent ?? fg;
   const onAccent = readableOn(accent);
@@ -213,16 +220,8 @@ export function ProductHero({
           reduced={!!reduced}
         />
       )}
-      {/* viñeta para profundidad y legibilidad */}
-      <div
-        hidden={slide.effect === "embers"}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 55% at 50% 48%, rgba(255,255,255,0.16), transparent 70%), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.28))",
-        }}
-      />
+      {/* iluminación de estudio sobre los fondos de color */}
+      {slide.effect !== "embers" && <Spotlight spin={!reduced && tier === "high"} />}
 
       {/* ---------------- Palabra gigante de fondo ---------------- */}
       <AnimatePresence initial={false} custom={direction}>
@@ -255,6 +254,17 @@ export function ProductHero({
       {/* ---------------- Escenario central: producto + ingredientes ---------------- */}
       <div className="absolute inset-x-0 top-[57%] z-10 flex -translate-y-1/2 justify-center md:top-[50%]">
         <div className="relative aspect-square w-[min(70vw,40svh,380px)] md:w-[min(40vw,62vh,640px)]">
+          {/* sombra en el piso: el producto "flota" sobre algo */}
+          <div
+            aria-hidden
+            className={cn("absolute bottom-[2%] left-1/2 h-[11%] w-[60%] rounded-[50%] blur-xl md:blur-2xl", !reduced && "hero-shadow")}
+            style={{
+              background:
+                slide.effect === "embers"
+                  ? `radial-gradient(closest-side, ${withAlpha(slide.glow ?? "#E85D04", 0.55)}, transparent)`
+                  : "radial-gradient(closest-side, rgba(0,0,0,0.6), transparent)",
+            }}
+          />
           <Ingredients
             floating={floating}
             slideId={slide.id}
@@ -347,9 +357,31 @@ export function ProductHero({
               </motion.p>
             )}
             {slide.description && (
-              <motion.p variants={fadeItem} className="mt-3 hidden max-w-[36ch] text-[15px] leading-relaxed opacity-80 md:block">
+              <motion.p
+                variants={fadeItem}
+                className={cn(
+                  "mt-2 max-w-[36ch] text-[14px] font-medium leading-snug opacity-85 md:mt-3 md:text-[15px] md:leading-relaxed",
+                  slide.subtitle ? "hidden md:block" : "line-clamp-2 md:line-clamp-none",
+                )}
+              >
                 {slide.description}
               </motion.p>
+            )}
+            {slide.facts && slide.facts.length > 0 && (
+              <motion.ul variants={fadeItem} className="mt-3 flex flex-wrap gap-1.5 md:order-last md:mt-5" aria-label="Datos del pedido">
+                {slide.facts.map(({ icon, label }) => {
+                  const Icon = FACT_ICONS[icon];
+                  return (
+                    <li
+                      key={label}
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-bold backdrop-blur-sm md:text-[13px]"
+                      style={{ backgroundColor: withAlpha(slide.bg, 0.78), boxShadow: `inset 0 0 0 1px ${withAlpha(fg, 0.2)}` }}
+                    >
+                      <Icon aria-hidden className="h-3.5 w-3.5" strokeWidth={2.5} /> {label}
+                    </li>
+                  );
+                })}
+              </motion.ul>
             )}
             {/* Precio + CTA en escritorio */}
             <motion.div variants={fadeItem} className="pointer-events-auto mt-7 hidden items-center gap-5 md:flex">
@@ -376,8 +408,17 @@ export function ProductHero({
               </motion.p>
               <ul>
                 {slide.details.items.map((it) => (
-                  <motion.li key={it} variants={fadeItem} className="border-b py-2 text-[15px] font-semibold" style={{ borderColor: withAlpha(fg, 0.18) }}>
-                    {it}
+                  <motion.li
+                    key={it.label}
+                    variants={fadeItem}
+                    className="flex items-center justify-end gap-3 border-b py-1.5 text-[15px] font-semibold"
+                    style={{ borderColor: withAlpha(fg, 0.18) }}
+                  >
+                    {it.label}
+                    {it.image && (
+                      // eslint-disable-next-line @next/next/no-img-element -- miniatura decorativa
+                      <img src={it.image} alt="" loading="lazy" className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.25)]" />
+                    )}
                   </motion.li>
                 ))}
               </ul>
@@ -436,9 +477,19 @@ export function ProductHero({
                   <motion.span
                     layoutId="hero-thumb-ring"
                     className="absolute -inset-[3px] rounded-full border-2"
-                    style={{ borderColor: fg }}
+                    style={{ borderColor: autoplaying ? withAlpha(fg, 0.25) : fg }}
                     transition={{ type: "spring", stiffness: 500, damping: 34 }}
                   />
+                )}
+                {/* progreso del autoplay: cuánto falta para el siguiente */}
+                {i === index && autoplaying && (
+                  <svg key={`pg-${index}`} aria-hidden viewBox="0 0 36 36" className="pointer-events-none absolute -inset-[3px] h-[calc(100%+6px)] w-[calc(100%+6px)] -rotate-90">
+                    <circle
+                      cx="18" cy="18" r="17" fill="none" stroke={fg} strokeWidth="2" strokeLinecap="round"
+                      pathLength={100} strokeDasharray="100"
+                      style={{ animation: `hero-progress ${autoplayMs}ms linear forwards` }}
+                    />
+                  </svg>
                 )}
                 <span className="relative h-8 w-8 md:h-9 md:w-9">
                   <ProductArt src={s.imageUrl} emoji={s.emoji} alt="" sizes="40px" />

@@ -1,8 +1,25 @@
 import { BUSINESS_CATEGORIES, type BusinessCategory } from "@/config/businesses.seed";
-import { productEmoji } from "@/config/productVisuals";
+import { ingredient } from "@/config/ingredients";
+import { emojiSrc, productEmoji } from "@/config/productVisuals";
+import { formatPrice } from "@/lib/format";
 import { contrastRatio, readableOn } from "@/lib/colors";
 import type { BusinessWithMenu, Product, ProductOption } from "@/types/domain";
 import type { HeroSlide } from "./ProductHero";
+
+/** Tiempo estimado de entrega (preparación + camino), igual que en la tarjeta del negocio */
+export function deliveryWindow(b: Pick<BusinessWithMenu, "avg_prep_minutes">): string {
+  return `${b.avg_prep_minutes + 10}–${b.avg_prep_minutes + 25} min`;
+}
+
+function facts(b: BusinessWithMenu, minFee?: number): NonNullable<HeroSlide["facts"]> {
+  return [
+    { icon: "clock", label: deliveryWindow(b) },
+    ...(minFee != null ? [{ icon: "delivery" as const, label: `Envío desde ${formatPrice(minFee)}` }] : []),
+    ...(b.rating_count > 0 ? [{ icon: "star" as const, label: `${b.rating.toFixed(1)} (${b.rating_count})` }] : []),
+  ];
+}
+
+const productThumb = (p: Product) => p.image_cutout_url ?? emojiSrc(productEmoji(p.product_type));
 
 type FullProduct = Product & { options: ProductOption[] };
 
@@ -39,7 +56,7 @@ export function wordmarkFor(b: BusinessWithMenu, bg: string): string | null {
   return (lightBg ? b.theme.wordmark_on_light : b.theme.wordmark) ?? b.theme.wordmark ?? null;
 }
 
-export function productSlides(b: BusinessWithMenu): HeroSlide[] {
+export function productSlides(b: BusinessWithMenu, minFee?: number): HeroSlide[] {
   const list = heroProducts(b);
   return list.map(({ product: p, category }, i) => {
     const extras = p.options.filter((o) => o.extra_price > 0).map((o) => o.name);
@@ -47,15 +64,21 @@ export function productSlides(b: BusinessWithMenu): HeroSlide[] {
       id: p.id,
       eyebrow: `${category} · ${String(i + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`,
       title: p.name,
-      subtitle: p.description,
-      description: null,
+      subtitle: null,
+      description: p.description,
       price: p.price,
       ...surface(b, p),
       watermark: p.name.replace(/^(la|el|los|las)\s+/i, ""),
       emoji: productEmoji(p.product_type),
       imageUrl: p.image_cutout_url,
       floating: p.floating_elements,
-      details: p.floating_elements.length ? { heading: "Lleva", items: p.floating_elements.map((f) => f.label) } : undefined,
+      details: p.floating_elements.length
+        ? {
+            heading: "Lleva",
+            items: p.floating_elements.map((f) => ({ label: f.label, image: f.image_url || emojiSrc(ingredient(f.key).emoji) })),
+          }
+        : undefined,
+      facts: facts(b, minFee),
       chips: extras.slice(0, 4),
       ctaLabel: "Añadir al pedido",
       available: p.is_available,
@@ -64,7 +87,7 @@ export function productSlides(b: BusinessWithMenu): HeroSlide[] {
 }
 
 /** Hero del inicio: lo más vendido de cada negocio, con su frase de marca. */
-export function showcaseSlides(businesses: BusinessWithMenu[]): HeroSlide[] {
+export function showcaseSlides(businesses: BusinessWithMenu[], minFee?: number): HeroSlide[] {
   return businesses
     .map((b) => {
       const [top, ...rest] = heroProducts(b);
@@ -86,7 +109,10 @@ export function showcaseSlides(businesses: BusinessWithMenu[]): HeroSlide[] {
         emoji: productEmoji(p.product_type),
         imageUrl: p.image_cutout_url,
         floating: p.floating_elements,
-        details: rest.length ? { heading: "Lo más pedido", items: rest.slice(0, 5).map((r) => r.product.name) } : undefined,
+        details: rest.length
+          ? { heading: "Lo más pedido", items: rest.slice(0, 5).map((r) => ({ label: r.product.name, image: productThumb(r.product) })) }
+          : undefined,
+        facts: facts(b, minFee),
         ctaLabel: `Pedir en ${b.name}`,
         href: `/${b.slug}`,
       } satisfies HeroSlide;

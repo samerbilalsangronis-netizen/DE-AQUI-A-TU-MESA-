@@ -17,11 +17,12 @@ const menus = demoBusinesses();
 const zones = demoZones();
 (window as unknown as { __SLUGS__: string[] }).__SLUGS__ = menus.map((m) => m.slug);
 
+const minFee = zones.length ? Math.min(...zones.map((z) => z.delivery_fee)) : 0;
+
 function Home() {
-  const minFee = zones.length ? Math.min(...zones.map((z) => z.delivery_fee)) : 0;
   const openCount = menus.filter((b) => b.is_open).length;
   const categories = [...new Set(menus.map((b) => b.category))];
-  const slides = showcaseSlides([...menus].sort((a, b) => Number(b.is_open) - Number(a.is_open)));
+  const slides = showcaseSlides([...menus].sort((a, b) => Number(b.is_open) - Number(a.is_open)), minFee);
   return (
     <>
       <ProductHero
@@ -81,7 +82,7 @@ function App() {
   return (
     <Providers>
       <div className="pb-safe-nav md:pb-0">
-        {business ? <BusinessExperience key={business.slug} business={business} /> : hash === "proximamente" ? <Soon /> : <Home />}
+        {business ? <BusinessExperience key={business.slug} business={business} minFee={minFee} /> : hash === "proximamente" ? <Soon /> : <Home />}
       </div>
       <BottomNav />
     </Providers>

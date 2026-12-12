@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { BusinessExperience } from "@/components/business/BusinessExperience";
-import { getBusinessWithMenu, getBusinesses } from "@/lib/data/catalog";
+import { getBusinessWithMenu, getBusinesses, getZones } from "@/lib/data/catalog";
 
 export const revalidate = 60;
 
@@ -26,7 +26,8 @@ export async function generateViewport({ params }: { params: Promise<{ slug: str
 /** Perfil de negocio: hero de producto animado + menú + carrito. */
 export default async function BusinessPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const business = await getBusinessWithMenu(slug);
+  const [business, zones] = await Promise.all([getBusinessWithMenu(slug), getZones()]);
   if (!business) notFound();
-  return <BusinessExperience business={business} />;
+  const minFee = zones.length ? Math.min(...zones.map((z) => z.delivery_fee)) : undefined;
+  return <BusinessExperience business={business} minFee={minFee} />;
 }

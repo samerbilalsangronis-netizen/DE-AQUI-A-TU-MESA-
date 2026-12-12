@@ -21,8 +21,8 @@ import type { BusinessWithMenu, Product, ProductOption } from "@/types/domain";
 type FullProduct = Product & { options: ProductOption[] };
 
 /** Perfil de negocio: hero de producto + menú por categorías + carrito. */
-export function BusinessExperience({ business }: { business: BusinessWithMenu }) {
-  const slides = useMemo(() => productSlides(business), [business]);
+export function BusinessExperience({ business, minFee }: { business: BusinessWithMenu; minFee?: number }) {
+  const slides = useMemo(() => productSlides(business, minFee), [business, minFee]);
   const products = useMemo(() => business.categories.flatMap((c) => c.products), [business]);
   const [sheetProduct, setSheetProduct] = useState<FullProduct | null>(null);
   const [pending, setPending] = useState<{ product: FullProduct; sel: ProductSelection } | null>(null);
@@ -81,6 +81,7 @@ export function BusinessExperience({ business }: { business: BusinessWithMenu })
     <div style={themeStyle(business.theme)} className="min-h-dvh bg-brand-bg text-brand-text">
       <ProductHero
         slides={heroSlides}
+        autoplayMs={6000}
         onCta={onCta}
         header={
           <HeroTopBar

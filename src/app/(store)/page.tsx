@@ -24,6 +24,7 @@ export default async function HomePage() {
   // Hero: primero los abiertos
   const slides = showcaseSlides(
     menus.filter((m): m is NonNullable<typeof m> => m !== null).sort((a, b) => Number(b.is_open) - Number(a.is_open)),
+    minFee,
   );
 
   return (
