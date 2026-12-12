@@ -6,9 +6,12 @@
  *   espera a que la cocina lo acepte, como en la vida real.
  * - Si no, avanza solo: Aceptado (15 s) → En preparación (30 s) → Listo (1:30)
  *   → En camino (2:00) → Entregado (3:00).
- * - El repartidor (Fase 4) se simula: retira 30 s después de "Listo" y entrega 1 min después.
+ * - Si hay un repartidor de prueba disponible (panel /delivery abierto), el pedido le aparece
+ *   para aceptarlo ("el primero que acepta, se lo lleva", con bloqueo entre pestañas).
+ *   Si no hay ninguno, un repartidor simulado retira 30 s después de "Listo" y entrega 1 min después.
  */
 import { SEED_DRIVERS } from "@/config/businesses.seed";
+import type { DriverEarnings, DriverOrder } from "@/lib/delivery/types";
 import type { KitchenOrder } from "@/lib/kitchen/types";
 import type { OrderStatus } from "@/types/domain";
 import type { CheckoutInput, DemoContext, OrderTracking, PlacedOrder } from "./types";
@@ -34,6 +37,14 @@ interface DemoOrder {
   businessId: string;
   /** true: lo maneja el panel de cocina (no avanza solo hasta "Listo") */
   manual: boolean;
+  /** true: lo lleva un repartidor de prueba real (no el simulado) */
+  driverMode?: boolean;
+  /** Repartidor de prueba asignado (ej. "repartidor1") */
+  driverId?: string | null;
+  driverAssignedAt?: string | null;
+  photo?: string | null;
+  /** Dirección del negocio (para que el repartidor sepa dónde retirar) */
+  businessAddress?: string | null;
   base: OrderTracking;
   extra: {
     customer_phone: string;
@@ -57,6 +68,16 @@ const save = (all: Record<string, DemoOrder>) => {
   // misma pestaña: el evento "storage" solo llega a las otras
   window.dispatchEvent(new Event("dam-demo-orders"));
 };
+
+/**
+ * Bloqueo entre pestañas (Web Locks): leer-modificar-guardar sin que otra pestaña
+ * escriba en medio. Es lo que hace atómico el "primero que acepta" en la demo.
+ */
+async function withLock<T>(fn: () => T): Promise<T> {
+  const locks = typeof navigator !== "undefined" ? (navigator as Navigator & { locks?: LockManager }).locks : undefined;
+  if (!locks) return fn();
+  return locks.request(KEY, async () => fn()) as Promise<T>;
+}
 
 /** Cambios en los pedidos demo (esta pestaña y las demás) */
 export function onDemoOrdersChange(cb: () => void): () => void {
@@ -115,6 +136,8 @@ export async function demoPlaceOrder(input: CheckoutInput, ctx: DemoContext): Pr
     token,
     businessId: input.businessId,
     manual: panelIsOpen(input.businessId),
+    driverMode: driversOnline(),
+    businessAddress: ctx.businessAddress ?? null,
     base: {
       id,
       code,
@@ -162,19 +185,25 @@ export async function demoPlaceOrder(input: CheckoutInput, ctx: DemoContext): Pr
 
 const at = (iso: string, sec: number) => new Date(new Date(iso).getTime() + sec * 1000).toISOString();
 
+const RANK: Partial<Record<OrderStatus, number>> = { pending: 0, accepted: 1, preparing: 2, ready_for_pickup: 3, picked_up: 4, delivered: 5 };
+
 /** Estado actual de un pedido demo (aplica el avance automático y el repartidor simulado) */
 function resolve(o: DemoOrder): OrderTracking {
   const t: OrderTracking = { ...o.base, reviewed: !!o.review };
   const now = Date.now();
-  if (!o.manual) {
+  const closed = ["rejected", "cancelled"].includes(t.status);
+  if (!o.manual && !closed) {
     const elapsed = (now - new Date(t.created_at).getTime()) / 1000;
     for (const [status, key, sec] of AUTO) {
       if (elapsed < sec) break;
+      // con repartidor real, la cocina automática llega hasta "Listo" y el resto lo hace él
+      if (o.driverMode && RANK[status]! > RANK.ready_for_pickup!) break;
+      if (RANK[status]! <= (RANK[t.status] ?? 0)) continue;
       t.status = status;
       (t as unknown as Record<string, unknown>)[key] = at(t.created_at, sec);
     }
     if (t.accepted_at) t.prep_eta_minutes ??= 15;
-  } else if (t.ready_at && (t.status === "ready_for_pickup" || t.status === "picked_up")) {
+  } else if (!o.driverMode && t.ready_at && (t.status === "ready_for_pickup" || t.status === "picked_up")) {
     const since = (now - new Date(t.ready_at).getTime()) / 1000;
     if (since >= DRIVER_PICKUP_S) {
       t.status = "picked_up";
@@ -185,10 +214,8 @@ function resolve(o: DemoOrder): OrderTracking {
       t.delivered_at = at(t.ready_at, DRIVER_PICKUP_S + DRIVER_DELIVER_S);
     }
   }
-  if (t.picked_up_at) {
-    const d = SEED_DRIVERS[0];
-    t.driver = { name: d.fullName, phone: d.phone, vehicle: d.vehicle };
-  }
+  const d = o.driverId ? demoDriver(o.driverId) : !o.driverMode && t.picked_up_at ? SEED_DRIVERS[0] : null;
+  t.driver = d ? { name: d.fullName, phone: d.phone, vehicle: d.vehicle } : null;
   return t;
 }
 
@@ -280,7 +307,7 @@ export function demoSetStatus(id: string, status: OrderStatus, opts?: { reason?:
   const o = findById(all, id);
   // a partir de aquí lo maneja la cocina: se congela el estado que ya tenía
   if (!o.manual) {
-    o.base = { ...resolve(o), reviewed: o.base.reviewed };
+    freeze(o);
     o.manual = true;
   }
   const current = resolve(o).status;
@@ -300,4 +327,199 @@ export function demoSetPaymentVerified(id: string, verified: boolean) {
   const all = load();
   findById(all, id).base.payment_verified = verified;
   save(all);
+}
+
+/** Fija en `base` el estado calculado (antes de que una persona lo cambie a mano) */
+function freeze(o: DemoOrder) {
+  const r = resolve(o);
+  o.base = { ...r, driver: null, reviewed: o.base.reviewed };
+}
+
+// ---------------------------------------------------------------------------
+// Repartidores de prueba (panel /delivery) en modo demo
+// ---------------------------------------------------------------------------
+
+const DRIVER_KEY = (driverId: string) => `dam-demo-driver:${driverId}`;
+/** Minutos sin que nadie acepte antes de volver a alertar (app_settings.dispatch_timeout_minutes) */
+export const DEMO_DISPATCH_TIMEOUT = 3;
+
+/** "repartidor2" → datos del segundo repartidor del seed */
+export function demoDriver(driverId: string) {
+  const n = Number(driverId.replace(/\D/g, ""));
+  return SEED_DRIVERS[n - 1] ?? null;
+}
+
+export function demoDriverOnline(driverId: string): boolean {
+  try {
+    return JSON.parse(localStorage.getItem(DRIVER_KEY(driverId)) ?? "{}").online === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Disponible + latido (el panel abierto lo renueva cada pocos segundos) */
+export function demoDriverSet(driverId: string, online: boolean) {
+  localStorage.setItem(DRIVER_KEY(driverId), JSON.stringify({ online, seen: Date.now() }));
+  window.dispatchEvent(new Event("dam-demo-orders"));
+}
+
+/** ¿Hay algún repartidor de prueba disponible con su panel abierto? */
+function driversOnline(): boolean {
+  return SEED_DRIVERS.some((_, i) => {
+    try {
+      const v = JSON.parse(localStorage.getItem(DRIVER_KEY(`repartidor${i + 1}`)) ?? "{}");
+      return v.online === true && Date.now() - Number(v.seen ?? 0) < PANEL_HEARTBEAT_MS * 3;
+    } catch {
+      return false;
+    }
+  });
+}
+
+const DISPATCHABLE: OrderStatus[] = ["accepted", "preparing", "ready_for_pickup"];
+
+function toDriverOrder(o: DemoOrder, t: OrderTracking, me: string): DriverOrder {
+  return {
+    id: t.id,
+    code: t.code,
+    status: t.status,
+    business: {
+      name: t.business?.name ?? "Negocio",
+      address: o.businessAddress ?? null,
+      phone: t.business?.phone ?? null,
+      logo_url: t.business?.logo_url ?? null,
+      color: t.business?.theme?.primary ?? null,
+    },
+    zone_name: t.zone?.name ?? null,
+    zone_eta: t.zone?.eta_minutes ?? null,
+    customer_name: t.customer_name,
+    customer_phone: o.extra.customer_phone,
+    address: t.address,
+    address_reference: o.extra.address_reference,
+    lat: null,
+    lng: null,
+    payment_method: t.payment_method,
+    payment_verified: t.payment_verified,
+    cash_change_for: o.extra.cash_change_for,
+    subtotal: t.subtotal,
+    delivery_fee: t.delivery_fee,
+    total: t.total,
+    earning: t.delivery_fee,
+    notes: o.extra.notes,
+    prep_eta_minutes: t.prep_eta_minutes,
+    items_count: t.items.reduce((s, i) => s + i.quantity, 0),
+    created_at: t.created_at,
+    accepted_at: t.accepted_at,
+    ready_at: t.ready_at,
+    picked_up_at: t.picked_up_at,
+    delivered_at: t.delivered_at,
+    cancelled_at: t.cancelled_at ?? t.rejected_at,
+    cancel_reason: t.cancel_reason,
+    mine: o.driverId === me,
+  };
+}
+
+export function demoDriverSnapshot(me: string) {
+  const startOfDay = new Date();
+  startOfDay.setHours(0, 0, 0, 0);
+  const rows = Object.values(load()).map((o) => ({ o, t: resolve(o) }));
+  const available = rows
+    // los que ya retiró el repartidor simulado no se ofrecen
+    .filter(({ o, t }) => !o.driverId && DISPATCHABLE.includes(t.status) && !(!o.driverMode && t.picked_up_at))
+    .map(({ o, t }) => toDriverOrder(o, t, me))
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
+  const mineRows = rows.filter(({ o }) => o.driverId === me);
+  const active = mineRows
+    .filter(({ t }) => [...DISPATCHABLE, "picked_up"].includes(t.status))
+    .map(({ o, t }) => toDriverOrder(o, t, me));
+  const today = mineRows
+    .filter(({ t }) => ["delivered", "cancelled", "rejected"].includes(t.status))
+    .filter(({ t }) => new Date(t.delivered_at ?? t.cancelled_at ?? t.created_at) >= startOfDay)
+    .map(({ o, t }) => toDriverOrder(o, t, me))
+    .sort((a, b) => (b.delivered_at ?? "").localeCompare(a.delivered_at ?? ""));
+  return { online: demoDriverOnline(me), available, active, today, dispatchTimeout: DEMO_DISPATCH_TIMEOUT };
+}
+
+export function demoDriverEarnings(me: string, from: Date, to: Date): DriverEarnings {
+  const done = Object.values(load())
+    .filter((o) => o.driverId === me)
+    .map((o) => resolve(o))
+    .filter((t) => t.status === "delivered" && t.delivered_at && new Date(t.delivered_at) >= from && new Date(t.delivered_at) < to);
+  const CASH = ["efectivo_cop", "efectivo_usd", "efectivo_bs"];
+  const byDay = new Map<string, { deliveries: number; earned: number }>();
+  for (const t of done) {
+    const day = new Date(t.delivered_at!).toLocaleDateString("en-CA");
+    const d = byDay.get(day) ?? { deliveries: 0, earned: 0 };
+    d.deliveries++;
+    d.earned += t.delivery_fee;
+    byDay.set(day, d);
+  }
+  return {
+    deliveries: done.length,
+    earned: done.reduce((s, t) => s + t.delivery_fee, 0),
+    cash_to_remit: done.filter((t) => CASH.includes(t.payment_method)).reduce((s, t) => s + t.total - t.delivery_fee, 0),
+    by_day: [...byDay].sort(([a], [b]) => a.localeCompare(b)).map(([day, v]) => ({ day, ...v })),
+  };
+}
+
+/** Misma regla que accept_order_as_driver: solo si sigue sin repartidor y en estado despachable */
+export function demoDriverAccept(id: string, me: string) {
+  return withLock(() => {
+    const all = load();
+    const o = findById(all, id);
+    const t = resolve(o);
+    if (o.driverId || !DISPATCHABLE.includes(t.status) || (!o.driverMode && t.picked_up_at)) {
+      fail("DAM_ORDER_TAKEN", "Este pedido ya fue tomado");
+    }
+    freeze(o);
+    o.driverMode = true;
+    o.driverId = me;
+    o.driverAssignedAt = new Date().toISOString();
+    demoDriverSet(me, true);
+    save(all);
+  });
+}
+
+export function demoDriverRelease(id: string, me: string, reason: string) {
+  return withLock(() => {
+    const all = load();
+    const o = findById(all, id);
+    if (!reason.trim()) fail("DAM_REASON_REQUIRED", "Indica el motivo");
+    if (o.driverId !== me || !DISPATCHABLE.includes(resolve(o).status)) {
+      fail("DAM_INVALID_TRANSITION", "Solo puedes devolver un pedido tuyo que aún no hayas recogido");
+    }
+    o.driverId = null;
+    o.driverAssignedAt = null;
+    save(all);
+  });
+}
+
+/** Mismas transiciones que set_order_status para el repartidor asignado */
+export function demoDriverSetStatus(id: string, me: string, status: "picked_up" | "delivered") {
+  return withLock(() => {
+    const all = load();
+    const o = findById(all, id);
+    if (o.driverId !== me) fail("DAM_FORBIDDEN", "No tienes permiso sobre este pedido");
+    const current = resolve(o).status;
+    const ok = status === "picked_up" ? DISPATCHABLE.includes(current) : current === "picked_up";
+    if (!ok) fail("DAM_INVALID_TRANSITION", `No se puede pasar de ${current} a ${status}`);
+    freeze(o);
+    o.base.status = status;
+    o.base[status === "picked_up" ? "picked_up_at" : "delivered_at"] = new Date().toISOString();
+    save(all);
+  });
+}
+
+export async function demoDriverPhoto(id: string, me: string, file: File) {
+  const photo = await shrinkProof(file);
+  await withLock(() => {
+    const all = load();
+    const o = findById(all, id);
+    if (o.driverId !== me) fail("DAM_FORBIDDEN", "No puedes modificar este pedido");
+    o.photo = photo;
+    try {
+      save(all);
+    } catch {
+      fail("DAM_STORAGE_FULL", "No hay espacio para guardar la foto en este navegador");
+    }
+  });
 }

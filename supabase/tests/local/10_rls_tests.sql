@@ -262,3 +262,33 @@ select 'order2', (place_order(
   jsonb_build_array(jsonb_build_object('product_id', (select v from t_vars where k = 'p_epica'), 'quantity', 1))
 ) ->> 'id');
 update orders set status = 'accepted' where id = (select v::uuid from t_vars where k = 'order2');
+
+-- Repartidor devuelve un pedido que tomó y no ha recogido
+insert into t_vars
+select 'order3', (place_order(
+  (select v::uuid from t_vars where k = 'epico'),
+  jsonb_build_object('name', 'Ana', 'phone', '0414-1112233', 'address', 'Carrera 4', 'zone_id', (select v from t_vars where k = 'zone_centro')),
+  '{"method":"efectivo_cop"}',
+  jsonb_build_array(jsonb_build_object('product_id', (select v from t_vars where k = 'p_epica'), 'quantity', 1))
+) ->> 'id');
+update orders set status = 'accepted' where id = (select v::uuid from t_vars where k = 'order3');
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d3', false);
+select t_assert((accept_order_as_driver((select v::uuid from t_vars where k='order3'))).driver_id = auth.uid(), 'repartidor 3: toma el pedido 3');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d2', false);
+select t_expect_error($$ select release_order_as_driver((select v::uuid from t_vars where k='order3'), 'no') $$,
+  'DAM_INVALID_TRANSITION', 'repartidor 2: no puede devolver un pedido ajeno');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d3', false);
+select t_expect_error($$ select release_order_as_driver((select v::uuid from t_vars where k='order3'), '  ') $$,
+  'DAM_REASON_REQUIRED', 'repartidor 3: devolver exige motivo');
+select t_assert((release_order_as_driver((select v::uuid from t_vars where k='order3'), 'Se me espichó un caucho')).driver_id is null,
+  'repartidor 3: devuelve el pedido');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d2', false);
+select t_assert((select count(*) from orders where id = (select v::uuid from t_vars where k='order3')) = 1, 'repartidor 2: el pedido devuelto vuelve a estar disponible');
+select t_assert((accept_order_as_driver((select v::uuid from t_vars where k='order3'))).driver_id = auth.uid(), 'repartidor 2: lo toma');
+select t_assert((set_order_status((select v::uuid from t_vars where k='order3'), 'picked_up')).status = 'picked_up', 'repartidor 2: recogido');
+select t_expect_error($$ select release_order_as_driver((select v::uuid from t_vars where k='order3'), 'ya no') $$,
+  'DAM_INVALID_TRANSITION', 'repartidor 2: no puede devolver un pedido ya recogido');
+reset role;
+select t_assert((select count(*) from order_events where order_id = (select v::uuid from t_vars where k='order3') and note like 'driver_released:%') = 1,
+  'auditoría: queda registrado quién devolvió el pedido');

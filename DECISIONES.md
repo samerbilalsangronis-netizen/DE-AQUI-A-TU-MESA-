@@ -74,3 +74,14 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 68. **UI del panel propia** (mismos tokens y componentes de la tienda) en lugar de shadcn/ui: mantiene el bundle pequeño y la marca del negocio en todo el panel. Botones de mínimo 44–56 px para usar con los dedos en la cocina.
 
 69. **El acceso de aliados no se muestra al cliente.** Se quitó "Soy aliado" de la portada, el encabezado y Perfil; queda un enlace discreto al pie de la portada y la dirección aparte `/aliados` (sin indexar en buscadores). Cada negocio entra con su propio correo y contraseña (Supabase Auth en producción; en demo, las mismas cuentas de `scripts/seed-users.ts`). Un negocio no puede abrir el panel de otro. Cambiar las contraseñas antes de producción.
+
+## Fase 4
+
+70. **Panel del repartidor en una sola pantalla con 3 pestañas** (Disponibles · En curso · Ganancias) y el interruptor de disponibilidad siempre arriba: es una herramienta que se usa con una mano y en la calle, no un sitio para navegar.
+71. **Despacho:** se reutiliza la RPC atómica `accept_order_as_driver` (probada con 3 repartidores a la vez en `npm run db:test`). La tarjeta que toma otro se queda 2 s tapada con "Lo tomó otro repartidor" antes de irse, para que nadie piense que fue un error. Como un pedido tomado deja de ser visible por RLS (y Realtime ya no avisa), el panel también consulta cada 15 s.
+72. **Devolver un pedido** (`release_order_as_driver`, migración `20261213000001`): el repartidor puede soltar un pedido que tomó y aún no recogió, con motivo obligatorio; queda en `order_events` y vuelve a estar disponible. Cubierto en `db:test`.
+73. **Alerta del repartidor**: sonido propio (bocina de dos tonos) que se repite cada 6 s mientras haya pedidos disponibles que no ha mirado, y vuelve a sonar cuando un pedido cumple `dispatch_timeout_minutes` sin repartidor. El aviso al admin y el Web Push a todos los repartidores llegan en la Fase 5.
+74. **"Recogido" se permite aunque la cocina no haya marcado "Listo"** (lo permitía ya `set_order_status`): en la vida real a veces la cocina olvida tocar el botón. El panel avisa que aún no está marcado.
+75. **Efectivo por entregar** = total cobrado en efectivo − tarifa del repartidor (misma cuenta que `driver_earnings`). El pedido en efectivo se resalta en amarillo en todo el panel.
+76. **Datos del cliente antes de aceptar:** el RLS actual (`orders_read_driver_available`) deja leer la fila completa de los pedidos disponibles, incluido el teléfono del cliente. La interfaz no lo muestra hasta aceptar. Con 2–3 repartidores de confianza se acepta; si el equipo crece, mover la lista de disponibles a una RPC con columnas limitadas.
+77. **Demo con varios repartidores:** los pedidos de prueba se toman con Web Locks (`navigator.locks`) para que dos pestañas no se lo lleven a la vez. Las cuentas son `repartidorN@deaquiatumesa.test`; en la app Next una sesión de prueba a la vez (cookie), en la vista previa una por pestaña.

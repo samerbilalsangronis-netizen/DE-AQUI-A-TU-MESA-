@@ -22,7 +22,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <p className="mb-8 mt-3 text-muted">Acceso para negocios, repartidores y administración. Cada cuenta tiene su propia contraseña.</p>
       {!isSupabaseConfigured && (
         <p className="mb-6 rounded-2xl bg-warning/10 px-4 py-3 text-sm text-warning">
-          Modo demo: entra con <b>&lt;negocio&gt;@{DEMO_DOMAIN}</b> (ej. <b>fatness@{DEMO_DOMAIN}</b>) y la contraseña <b>{DEMO_PASSWORD}</b>.
+          Modo demo: negocios con <b>&lt;negocio&gt;@{DEMO_DOMAIN}</b> (ej. <b>fatness@{DEMO_DOMAIN}</b>), repartidores con{" "}
+          <b>repartidor1@{DEMO_DOMAIN}</b> (1 a 3). Contraseña: <b>{DEMO_PASSWORD}</b>.
         </p>
       )}
       <LoginForm next={next} />

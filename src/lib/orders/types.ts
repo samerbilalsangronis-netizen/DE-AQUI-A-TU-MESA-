@@ -76,6 +76,7 @@ export interface DemoContext {
   business: NonNullable<OrderTracking["business"]>;
   isOpen: boolean;
   minOrder: number;
+  businessAddress?: string | null;
   zone: { id: string; name: string; eta_minutes: number; delivery_fee: number };
   items: { name: string; quantity: number; unit_price: number; options: { name: string }[]; notes: string | null }[];
 }

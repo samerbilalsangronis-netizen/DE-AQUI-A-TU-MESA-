@@ -15,11 +15,12 @@ import { OrderTracker } from "@/components/orders/OrderTracker";
 import { SearchView } from "@/components/search/SearchView";
 import { buildSearchIndex } from "@/lib/search";
 import { Kitchen } from "@/components/kitchen/Kitchen";
+import { DriverPanel } from "@/components/delivery/DriverPanel";
 import { MenuEditor } from "@/components/menu/MenuEditor";
 import { PanelShell } from "@/components/panel/PanelShell";
 import { Settings } from "@/components/settings/Settings";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { DEMO_DOMAIN, DEMO_PASSWORD, matchDemoAccount } from "@/config/demoAccounts";
+import { DEMO_DOMAIN, DEMO_PASSWORD, demoDriverAccount, matchDemoAccount } from "@/config/demoAccounts";
 import { BrandPhrase } from "@/components/ui/BrandPhrase";
 import { BUSINESS_CATEGORIES } from "@/config/businesses.seed";
 import { demoBusinesses, demoZones } from "@/lib/data/seed-adapter";
@@ -77,6 +78,7 @@ function Home() {
 
 /** Sesión del panel en la vista previa (solo demo: la contraseña real la valida Supabase Auth) */
 const SESSION_KEY = "dam-demo-panel-session";
+const DRIVER_SESSION_KEY = "dam-demo-driver-session";
 
 /** Acceso de aliados: correo + contraseña de cada negocio (#panel o #aliados) */
 function PanelLogin() {
@@ -84,19 +86,27 @@ function PanelLogin() {
   return (
     <main className="pt-safe mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5 py-10">
       <h1 className="display text-5xl">Panel de aliados</h1>
-      <p className="mb-6 mt-3 text-muted">Acceso para negocios. Cada cuenta tiene su propia contraseña.</p>
+      <p className="mb-6 mt-3 text-muted">Acceso para negocios y repartidores. Cada cuenta tiene su propia contraseña.</p>
       <p className="mb-6 rounded-2xl bg-warning/10 px-4 py-3 text-sm text-warning">
-        Modo demo: entra con <b>&lt;negocio&gt;@{DEMO_DOMAIN}</b> (ej. <b>fatness@{DEMO_DOMAIN}</b>) y la contraseña <b>{DEMO_PASSWORD}</b>.
+        Modo demo: negocios con <b>&lt;negocio&gt;@{DEMO_DOMAIN}</b> (ej. <b>fatness@{DEMO_DOMAIN}</b>), repartidores con{" "}
+        <b>repartidor1@{DEMO_DOMAIN}</b> (1 a 3). Contraseña: <b>{DEMO_PASSWORD}</b>.
       </p>
       <form
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
-          const slug = matchDemoAccount(String(f.get("email")), String(f.get("password")), menus.map((m) => m.slug));
-          if (!slug) return setError("Correo o contraseña incorrectos");
-          sessionStorage.setItem(SESSION_KEY, slug);
-          location.hash = `panel/${slug}/cocina`;
+          const acc = matchDemoAccount(String(f.get("email")), String(f.get("password")), menus.map((m) => m.slug));
+          if (!acc) return setError("Correo o contraseña incorrectos");
+          sessionStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(DRIVER_SESSION_KEY);
+          if (acc.kind === "driver") {
+            sessionStorage.setItem(DRIVER_SESSION_KEY, acc.id);
+            location.hash = "delivery";
+            return;
+          }
+          sessionStorage.setItem(SESSION_KEY, acc.slug);
+          location.hash = `panel/${acc.slug}/cocina`;
         }}
       >
         <label className="block">
@@ -147,6 +157,21 @@ function PanelView({ slug, section }: { slug: string; section: string }) {
   );
 }
 
+function DriverView() {
+  const acc = demoDriverAccount(sessionStorage.getItem(DRIVER_SESSION_KEY) ?? "");
+  if (!acc) return <PanelLogin />;
+  return (
+    <PanelShell
+      title={acc.name}
+      subtitle="Repartidor · De Aquí a Tu Mesa"
+      logoutHref="/panel/salir"
+      notice="Modo demo: abre la tienda en otra pestaña y haz un pedido para verlo llegar."
+    >
+      <DriverPanel driverId={acc.id} driverName={acc.name} />
+    </PanelShell>
+  );
+}
+
 function Soon() {
   return (
     <main className="grid min-h-[70dvh] place-items-center px-6 text-center">
@@ -175,17 +200,19 @@ function App() {
   else if (path === "buscar") view = <SearchView index={searchIndex} initialQuery={params.get("q") ?? ""} />;
   else if (path === "panel/salir") {
     sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(DRIVER_SESSION_KEY);
     view = <PanelLogin />;
   } else if (first === "panel") view = second ? <PanelView slug={second} section={path.split("/")[2] ?? "cocina"} /> : <PanelLogin />;
   else if (path === "aliados") view = <PanelLogin />;
+  else if (path === "delivery") view = <DriverView />;
   else if (path === "proximamente") view = <Soon />;
   else view = <Home />;
   return (
     <Providers>
-      <div className={first === "panel" || path === "aliados" ? "" : "pb-safe-nav md:pb-0"}>
+      <div className={first === "panel" || path === "aliados" || path === "delivery" ? "" : "pb-safe-nav md:pb-0"}>
         {view}
       </div>
-      {first !== "panel" && path !== "aliados" && <BottomNav />}
+      {first !== "panel" && path !== "aliados" && path !== "delivery" && <BottomNav />}
     </Providers>
   );
 }

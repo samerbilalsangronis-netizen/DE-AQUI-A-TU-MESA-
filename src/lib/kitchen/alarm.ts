@@ -58,3 +58,17 @@ export function playTick() {
   if (!a || a.state !== "running") return;
   tone(a, 1760, a.currentTime + 0.01, 0.12, 0.25);
 }
+
+/** Alerta del repartidor: distinta a la de la cocina (bocina corta de dos tonos, x2) */
+export function playDriverAlarm(volume = 0.9) {
+  const a = audio();
+  if (!a || a.state !== "running") return;
+  const t = a.currentTime + 0.02;
+  const v = Math.max(0.05, Math.min(1, volume));
+  [
+    [784, 0],
+    [1175, 0.18],
+    [784, 0.5],
+    [1175, 0.68],
+  ].forEach(([f, d]) => tone(a, f, t + d, 0.22, v));
+}

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { matchDemoAccount } from "@/config/demoAccounts";
 import { homeForRole } from "@/lib/auth";
 import { getBusinesses } from "@/lib/data/catalog";
+import { DEMO_DRIVER_COOKIE } from "@/lib/delivery/context";
 import { DEMO_PANEL_COOKIE } from "@/lib/panel";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -32,12 +33,21 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
 
-  // Modo demo: cuentas de prueba por negocio (misma contraseña que db:seed:users)
+  // Modo demo: cuentas de prueba por negocio y por repartidor (misma contraseña que db:seed:users)
   if (!isSupabaseConfigured) {
     const slugs = (await getBusinesses()).map((b) => b.slug);
-    const slug = matchDemoAccount(parsed.data.email, parsed.data.password, slugs);
-    if (!slug) return { error: "Correo o contraseña incorrectos" };
-    (await cookies()).set(DEMO_PANEL_COOKIE, slug, { path: "/", httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30 });
+    const acc = matchDemoAccount(parsed.data.email, parsed.data.password, slugs);
+    if (!acc) return { error: "Correo o contraseña incorrectos" };
+    const jar = await cookies();
+    const opts = { path: "/", httpOnly: true, sameSite: "lax" as const, maxAge: 60 * 60 * 24 * 30 };
+    // una sesión a la vez: entrar con otra cuenta cierra la anterior
+    jar.delete(DEMO_PANEL_COOKIE);
+    jar.delete(DEMO_DRIVER_COOKIE);
+    if (acc.kind === "driver") {
+      jar.set(DEMO_DRIVER_COOKIE, acc.id, opts);
+      redirect(safeNext(parsed.data.next, "driver"));
+    }
+    jar.set(DEMO_PANEL_COOKIE, acc.slug, opts);
     redirect(safeNext(parsed.data.next, "business_owner"));
   }
 

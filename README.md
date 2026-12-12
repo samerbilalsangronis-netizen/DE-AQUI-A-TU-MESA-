@@ -12,7 +12,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 1 | Base: proyecto, migraciones, RLS, auth con roles, seed de 7 negocios, layout y tokens | ✅ |
 | 2 | Tienda pública (hero animado, carrito, checkout, seguimiento, buscador, mis pedidos) | ✅ (falta cargar menús y datos reales) |
 | 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ✅ |
-| 4 | Delivery (disponibilidad, despacho atómico) | ⏳ |
+| 4 | Panel del repartidor (disponibilidad, despacho "el primero que acepta", entrega, ganancias) | ✅ |
 | 5 | PWA + Web Push | ⏳ |
 | 6 | Métricas, reportes y admin | ⏳ |
 | 7 | Módulo de imágenes (prompts ChatGPT, quitar fondo) | ⏳ |
@@ -55,6 +55,23 @@ pestaña y haz un pedido: llega a la cocina con alarma, y lo que hagas (aceptar,
 seguimiento del cliente. Los cambios del menú y los ajustes se ven en la tienda de ese mismo navegador.
 
 La cocina necesita que alguien toque la pantalla una vez para poder sonar (regla de los navegadores).
+
+### Panel del repartidor (`/delivery`)
+
+- Interruptor grande **Estoy disponible / No disponible** (latido `last_seen_at` cada 60 s).
+- **Disponibles:** tarjeta con negocio, zona de destino, lo que gana, si cobra en efectivo y cuánto, y el estado
+  de la cocina. Alerta sonora propia (distinta a la de la cocina) que se repite hasta que mira la lista y
+  vuelve a sonar si nadie lo toma en `dispatch_timeout_minutes` (3 por defecto).
+- **Aceptar** llama a `accept_order_as_driver` (un solo `UPDATE … WHERE driver_id IS NULL`): el primero
+  gana y a los demás la tarjeta se les tapa con "Lo tomó otro repartidor" y desaparece.
+- **En curso:** 1) retirar (Cómo llegar en Google Maps, llamar al negocio, "Ya lo recogí") y 2) entregar
+  (mapa, llamar y WhatsApp con `tel:`/`wa.me`, cuánto cobrar y vuelto, "Entregado" con foto opcional).
+  "No puedo llevarlo" lo devuelve con motivo y vuelve a quedar disponible.
+- **Ganancias:** hoy / esta semana, entregas, efectivo por entregar a los negocios y gráfico por día.
+
+**Modo demo:** entra con `repartidor1@deaquiatumesa.test` (1 a 3) y `DeAqui2026!`, ponte disponible y haz un
+pedido en otra pestaña. Si ningún repartidor de prueba está disponible, el pedido lo lleva el repartidor simulado
+como antes. Para ver la carrera de dos repartidores usa la vista previa (cada pestaña es una sesión).
 
 ### Rutas de la tienda
 

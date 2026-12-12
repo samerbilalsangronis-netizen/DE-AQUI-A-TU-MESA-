@@ -22,6 +22,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
         name: b.name,
         phone: b.phone,
         whatsapp: b.whatsapp,
+        address: b.address,
         logo_url: b.logo_url,
         theme: b.theme,
         is_open: b.is_open,

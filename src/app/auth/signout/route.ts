@@ -9,5 +9,6 @@ export async function POST(request: NextRequest) {
   }
   const res = NextResponse.redirect(new URL("/login", request.url), { status: 303 });
   res.cookies.delete("dam-demo-panel");
+  res.cookies.delete("dam-demo-driver");
   return res;
 }

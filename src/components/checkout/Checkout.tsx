@@ -39,6 +39,7 @@ export type CheckoutBusiness = Pick<
   | "name"
   | "phone"
   | "whatsapp"
+  | "address"
   | "logo_url"
   | "theme"
   | "is_open"
@@ -209,6 +210,7 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
           },
           isOpen: business.is_open,
           minOrder: business.min_order,
+          businessAddress: business.address,
           zone: { id: zone.id, name: zone.name, eta_minutes: zone.eta_minutes, delivery_fee: zone.delivery_fee },
           items: lines.map((i) => ({
             name: i.name,

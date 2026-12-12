@@ -1,13 +1,17 @@
 import { PanelShell } from "@/components/panel/PanelShell";
-import { requireRole } from "@/lib/auth";
+import { getDriverContext } from "@/lib/delivery/context";
 
 // Siempre por request: depende de la sesión del usuario
 export const dynamic = "force-dynamic";
 
 export default async function DeliveryLayout({ children }: { children: React.ReactNode }) {
-  const profile = await requireRole(["driver"], "/delivery");
+  const { name, demo } = await getDriverContext("/delivery");
   return (
-    <PanelShell title={profile.full_name ?? "Repartidor"} subtitle="Panel del repartidor">
+    <PanelShell
+      title={name}
+      subtitle="Repartidor · De Aquí a Tu Mesa"
+      notice={demo ? "Modo demo: abre la tienda en otra pestaña y haz un pedido para verlo llegar." : undefined}
+    >
       {children}
     </PanelShell>
   );
