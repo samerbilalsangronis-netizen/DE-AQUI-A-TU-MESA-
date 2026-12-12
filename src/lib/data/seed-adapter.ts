@@ -19,6 +19,7 @@ export const zoneId = (name: string) => stableUuid(`zone:${name}`);
 
 export function seedBusinessToDomain(b: SeedBusiness, index: number): BusinessWithMenu {
   const id = businessId(b.slug);
+  const seen = new Set<string>();
   return {
     id,
     slug: b.slug,
@@ -51,6 +52,8 @@ export function seedBusinessToDomain(b: SeedBusiness, index: number): BusinessWi
       sort_order: ci,
       products: c.products.map((p, pi) => {
         const pslug = slugify(p.name);
+        if (seen.has(pslug)) throw new Error(`Producto duplicado en ${b.slug}: "${p.name}" (${pslug})`);
+        seen.add(pslug);
         const cutout = PRODUCT_IMAGES[`${b.slug}/${pslug}`] ?? null;
         return {
           id: productId(b.slug, pslug),

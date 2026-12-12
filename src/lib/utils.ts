@@ -8,6 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 /** "La Épica" → "la-epica" */
 export function slugify(input: string): string {
   return input
+    .replace(/½/g, " media ")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
