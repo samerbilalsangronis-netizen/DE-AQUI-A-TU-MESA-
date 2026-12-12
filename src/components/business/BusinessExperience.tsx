@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Clock, MapPin, Phone, Plus } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { FloatingCartButton } from "@/components/cart/CartButton";
 import { HeroTopBar } from "@/components/hero/HeroTopBar";
@@ -75,6 +75,18 @@ export function BusinessExperience({ business, minFee }: { business: BusinessWit
     [products, request],
   );
 
+  // Desde el buscador: /<negocio>?p=<producto> abre ese producto
+  useEffect(() => {
+    // (en la vista previa estática los parámetros viajan en el hash)
+    const slug =
+      new URLSearchParams(window.location.search).get("p") ?? new URLSearchParams(window.location.hash.split("?")[1]).get("p");
+    const p = slug ? products.find((x) => x.slug === slug) : null;
+    if (!p) return;
+    const el = document.getElementById(`prod-${p.slug}`);
+    el?.scrollIntoView({ block: "center" });
+    if (p.is_available && business.is_open) setSheetProduct(p);
+  }, [products, business.is_open]);
+
   const heroSlides = business.is_open ? slides : slides.map((s) => ({ ...s, ctaLabel: "Cerrado ahora", available: false }));
 
   return (
@@ -134,7 +146,7 @@ export function BusinessExperience({ business, minFee }: { business: BusinessWit
               viewport={{ once: true, margin: "-60px" }}
             >
               {cat.products.map((p) => (
-                <motion.li key={p.id} variants={fadeUp}>
+                <motion.li key={p.id} id={`prod-${p.slug}`} variants={fadeUp} className="scroll-mt-24">
                   <button
                     type="button"
                     onClick={() => request(p)}

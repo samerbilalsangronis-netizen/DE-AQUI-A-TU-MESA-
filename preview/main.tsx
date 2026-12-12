@@ -9,12 +9,18 @@ import { ProductHero } from "@/components/hero/ProductHero";
 import { heroProducts, showcaseSlides } from "@/components/hero/slides";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Providers } from "@/components/providers";
+import { Checkout } from "@/components/checkout/Checkout";
+import { MyOrders } from "@/components/orders/MyOrders";
+import { OrderTracker } from "@/components/orders/OrderTracker";
+import { SearchView } from "@/components/search/SearchView";
+import { buildSearchIndex } from "@/lib/search";
 import { BrandPhrase } from "@/components/ui/BrandPhrase";
 import { BUSINESS_CATEGORIES } from "@/config/businesses.seed";
 import { demoBusinesses, demoZones } from "@/lib/data/seed-adapter";
 
 const menus = demoBusinesses();
 const zones = demoZones();
+const searchIndex = buildSearchIndex(menus);
 (window as unknown as { __SLUGS__: string[] }).__SLUGS__ = menus.map((m) => m.slug);
 
 const minFee = zones.length ? Math.min(...zones.map((z) => z.delivery_fee)) : 0;
@@ -77,12 +83,23 @@ function Soon() {
 const sub = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
 function App() {
   const hash = useSyncExternalStore(sub, () => location.hash.replace(/^#/, ""));
-  const business = menus.find((m) => m.slug === hash);
-  useEffect(() => { if (hash !== "negocios") window.scrollTo(0, 0); }, [hash]);
+  const [path, query = ""] = hash.split("?");
+  const params = new URLSearchParams(query);
+  const [first, second] = path.split("/");
+  const business = menus.find((m) => m.slug === first);
+  useEffect(() => { if (path !== "negocios") window.scrollTo(0, 0); }, [path]);
+  let view: React.ReactNode;
+  if (business && second === "pedido") view = <Checkout key={path} business={business} zones={zones} />;
+  else if (business) view = <BusinessExperience key={business.slug} business={business} minFee={minFee} />;
+  else if (first === "pedido" && second) view = <OrderTracker key={second} code={decodeURIComponent(second)} token={params.get("t")} />;
+  else if (path === "pedidos") view = <MyOrders />;
+  else if (path === "buscar") view = <SearchView index={searchIndex} initialQuery={params.get("q") ?? ""} />;
+  else if (path === "proximamente") view = <Soon />;
+  else view = <Home />;
   return (
     <Providers>
       <div className="pb-safe-nav md:pb-0">
-        {business ? <BusinessExperience key={business.slug} business={business} minFee={minFee} /> : hash === "proximamente" ? <Soon /> : <Home />}
+        {view}
       </div>
       <BottomNav />
     </Providers>

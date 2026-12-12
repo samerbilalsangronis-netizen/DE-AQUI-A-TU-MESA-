@@ -17,6 +17,8 @@ const ITEMS = [
 export function BottomNav() {
   const pathname = usePathname();
   const active = ITEMS.find((i) => (i.href === "/" ? pathname === "/" : pathname.startsWith(i.href)))?.href;
+  // En el checkout la barra de "Hacer pedido" ocupa su lugar
+  if (/\/[^/]+\/pedido\/?$/.test(pathname)) return null;
 
   return (
     <nav
