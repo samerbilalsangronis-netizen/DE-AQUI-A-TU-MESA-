@@ -42,7 +42,8 @@ for (const b of demoBusinesses()) {
   const mood = b.theme.hero_effect;
   const input = (p: (typeof products)[number]["p"]): ImagePromptInput => ({
     name: p.name,
-    description: p.description,
+    // "Con papas a la francesa" es el acompañamiento, no va en la foto del producto
+    description: /burger|sandwich/i.test(p.product_type) ? p.description.replace(/\s*Con papas a la francesa\.?/i, "") : p.description,
     productType: p.product_type,
     bgColor: p.bg_color,
     floating: p.floating_elements.map((f) => f.key),

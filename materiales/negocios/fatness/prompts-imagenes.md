@@ -214,7 +214,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#F2B33D` · Ingredientes flotantes: Carne, Tocineta, Queso, Tomate, Lechuga
 
 ```
-Ultra-realistic commercial food photo of "Chesse Burger", a classic bacon cheeseburger: 180 gr de croqueta de res, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Chesse Burger", a classic bacon cheeseburger: 180 gr de croqueta de res, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -229,7 +229,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#E07A5F` · Ingredientes flotantes: Jamón, Tocineta, Queso, Cebolla, Lechuga
 
 ```
-Ultra-realistic commercial food photo of "Pig Burger", a smoked pork chop burger with bacon and cheese: 200 gr de chuleta de cerdo ahumada, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Pig Burger", a smoked pork chop burger with bacon and cheese: 200 gr de chuleta de cerdo ahumada, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -244,7 +244,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#E9C46A` · Ingredientes flotantes: Pollo, Champiñón, Tocineta, Queso, Tomate
 
 ```
-Ultra-realistic commercial food photo of "Chicken Burger", a grilled chicken burger with creamy mushrooms: 180 gr de pechuga asada, champiñones en crema de leche, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Chicken Burger", a grilled chicken burger with creamy mushrooms: 180 gr de pechuga asada, champiñones en crema de leche, tocineta, queso amarillo, cebolla morada o caramelizada, tomate, lechuga y salsas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -259,7 +259,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#D98E32` · Ingredientes flotantes: Queso, Tocineta, Cebolla, Carne
 
 ```
-Ultra-realistic commercial food photo of "Mommy Burger", a cheese and bacon stuffed beef burger with caramelized onion: 180 gr de croqueta de res rellena de queso amarillo y tocineta, con cebolla caramelizada y salsa americana. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Mommy Burger", a cheese and bacon stuffed beef burger with caramelized onion: 180 gr de croqueta de res rellena de queso amarillo y tocineta, con cebolla caramelizada y salsa americana.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -274,7 +274,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#D00000` · Ingredientes flotantes: Jalapeño, Chorizo, Maíz, Cebolla, Tomate
 
 ```
-Ultra-realistic commercial food photo of "Ranchera", a spicy ranch burger with sausage and jalapenos: Picante. 180 gr de croqueta de res, salchicha kosaca, jalapeños, salsa agria, queso blanco, maíz, cebolla morada, tomate y lechuga. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Ranchera", a spicy ranch burger with sausage and jalapenos: Picante. 180 gr de croqueta de res, salchicha kosaca, jalapeños, salsa agria, queso blanco, maíz, cebolla morada, tomate y lechuga.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -289,7 +289,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#9C6644` · Ingredientes flotantes: Carne, Huevo, Tocineta, Queso, Lechuga
 
 ```
-Ultra-realistic commercial food photo of "Mechada Burger", a shredded beef burger with fried egg and bacon: 150 gr de carne mechada, huevo, tocineta, queso, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Mechada Burger", a shredded beef burger with fried egg and bacon: 150 gr de carne mechada, huevo, tocineta, queso, cebolla morada o caramelizada, tomate, lechuga y salsas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -304,7 +304,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#B23A2A` · Ingredientes flotantes: Carne, Pollo, Jamón, Champiñón, Tomate, Lechuga
 
 ```
-Ultra-realistic commercial food photo of "Bye Gym", a towering triple protein burger with beef pork chop and chicken: 180 gr de croqueta de res, 200 gr de chuleta de cerdo ahumada, 150 gr de pechuga asada, champiñones en crema de leche, cebolla morada o caramelizada, tomate, lechuga y salsas. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Bye Gym", a towering triple protein burger with beef pork chop and chicken: 180 gr de croqueta de res, 200 gr de chuleta de cerdo ahumada, 150 gr de pechuga asada, champiñones en crema de leche, cebolla morada o caramelizada, tomate, lechuga y salsas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -319,7 +319,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#6A994E` · Ingredientes flotantes: Lechuga, Carne, Champiñón, Pepinillo, Tomate
 
 ```
-Ultra-realistic commercial food photo of "Fitness Burger", a bunless lettuce wrapped double beef burger: 360 gr de croqueta de res, tocineta, queso amarillo, champiñones, pepinillos, cebolla morada, tomate y lechuga. Sin pan y sin salsas. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Fitness Burger", a bunless lettuce wrapped double beef burger: 360 gr de croqueta de res, tocineta, queso amarillo, champiñones, pepinillos, cebolla morada, tomate y lechuga. Sin pan y sin salsas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -334,7 +334,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#E9A23B` · Ingredientes flotantes: Pollo, Pepinillo, Salsa de la casa, Lechuga
 
 ```
-Ultra-realistic commercial food photo of "Crispy Burger", a crispy fried chicken burger: 200 gr de pollo crispy, salsa de pepinillos y queso crema con cebollín. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Crispy Burger", a crispy fried chicken burger: 200 gr de pollo crispy, salsa de pepinillos y queso crema con cebollín.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
@@ -349,7 +349,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#F2B33D` · Ingredientes flotantes: Carne, Queso, Pepinillo, Tocineta
 
 ```
-Ultra-realistic commercial food photo of "Smash Burger", a double smash burger with melted cheese: Doble o triple croqueta de res smash, queso amarillo, pepinillos, tocineta y salsa americana. Con papas a la francesa.
+Ultra-realistic commercial food photo of "Smash Burger", a double smash burger with melted cheese: Doble o triple croqueta de res smash, queso amarillo, pepinillos, tocineta y salsa americana.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
