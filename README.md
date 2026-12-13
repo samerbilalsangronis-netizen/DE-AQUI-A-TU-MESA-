@@ -14,7 +14,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ✅ |
 | 4 | Panel del repartidor (disponibilidad, despacho "el primero que acepta", entrega, ganancias) | ✅ |
 | 5 | PWA instalable + Web Push (negocio, repartidores, cliente y admin) | ✅ |
-| 6 | Métricas, reportes y admin | ⏳ |
+| 6 | Métricas, reportes y admin | ✅ |
 | 7 | Módulo de imágenes (prompts ChatGPT, quitar fondo) | ⏳ |
 | 8 | Pulido y rendimiento | ⏳ |
 
@@ -117,6 +117,25 @@ generar en el navegador con `tools/claves-avisos.html`.
 4. Prueba: activa los avisos en la cocina, haz un pedido y cierra la app.
 
 En iPhone los avisos solo llegan con la app **instalada** desde Safari (iOS 16.4+); la app lo explica en pantalla.
+
+### Métricas, reportes y administración (Fase 6)
+
+- **`/panel` (dueño):** ventas de hoy, semana y mes, pedidos, ticket promedio, tiempo de preparación, tasa de
+  rechazo; gráficos de ventas por día, horas pico, productos más vendidos y métodos de pago (cada gráfico con
+  "Ver tabla"). En demo hay un botón para cargar pedidos de muestra de 30 días (y otro para borrarlos).
+- **`/panel/reportes`:** rango de fechas (Hoy, Ayer, 7 días, Este mes o fechas a mano), tabla de pedidos con filtro,
+  **CSV** (abre en Excel, separador `;`), **PDF/Imprimir** (hoja blanca) y **cierre de caja** (por método de pago,
+  pagos sin verificar, efectivo que deben entregar los repartidores, pedidos perdidos).
+- **`/admin`:** pedidos en vivo de todos los negocios con alerta de atascados (pendiente > 5 min, sin repartidor
+  pasado el tiempo de despacho, listo > 15 min, en camino > 45 min); ventas y **"A cobrar"** por negocio
+  (comisión % sobre ventas entregadas sin delivery + mensualidad en "Este mes"); tabla por repartidor.
+- **`/admin/negocios`:** crear/editar negocios con editor de colores y vista previa en vivo, comisión, mensualidad,
+  visible/oculto; crear cuentas de dueño o cocina, cambiar contraseñas y quitar accesos.
+- **`/admin/repartidores`, `/admin/zonas`, `/admin/ajustes`:** alta y suspensión de repartidores, zonas con tarifas,
+  despacho, % del repartidor, teléfono de soporte, tasas de cambio y administradores.
+- Crear cuentas desde la web necesita `SUPABASE_SERVICE_ROLE_KEY` en Vercel (solo se usa en el servidor, después de
+  comprobar que quien pide es admin). Sin ella, el resto del admin funciona.
+- **Demo:** `admin@deaquiatumesa.test` / `DeAqui2026!`. En demo el admin se puede ver pero no guarda cambios.
 
 ### Rutas de la tienda
 

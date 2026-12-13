@@ -101,3 +101,14 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 88. **Permisos de tabla explícitos** (`20261215000001_api_grants.sql`): los proyectos nuevos de Supabase ya no dan SELECT/INSERT/… automáticos a `anon`/`authenticated` en `public` ("permission denied for table businesses"). Se otorgan explícitamente; la seguridad sigue en RLS (la migración aborta si alguna tabla de `public` no tiene RLS). Las pruebas locales ya no simulan esos permisos automáticos.
 89. **Un SQL por negocio** (`npm run sql:negocio -- <slug>`): crea el negocio completo si no existe; si existe, solo actualiza lo visual que prepara el equipo (marca, colores, fotos, ingredientes, fondo). Lo que maneja el dueño (contacto, horario, pagos, precios, nombres, disponibilidad, productos borrados) nunca se pisa. `2-datos-negocios.sql` queda solo para la primera carga.
 90. **La pestaña activa del menú inferior se marca después de hidratar**: al regenerar la portada (ISR) en Vercel el servidor no siempre ve `/` y React lanzaba #418.
+
+## Fase 6
+
+91. **Métricas calculadas en el navegador** a partir de los pedidos que el RLS deja ver (paginados de 1000 en 1000), con la zona horaria de Venezuela (UTC−4 fija). Para el volumen de La Grita alcanza y evita vistas o funciones SQL extra que habría que proteger aparte: el aislamiento entre negocios es el mismo RLS de siempre. Si un negocio supera decenas de miles de pedidos al mes, mover los totales a una RPC.
+92. **"Ventas" = subtotal de pedidos entregados, sin delivery.** El delivery es del repartidor; rechazados y cancelados cuentan como "perdidos" (tasa de rechazo).
+93. **Cobro a negocios:** comisión % sobre ventas + mensualidad fija (`commission_percent`, `monthly_fee`, ya existían en la base). La mensualidad se suma solo al ver "Este mes". El dueño no puede cambiar su comisión (trigger probado en `db:test`).
+94. **El admin escribe con su propia sesión** (RLS `is_admin()`), no con la service role. La service role se usa únicamente para Supabase Auth (crear usuario, cambiar contraseña, listar correos) y solo después de comprobar en el servidor que quien llama es admin. Nunca llega al navegador.
+95. **Quitar acceso no borra la cuenta**: la deja como cliente, sin negocio, y suspende al repartidor; el historial de pedidos queda intacto. Un admin no puede quitarse acceso a sí mismo.
+96. **PDF con la impresión del navegador** ("Guardar como PDF") y una hoja de estilos de impresión, en lugar de una librería de PDF: cero peso extra y el mismo diseño de la pantalla.
+97. **Admin en demo solo de lectura**: no hay base donde guardar; los pedidos de muestra sí se pueden generar para ver los gráficos.
+

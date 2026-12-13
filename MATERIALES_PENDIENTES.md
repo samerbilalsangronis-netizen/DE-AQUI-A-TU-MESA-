@@ -12,7 +12,9 @@
 | Ícono cuadrado de la app (`plataforma/logo-icono.png`) | ❌ (ícono SVG provisional) |
 | Referencias visuales | ✅ video de transiciones (`plataforma/referencias/`) |
 | Zonas y tarifas (`zonas.md`) | ❌ (7 zonas de ejemplo) |
-| Repartidores (`repartidores.md`) | ❌ (3 de ejemplo) |
+| Repartidores (`repartidores.md`) | ❌ (3 de ejemplo; ahora se pueden crear desde `/admin/repartidores`) |
+| Comisión o mensualidad de cada negocio | ❌ (se carga en `/admin/negocios`; hoy todos en 0) |
+| `SUPABASE_SERVICE_ROLE_KEY` en Vercel | ❓ necesaria para crear cuentas desde `/admin` |
 
 ## Por negocio
 
@@ -42,4 +44,5 @@ en `/materiales/negocios/<slug>/` y lo cargo yo).
 1. Épico: completa en `info.md` teléfono, dirección, horario, datos de pago y precios de Refresco/Nestea. Fotos ✅.
 2. Fatness: precios de todo el menú (y de adicionales/salchichas extra), teléfono, dirección, horario, datos de pago y frase de marca. Fotos ✅ (la ½ Papas Fatness usa la foto de la grande).
 3. Repite con los otros negocios reales.
-4. Completa `zonas.md` con los sectores reales de La Grita y sus tarifas.
+4. Carga la comisión de cada negocio en `/admin/negocios` y las zonas reales en `/admin/zonas`.
+5. Completa `zonas.md` con los sectores reales de La Grita y sus tarifas.
