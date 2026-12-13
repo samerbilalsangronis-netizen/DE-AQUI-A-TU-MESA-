@@ -44,3 +44,12 @@ export interface AdminDirectory {
   settings: PlatformSettings;
 }
 
+
+export interface AdminAccount {
+  id: string;
+  email: string | null;
+  full_name: string | null;
+  phone: string | null;
+  role: "business_owner" | "business_staff" | "driver" | "admin";
+  business_id: string | null;
+}

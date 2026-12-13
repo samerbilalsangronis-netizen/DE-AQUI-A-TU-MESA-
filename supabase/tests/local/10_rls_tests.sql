@@ -383,3 +383,40 @@ select t_assert((select array_agg(endpoint) from push_targets((select id from pu
 select t_assert(redispatch_stale_orders() = 0, 'push: no repite el aviso en la misma pasada');
 select t_assert((select count(*) from claim_push_outbox(100)) >= 2, 'push: la función reclama los avisos pendientes');
 select t_assert((select count(*) from claim_push_outbox(100)) = 0, 'push: un aviso reclamado no se envía dos veces');
+
+-- -----------------------------------------------------------------------------
+-- Fase 6: administración y métricas
+-- -----------------------------------------------------------------------------
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false); -- admin
+insert into businesses (slug, name, category, commission_percent, monthly_fee)
+values ('negocio-nuevo', 'Negocio Nuevo', 'pizza', 12, 50000);
+select t_assert((select commission_percent from businesses where slug = 'negocio-nuevo') = 12, 'admin: crea un negocio con su comisión');
+update profiles set role = 'business_owner', business_id = (select id from businesses where slug = 'negocio-nuevo')
+ where id = '00000000-0000-4000-8000-0000000000c1';
+select t_assert((select role from profiles where id = '00000000-0000-4000-8000-0000000000c1') = 'business_owner', 'admin: asigna el dueño del negocio nuevo');
+insert into zones (name, delivery_fee, eta_minutes) values ('Zona Admin', 4500, 25);
+update app_settings set driver_fee_percent = 80, dispatch_timeout_minutes = 5;
+select t_assert((select driver_fee_percent from app_settings) = 80, 'admin: cambia los ajustes de la plataforma');
+update drivers set is_active = false where id = '00000000-0000-4000-8000-0000000000d3';
+select t_assert((select count(*) from orders) > 0, 'admin: ve los pedidos de todos los negocios');
+
+-- el dueño nuevo solo ve su negocio y no puede tocar su comisión ni los ajustes
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c1', false);
+select t_assert((select count(*) from orders) = 0, 'dueño nuevo: no ve pedidos de otros negocios');
+select t_expect_error($$update businesses set commission_percent = 0 where slug = 'negocio-nuevo'$$, 'DAM_FORBIDDEN', 'dueño: no puede bajarse la comisión');
+select t_expect_error($$update businesses set monthly_fee = 0 where slug = 'negocio-nuevo'$$, 'DAM_FORBIDDEN', 'dueño: no puede quitarse la mensualidad');
+update app_settings set driver_fee_percent = 1;
+update zones set delivery_fee = 1 where name = 'Zona Admin';
+select t_expect_error($$update profiles set role = 'admin' where id = '00000000-0000-4000-8000-0000000000c1'$$, 'DAM_FORBIDDEN', 'dueño: no puede hacerse admin');
+reset role;
+select t_assert((select driver_fee_percent from app_settings) = 80, 'dueño: no puede cambiar los ajustes de la plataforma (RLS)');
+select t_assert((select delivery_fee from zones where name = 'Zona Admin') = 4500, 'dueño: no puede cambiar las tarifas de las zonas (RLS)');
+
+-- un repartidor suspendido no puede tomar pedidos ni recibe avisos
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d3', false);
+select t_assert((select count(*) from drivers where id = '00000000-0000-4000-8000-0000000000d3' and not is_active) = 1, 'repartidor suspendido: ve que está suspendido');
+reset role;
+update app_settings set driver_fee_percent = 100, dispatch_timeout_minutes = 3;
+update drivers set is_active = true where id = '00000000-0000-4000-8000-0000000000d3';

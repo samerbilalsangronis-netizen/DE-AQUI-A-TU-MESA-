@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { SEED_DRIVERS } from "@/config/businesses.seed";
 import type { Zone } from "@/types/domain";
-import type { AdminBusiness, AdminDirectory, PlatformSettings } from "./admin-types";
+import type { AdminAccount, AdminBusiness, AdminDirectory, PlatformSettings } from "./admin-types";
+import { getSupabaseAdminClient } from "./supabase/admin";
 export type * from "./admin-types";
 import { requireRole } from "./auth";
 import { getBusinesses, getZones } from "./data/catalog";
@@ -95,4 +96,42 @@ export async function loadAdminDirectory(): Promise<AdminDirectory> {
       ? { ...(s.data as PlatformSettings), driver_fee_percent: Number(s.data.driver_fee_percent), exchange_rates: (s.data.exchange_rates ?? {}) as PlatformSettings["exchange_rates"] }
       : DEFAULT_SETTINGS,
   };
+}
+
+/** Cuentas con acceso a algún panel (con su correo, que solo está en Auth) */
+export async function loadAccounts(directory: AdminDirectory): Promise<AdminAccount[]> {
+  if (!isSupabaseConfigured) {
+    return [
+      { id: "demo-admin", email: "admin@deaquiatumesa.test", full_name: "Administrador", phone: null, role: "admin", business_id: null },
+      ...directory.businesses.map((b) => ({
+        id: `demo-${b.slug}`,
+        email: `${b.slug}@deaquiatumesa.test`,
+        full_name: `Dueño de ${b.name}`,
+        phone: b.phone,
+        role: "business_owner" as const,
+        business_id: b.id,
+      })),
+      ...directory.drivers.map((d) => ({ id: d.id, email: d.email, full_name: d.name, phone: d.phone, role: "driver" as const, business_id: null })),
+    ];
+  }
+  const sb = await getSupabaseServerClient();
+  const { data, error } = await sb
+    .from("profiles")
+    .select("id, full_name, phone, role, business_id")
+    .in("role", ["business_owner", "business_staff", "driver", "admin"])
+    .order("full_name");
+  if (error) throw error;
+  const emails = new Map<string, string>();
+  try {
+    const admin = getSupabaseAdminClient();
+    for (let page = 1; page <= 20; page++) {
+      const { data: u, error: e } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+      if (e) break;
+      for (const x of u.users) if (x.email) emails.set(x.id, x.email);
+      if (u.users.length < 200) break;
+    }
+  } catch {
+    // sin clave de servicio: se muestran sin correo
+  }
+  return (data as Omit<AdminAccount, "email">[]).map((a) => ({ ...a, email: emails.get(a.id) ?? null }));
 }
