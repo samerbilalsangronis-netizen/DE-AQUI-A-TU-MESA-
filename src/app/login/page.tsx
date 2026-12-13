@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       {!isSupabaseConfigured && (
         <p className="mb-6 rounded-2xl bg-warning/10 px-4 py-3 text-sm text-warning">
           Modo demo: negocios con <b>&lt;negocio&gt;@{DEMO_DOMAIN}</b> (ej. <b>fatness@{DEMO_DOMAIN}</b>), repartidores con{" "}
-          <b>repartidor1@{DEMO_DOMAIN}</b> (1 a 3). Contraseña: <b>{DEMO_PASSWORD}</b>.
+          <b>repartidor1@{DEMO_DOMAIN}</b> (1 a 3) y administración con <b>admin@{DEMO_DOMAIN}</b>. Contraseña: <b>{DEMO_PASSWORD}</b>.
         </p>
       )}
       <LoginForm next={next} />

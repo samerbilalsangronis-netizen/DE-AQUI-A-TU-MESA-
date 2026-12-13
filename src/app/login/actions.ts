@@ -7,6 +7,7 @@ import { homeForRole } from "@/lib/auth";
 import { getBusinesses } from "@/lib/data/catalog";
 import { DEMO_DRIVER_COOKIE } from "@/lib/delivery/context";
 import { DEMO_PANEL_COOKIE } from "@/lib/panel";
+import { DEMO_ADMIN_COOKIE } from "@/lib/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import type { UserRole } from "@/types/domain";
@@ -43,6 +44,11 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
     // una sesión a la vez: entrar con otra cuenta cierra la anterior
     jar.delete(DEMO_PANEL_COOKIE);
     jar.delete(DEMO_DRIVER_COOKIE);
+    jar.delete(DEMO_ADMIN_COOKIE);
+    if (acc.kind === "admin") {
+      jar.set(DEMO_ADMIN_COOKIE, "1", opts);
+      redirect(safeNext(parsed.data.next, "admin"));
+    }
     if (acc.kind === "driver") {
       jar.set(DEMO_DRIVER_COOKIE, acc.id, opts);
       redirect(safeNext(parsed.data.next, "driver"));
