@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type { Business, BusinessWithMenu, Zone } from "@/types/domain";
-import { getSupabaseServerClient } from "../supabase/server";
+import { getSupabasePublicClient } from "../supabase/public";
 import { isSupabaseConfigured } from "../supabase/env";
 import { demoBusinesses, demoZones } from "./seed-adapter";
 
@@ -28,7 +28,7 @@ export const getBusinesses = cache(async (): Promise<Business[]> => {
       return rest;
     });
   }
-  const supabase = await getSupabaseServerClient();
+  const supabase = getSupabasePublicClient();
   const { data, error } = await supabase
     .from("businesses")
     .select(BUSINESS_COLUMNS)
@@ -42,7 +42,7 @@ export const getBusinessWithMenu = cache(async (slug: string): Promise<BusinessW
   if (!isSupabaseConfigured) {
     return demoBusinesses().find((b) => b.slug === slug) ?? null;
   }
-  const supabase = await getSupabaseServerClient();
+  const supabase = getSupabasePublicClient();
   const { data, error } = await supabase
     .from("businesses")
     .select(`${BUSINESS_COLUMNS}, categories(*, products(*, options:product_options(*)))`)
@@ -71,7 +71,7 @@ export const getBusinessWithMenu = cache(async (slug: string): Promise<BusinessW
 
 export const getZones = cache(async (): Promise<Zone[]> => {
   if (!isSupabaseConfigured) return demoZones();
-  const supabase = await getSupabaseServerClient();
+  const supabase = getSupabasePublicClient();
   const { data, error } = await supabase.from("zones").select("*").eq("is_active", true).order("sort_order");
   if (error) throw error;
   return (data ?? []).map((z) => num(z as Zone, ["delivery_fee"]));
