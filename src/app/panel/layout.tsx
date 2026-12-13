@@ -10,6 +10,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     ? [
         { href: "/panel", label: "Inicio" },
         { href: "/panel/cocina", label: "Cocina" },
+        { href: "/panel/reportes", label: "Reportes" },
         { href: "/panel/menu", label: "Menú" },
         { href: "/panel/ajustes", label: "Ajustes" },
       ]

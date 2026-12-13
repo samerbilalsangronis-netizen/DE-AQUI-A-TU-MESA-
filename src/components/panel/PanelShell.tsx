@@ -36,7 +36,7 @@ export function PanelShell({
   children: React.ReactNode;
 }) {
   return (
-    <div style={theme ? themeStyle(theme) : undefined} className="min-h-dvh bg-ink text-cream">
+    <div style={theme ? themeStyle(theme) : undefined} className="panel-root min-h-dvh bg-ink text-cream">
       <header className="pt-safe sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
           <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-brand font-display text-lg italic text-on-brand">
@@ -64,7 +64,7 @@ export function PanelShell({
         </div>
         {nav.length > 1 && <PanelNav items={nav} mobile />}
       </header>
-      {notice && <p className="bg-warning/15 px-4 py-2 text-center text-xs font-bold text-warning">{notice}</p>}
+      {notice && <p data-print-hide className="bg-warning/15 px-4 py-2 text-center text-xs font-bold text-warning">{notice}</p>}
       <main className="mx-auto max-w-7xl px-4 py-6">{children}</main>
     </div>
   );

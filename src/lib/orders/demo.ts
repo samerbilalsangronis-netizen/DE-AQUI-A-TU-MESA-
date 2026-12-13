@@ -13,7 +13,8 @@
 import { SEED_DRIVERS } from "@/config/businesses.seed";
 import type { DriverEarnings, DriverOrder } from "@/lib/delivery/types";
 import type { KitchenOrder } from "@/lib/kitchen/types";
-import type { OrderStatus } from "@/types/domain";
+import type { ReportOrder } from "@/lib/reports/types";
+import type { BusinessTheme, OrderStatus } from "@/types/domain";
 import type { CheckoutInput, DemoContext, OrderTracking, PlacedOrder } from "./types";
 import { PROOF_METHODS } from "./types";
 
@@ -54,6 +55,8 @@ interface DemoOrder {
     notes: string | null;
   };
   review?: { business: number; driver?: number; comment?: string };
+  /** Historial de ejemplo para las métricas (se puede borrar) */
+  sample?: boolean;
 }
 
 function load(): Record<string, DemoOrder> {
@@ -239,42 +242,173 @@ export function demoSubmitReview(code: string, token: string, business: number, 
 // Cocina (panel del negocio) en modo demo
 // ---------------------------------------------------------------------------
 
+function toKitchen(o: DemoOrder, t: OrderTracking): KitchenOrder {
+  return {
+    id: t.id,
+    code: t.code,
+    status: t.status,
+    customer_name: t.customer_name,
+    customer_phone: o.extra.customer_phone,
+    address: t.address,
+    address_reference: o.extra.address_reference,
+    zone_name: t.zone?.name ?? null,
+    payment_method: t.payment_method,
+    payment_proof_url: o.extra.proof,
+    payment_verified: t.payment_verified,
+    cash_change_for: o.extra.cash_change_for,
+    subtotal: t.subtotal,
+    delivery_fee: t.delivery_fee,
+    total: t.total,
+    notes: o.extra.notes,
+    prep_eta_minutes: t.prep_eta_minutes,
+    cancel_reason: t.cancel_reason,
+    created_at: t.created_at,
+    accepted_at: t.accepted_at,
+    preparing_at: t.preparing_at,
+    ready_at: t.ready_at,
+    picked_up_at: t.picked_up_at,
+    delivered_at: t.delivered_at,
+    rejected_at: t.rejected_at,
+    cancelled_at: t.cancelled_at,
+    driver: t.driver,
+    items: t.items,
+  };
+}
+
 export function demoKitchenList(businessId: string): KitchenOrder[] {
   const since = Date.now() - 12 * 3600 * 1000;
   return Object.values(load())
     .filter((o) => o.businessId === businessId)
     .map((o) => ({ o, t: resolve(o) }))
     .filter(({ t }) => new Date(t.created_at).getTime() > since || !["delivered", "rejected", "cancelled"].includes(t.status))
+    .map(({ o, t }) => toKitchen(o, t));
+}
+
+// ---------------------------------------------------------------------------
+// Métricas y reportes en modo demo
+// ---------------------------------------------------------------------------
+
+/** Pedidos de un negocio (o de todos si businessId es null) creados en [from, to) */
+export function demoReportOrders(businessId: string | null, from: Date, to: Date): ReportOrder[] {
+  return Object.values(load())
+    .filter((o) => !businessId || o.businessId === businessId)
+    .map((o) => ({ o, t: resolve(o) }))
+    .filter(({ t }) => {
+      const c = new Date(t.created_at).getTime();
+      return c >= from.getTime() && c < to.getTime();
+    })
     .map(({ o, t }) => ({
-      id: t.id,
-      code: t.code,
-      status: t.status,
-      customer_name: t.customer_name,
-      customer_phone: o.extra.customer_phone,
-      address: t.address,
-      address_reference: o.extra.address_reference,
-      zone_name: t.zone?.name ?? null,
-      payment_method: t.payment_method,
-      payment_proof_url: o.extra.proof,
-      payment_verified: t.payment_verified,
-      cash_change_for: o.extra.cash_change_for,
-      subtotal: t.subtotal,
-      delivery_fee: t.delivery_fee,
-      total: t.total,
-      notes: o.extra.notes,
-      prep_eta_minutes: t.prep_eta_minutes,
-      cancel_reason: t.cancel_reason,
-      created_at: t.created_at,
-      accepted_at: t.accepted_at,
-      preparing_at: t.preparing_at,
-      ready_at: t.ready_at,
-      picked_up_at: t.picked_up_at,
-      delivered_at: t.delivered_at,
-      rejected_at: t.rejected_at,
-      cancelled_at: t.cancelled_at,
-      driver: t.driver,
-      items: t.items,
-    }));
+      ...toKitchen(o, t),
+      business_id: o.businessId,
+      business_name: t.business?.name ?? "Negocio",
+      driver_id: o.driverId ?? (t.driver ? "simulado" : null),
+      driver_earning: t.driver ? t.delivery_fee : null,
+      sample: !!o.sample,
+    }))
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
+}
+
+export interface DemoSampleBusiness {
+  id: string;
+  name: string;
+  slug: string;
+  phone: string | null;
+  whatsapp: string | null;
+  logo_url: string | null;
+  theme: BusinessTheme;
+  products: { name: string; price: number }[];
+}
+
+/**
+ * Historial de ejemplo (solo demo) para ver las métricas con datos: pedidos de los
+ * últimos `days` días con horas pico al mediodía y en la noche, algunos rechazos y
+ * cancelaciones, y los 3 repartidores de prueba. Se marcan como `sample` para borrarlos.
+ */
+export function demoSeedHistory(businesses: DemoSampleBusiness[], zones: { name: string; delivery_fee: number; eta_minutes: number }[], days = 30) {
+  const all = load();
+  const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
+  const HOURS = [11, 12, 12, 13, 13, 13, 14, 15, 17, 18, 19, 19, 19, 20, 20, 21, 22];
+  const METHODS = ["efectivo_cop", "efectivo_cop", "pago_movil", "pago_movil", "pago_movil", "efectivo_usd", "zelle", "binance", "efectivo_bs"] as const;
+  const NAMES = ["María", "José", "Luis", "Carmen", "Andrés", "Daniela", "Pedro", "Yuleidy", "Carlos", "Ana", "Jesús", "Rosa"];
+  const iso = (d: Date, min = 0) => new Date(d.getTime() + min * 60000).toISOString();
+  for (const b of businesses) {
+    if (!b.products.length) continue;
+    for (let back = days - 1; back >= 0; back--) {
+      const day = new Date();
+      day.setDate(day.getDate() - back);
+      const weekend = [0, 5, 6].includes(day.getDay());
+      const n = rnd(weekend ? 6 : 2, weekend ? 14 : 8);
+      for (let k = 0; k < n; k++) {
+        const created = new Date(day);
+        created.setHours(pick(HOURS), rnd(0, 59), rnd(0, 59), 0);
+        if (created.getTime() > Date.now() - 60 * 60000) continue; // nada en la última hora
+        const items = Array.from({ length: rnd(1, 3) }, () => {
+          const p = pick(b.products);
+          return { name: p.name, quantity: rnd(1, 2), unit_price: p.price, options: [], notes: null };
+        });
+        const subtotal = items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
+        const zone = pick(zones);
+        const roll = Math.random();
+        const status: OrderStatus = roll < 0.05 ? "rejected" : roll < 0.09 ? "cancelled" : "delivered";
+        const prep = rnd(10, 28);
+        const driverIdx = rnd(1, SEED_DRIVERS.length);
+        let code: string;
+        do code = `DAM-${rnd(1000, 9999)}`;
+        while (all[code]);
+        const delivered = status === "delivered";
+        all[code] = {
+          token: crypto.randomUUID(),
+          businessId: b.id,
+          manual: true,
+          driverMode: true,
+          driverId: delivered ? `repartidor${driverIdx}` : null,
+          driverAssignedAt: delivered ? iso(created, 3) : null,
+          sample: true,
+          base: {
+            id: crypto.randomUUID(),
+            code,
+            status,
+            customer_name: pick(NAMES),
+            address: "Dirección de ejemplo",
+            payment_method: pick(METHODS),
+            payment_verified: true,
+            subtotal,
+            delivery_fee: zone.delivery_fee,
+            total: subtotal + zone.delivery_fee,
+            prep_eta_minutes: 15,
+            cancel_reason: status === "rejected" ? "Se acabó un ingrediente" : status === "cancelled" ? "El cliente canceló" : null,
+            created_at: iso(created),
+            accepted_at: status === "rejected" ? null : iso(created, 2),
+            preparing_at: status === "rejected" ? null : iso(created, 3),
+            ready_at: delivered ? iso(created, 2 + prep) : null,
+            picked_up_at: delivered ? iso(created, 7 + prep) : null,
+            delivered_at: delivered ? iso(created, 7 + prep + rnd(8, 20)) : null,
+            rejected_at: status === "rejected" ? iso(created, 3) : null,
+            cancelled_at: status === "cancelled" ? iso(created, 6) : null,
+            zone: { name: zone.name, eta_minutes: zone.eta_minutes },
+            business: { name: b.name, slug: b.slug, phone: b.phone, whatsapp: b.whatsapp, logo_url: b.logo_url, theme: b.theme },
+            driver: null,
+            items,
+            reviewed: false,
+          },
+          extra: { customer_phone: "0414-0000000", address_reference: null, proof: null, cash_change_for: null, notes: null },
+        };
+      }
+    }
+  }
+  save(all);
+}
+
+/** Borra el historial de ejemplo (deja los pedidos de prueba hechos a mano) */
+export function demoClearSamples(businessId?: string) {
+  const all = load();
+  for (const [k, o] of Object.entries(all)) if (o.sample && (!businessId || o.businessId === businessId)) delete all[k];
+  save(all);
+}
+
+export function demoHasSamples(businessId?: string) {
+  return Object.values(load()).some((o) => o.sample && (!businessId || o.businessId === businessId));
 }
 
 /** Mismas transiciones permitidas que set_order_status para un miembro del negocio */

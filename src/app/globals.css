@@ -215,3 +215,20 @@ input, select, textarea { font-size: max(16px, 1rem); }
 @media (prefers-reduced-motion: reduce) {
   .kds-new { animation: none; box-shadow: 0 0 0 3px var(--brand-primary); }
 }
+
+/* Reportes → PDF / impresión: hoja blanca con texto negro, sin menús ni botones */
+@media print {
+  @page { margin: 12mm; }
+  html, body, .panel-root { background: #fff !important; color: #000 !important; }
+  body header, body nav, [data-print-hide] { display: none !important; }
+  body main { max-width: none !important; padding: 0 !important; }
+  .print-sheet, .print-sheet * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #bbb !important;
+    box-shadow: none !important;
+  }
+  .print-sheet section, .print-sheet tr { break-inside: avoid; }
+  .print-sheet .overflow-x-auto { overflow: visible !important; }
+  .print-sheet table { min-width: 0 !important; font-size: 10px; }
+}
