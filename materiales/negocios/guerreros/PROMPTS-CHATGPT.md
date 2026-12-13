@@ -1,8 +1,23 @@
 # Guerreros — prompts para ChatGPT (sin fotos, desde el menú)
 
-Un solo chat nuevo. Primero el **mensaje inicial** (`00-PRIMERO-prompt-maestro.txt`), después un producto por mensaje, en orden.
+Un solo chat nuevo. Primero el **mensaje inicial sin fotos** (abajo), después un producto por mensaje, en orden.
 Guarda cada imagen con el nombre que aparece en el título (ej. `Guerrera.png`).
 Estos prompts son cortos a propósito: el estilo, la luz y el fondo ya los fija el mensaje inicial.
+
+## 0 · Mensaje inicial (versión SIN fotos — usa esta)
+
+```
+You are my food photographer for the restaurant "Guerreros". I have NO photos of the products: you will create every image from scratch from my written description. Never ask me for a reference photo — just generate the image.
+
+The website shows every product huge, cut out and floating over a colored background, with its ingredients flying around it.
+
+STYLE for every image: ultra-realistic high-end commercial food photography (not illustrated, not 3D render). Medium-format camera, 100 mm lens, f/8, tack sharp. Front view at eye level, slightly from above (about 10°), product centered, tilted 3–5°, floating in the air. Juicy and appetizing: glossy melted cheese, crispy textures, fresh vegetables with tiny water droplets. Soft key light from the top-left, warm rim light from behind, rich natural colors.
+If a message gives its own camera notes (pizzas, platters, soups), follow them.
+
+OUTPUT for every image: transparent background PNG. If transparency is not possible, a perfectly flat solid pure blue background #0033FF (no gradient, no floor, no shadow). Square 1:1, product filling 80–85% of the frame, nothing cropped. No text, no logos, no hands, no table, no plate unless I say so.
+
+All images must look like one single photo shoot: same angle, light and scale. Answer only with the image. I'll send the first product now.
+```
 
 ## Hamburguesas
 
