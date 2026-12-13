@@ -1,5 +1,7 @@
 # Guerreros: fotos para ChatGPT
 
+> **Usa `TODOS-LOS-PROMPTS.md`**: está revisado a mano para cada producto (pizzas, empanadas, sopas…). Los `.txt` numerados son la versión automática de `npm run prompts`.
+
 1. Abre **un chat nuevo** en ChatGPT y pega `00-PRIMERO-prompt-maestro.txt`.
    Opcional: `00b-HERO-EPICO-…txt` es la versión épica del plato estrella (Guerrera) para la portada; guárdala como `Guerrera - epico.png`.
 2. Para cada número: si hay foto (`.jpg`), **adjúntala** y pega el `.txt` con el mismo número. Si no hay foto, pega solo el `.txt`.

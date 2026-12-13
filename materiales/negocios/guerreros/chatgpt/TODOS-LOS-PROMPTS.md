@@ -1,532 +1,219 @@
-# Guerreros — todos los prompts para ChatGPT
+# Guerreros — prompts para ChatGPT (sin fotos, desde el menú)
 
-Un solo chat nuevo para todo Guerreros. Pega cada bloque en un mensaje aparte, en orden, y guarda cada imagen con el nombre indicado.
+Un solo chat nuevo. Primero el **mensaje inicial** (`00-PRIMERO-prompt-maestro.txt`), después un producto por mensaje, en orden.
+Guarda cada imagen con el nombre que aparece en el título (ej. `Guerrera.png`).
+Estos prompts son cortos a propósito: el estilo, la luz y el fondo ya los fija el mensaje inicial.
 
-## 0. Mensaje inicial (una sola vez)
+## Hamburguesas
 
+### 01 · Guerrera → `Guerrera.png`
 ```
-You are my food photographer and retoucher for "Guerreros". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with its real ingredients flying around it (I will also ask you for those ingredients one by one). I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
-
-FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
-REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
-
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-
-CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
-Some messages bring their own camera or styling notes (drinks, hot dogs, fries): follow those over the general ones, keeping the same light and scale.
-Answer only with the image. Ready? I'll send the first product.
-```
-
-## 0b. Versión épica de la Guerrera (portada) → `Guerrera - epico.png`
-
-```
-[Attach the original photo if there is one] EPIC HERO VERSION of "Guerrera" — the signature product that opens the website. Same recipe as the photo/description: 300 g de croqueta de carne y 100 g de pechuga a la plancha o a la broaster, tocineta, queso americano, vegetales frescos y salsas de la casa.
-COMPOSITION — "levitating stack": the same huge stacked beef and chicken burger exploded vertically in slow motion. Every layer floats separated by a few centimeters, all aligned on one vertical axis, each layer slightly rotated (2–6°) for energy:
-top bun (glossy toasted brioche) at the top → then every filling layer in the real order of the recipe → bottom bun at the bottom.
-Melted cheese stretches in thin strings between layers, a few crumbs, sauce drops and tiny bits of juicy grilled beef patty, roasted chicken drumstick, crispy bacon strip, melted cheddar cheese slice, fresh tomato slice, fresh green lettuce leaf frozen mid-air (1/8000 s high-speed flash look).
-The stack is taller than wide: it must still fit entirely inside the square frame with margin.
-LIGHT: cinematic. Warm orange-gold rim light from behind and below (a subtle nod to fire and the grill, but NO flames, NO smoke in the image), soft cool fill from the front, deep contrast, every surface glistening.
-Ultra-realistic photography, medium format, f/11, everything tack sharp. Not illustrated, not 3D render, no text, no logos.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-```
-
-## 00. PRIMERO-prompt-maestro → `PRIMERO-prompt-maestro.png`
-
-```
-You are my food photographer and retoucher for "Guerreros". Its menu website shows every product huge, cut out and floating over a solid color background that changes between products, with its real ingredients flying around it (I will also ask you for those ingredients one by one). I will send you products one by one: sometimes a photo from the current menu, sometimes only a description.
-
-FIDELITY (most important when I attach a photo): recreate the SAME product — same recipe, ingredients, quantities, layer order, bun type and color, cheese, sauces and proportions as the photo. Do not add or remove ingredients, do not invent garnish. If my text lists an ingredient that the photo hides, make it visible.
-REMOVE from the photo: fries (unless I say they are part of the product), wooden board, plate, flames, smoke, price tags, packaging, text, logos and the whole background.
-
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-
-CONSISTENCY: every image in this chat must share the same camera angle, lens, lighting and scale, as if it were one single photo shoot.
-Some messages bring their own camera or styling notes (drinks, hot dogs, fries): follow those over the general ones, keeping the same light and scale.
-Answer only with the image. Ready? I'll send the first product.
+Next product: "Guerrera", the biggest burger of the house. Bottom to top: toasted brioche bottom bun, house sauce, crisp lettuce, tomato slices, a very thick 300 g beef patty, melted American cheese, crispy bacon strips, a breaded crispy fried chicken breast fillet (100 g), more melted American cheese, house sauce dripping, glossy brioche top bun. Tall, generous and impressive, every layer clearly visible from the front. No fries.
 ```
 
-## 01. Guerrera → `Guerrera.png`
-
+### 02 · Doble Carne → `Doble Carne.png`
 ```
-Ultra-realistic commercial food photo of "Guerrera", a huge stacked beef and chicken burger: 300 g de croqueta de carne y 100 g de pechuga a la plancha o a la broaster, tocineta, queso americano, vegetales frescos y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Doble Carne". Bottom to top: brioche bottom bun, house sauce, lettuce, tomato, beef patty, melted American cheese, second beef patty, melted American cheese, crispy bacon, glossy brioche top bun. No fries.
 ```
-
-## 02. Pollo Entero → `Pollo Entero.png`
 
+### 03 · Clásica → `Clásica.png`
 ```
-Ultra-realistic commercial food photo of "Pollo Entero", a bucket of crispy broasted fried chicken with fries: 8 presas de pollo broaster, papas a la francesa, arepitas, ensalada y refresco.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Clásica". Bottom to top: brioche bottom bun, house sauce, lettuce, tomato, one 150 g beef patty, melted American cheese, crispy bacon, glossy brioche top bun. Simple, classic and juicy. No fries.
 ```
 
-## 03. Picada Guerrera → `Picada Guerrera.png`
-
+### 04 · Burger Broaster → `Burger Broaster.png`
 ```
-Ultra-realistic commercial food photo of "Picada Guerrera", a big mixed grill platter to share: 300 g de solomo de cuerito, 400 g de pechuga a la plancha, 150 g de panceta, chorizo, salchicha polaca, trozo de queso, yuca frita, papas a la francesa y ensalada.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Burger Broaster". Bottom to top: brioche bottom bun, house sauce, lettuce, tomato, a big golden crunchy broasted (pressure-fried, breaded) chicken breast fillet, melted American cheese, glossy brioche top bun. The chicken crust must look extra crispy and craggy. No fries.
 ```
 
-## 04. Pizza Parrillera → `Pizza Parrillera.png`
-
+### 05 · Burger-Tin → `Burger-Tin.png`
 ```
-Ultra-realistic commercial food photo of "Pizza Parrillera", a loaded meat lovers pizza with chorizo, beef and chicken: Salsa napolitana, jamón ahumado, chorizo, carne, pollo, maíz, pimentón, queso parmesano y mozzarella.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Burger-Tin". Bottom to top: brioche bottom bun, pickle slices, one beef patty, two slices of melted American cheese, crispy bacon, onions glazed in shiny dark BBQ sauce, a drizzle of creamy orange "tasty" sauce, glossy brioche top bun. No lettuce, no tomato, no fries.
 ```
-
-## 05. Ranchera → `Ranchera.png`
 
+### 06 · Cheese-Burger → `Cheese-Burger.png`
 ```
-Ultra-realistic commercial food photo of "Ranchera", a ranch burger with smoked pork chop, fried egg and chorizo: Chuleta ahumada, huevo, chorizo, 150 g de croqueta de carne, queso americano, vegetales frescos y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Cheese-Burger". Bottom to top: brioche bottom bun, creamy pickle-based sauce, lettuce, tomato, beef patty, melted American cheese, a thick slab of golden griddled "queso frito" (fried white cheese), caramelized onions, crispy bacon, glossy brioche top bun. No fries.
 ```
 
-## 06. Doble Carne → `Doble Carne.png`
-
+### 07 · Mixta → `Mixta.png`
 ```
-Ultra-realistic commercial food photo of "Doble Carne", a double beef bacon cheeseburger: Doble croqueta de carne, queso americano, tocineta, vegetales frescos y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Mixta". Bottom to top: brioche bottom bun, house sauce, lettuce, tomato, beef patty, melted American cheese, a grilled chicken breast fillet with grill marks, crispy bacon, glossy brioche top bun. No fries.
 ```
-
-## 07. Clásica → `Clásica.png`
 
+### 08 · Ranchera → `Ranchera.png`
 ```
-Ultra-realistic commercial food photo of "Clásica", a classic bacon cheeseburger: 150 g de croqueta de carne, queso americano, tocineta, vegetales frescos y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Ranchera". Bottom to top: brioche bottom bun, house sauce, lettuce, tomato, beef patty, melted American cheese, a slice of smoked pork chop (chuleta ahumada, pink with a browned edge), sliced grilled red chorizo, a fried egg with a runny yolk on top, glossy brioche top bun. No fries.
 ```
 
-## 08. Burger Broaster → `Burger Broaster.png`
-
+### 09 · Mexicana-Ranch → `Mexicana-Ranch.png`
 ```
-Ultra-realistic commercial food photo of "Burger Broaster", a crispy fried chicken burger: 200 g de pechuga a la broaster, queso americano, vegetales frescos y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Mexicana-Ranch". Bottom to top: brioche bottom bun, house sauce, lettuce, tomato, beef patty, melted American cheese, a slice of smoked pork chop, green jalapeño slices, a fried egg with a runny yolk, glossy brioche top bun. A few jalapeño slices visible at the edge. No fries.
 ```
 
-## 09. Burger-Tin → `Burger-Tin.png`
+## Pollo broaster
 
+### 10 · Pollo Entero → `Pollo Entero.png`
 ```
-Ultra-realistic commercial food photo of "Burger-Tin", a double cheese bbq bacon burger with pickles: 150 g de croqueta de carne, doble queso americano, tocineta y cebolla en salsa BBQ, pepinillos y salsa tasty.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Pollo Entero" (whole broasted chicken meal). 8 pieces of golden, extra-crispy broasted fried chicken (drumsticks, thighs, wings, breasts) piled high in a matte black paper bucket, with french fries and small golden fried arepitas peeking out. Show it as a generous family meal. No drinks, no salad bowl, no plate.
 ```
 
-## 10. Cheese-Burger → `Cheese-Burger.png`
-
+### 11 · Medio Pollo → `Medio Pollo.png`
 ```
-Ultra-realistic commercial food photo of "Cheese-Burger", a cheeseburger with fried cheese and caramelized onion: 140 g de croqueta de carne, queso americano, cebolla caramelizada, queso frito, tocineta, vegetales frescos y salsa a base de pepinillos.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Medio Pollo". 4 pieces of golden, extra-crispy broasted fried chicken in a matte black paper tray with french fries and 2–3 small fried arepitas. Same style as the whole chicken, smaller portion. No drinks, no plate.
 ```
-
-## 11. Mixta → `Mixta.png`
 
+### 12 · Cuarto de Pollo → `Cuarto de Pollo.png`
 ```
-Ultra-realistic commercial food photo of "Mixta", a beef and chicken double burger: 150 g de croqueta de carne y 100 g de pechuga a la plancha o a la broaster, tocineta, queso americano, vegetales frescos y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Cuarto de Pollo". 2 pieces of golden, extra-crispy broasted fried chicken (one drumstick, one thigh) in a small matte black paper tray with french fries and 2 small fried arepitas. No drinks, no plate.
 ```
 
-## 12. Mexicana-Ranch → `Mexicana-Ranch.png`
+## Pizzas
+(Para las pizzas el mensaje ya trae su propio ángulo: se ve desde arriba, inclinada.)
 
+### 13 · Pizza Parrillera → `Pizza Parrillera.png`
 ```
-Ultra-realistic commercial food photo of "Mexicana-Ranch", a spicy mexican burger with jalapenos, fried egg and smoked pork chop: Chuleta ahumada, huevo, croqueta de carne de 150 g, jalapeños, queso americano, vegetales frescos y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Pizza Parrillera". Camera for pizzas: whole round pizza seen from above at about 45°, slightly tilted, one slice pulled a little away with long stretchy cheese strings. Toppings: napolitana tomato sauce, mozzarella, smoked ham, sliced chorizo, seasoned ground beef, shredded chicken, sweet corn, red bell pepper strips and grated parmesan. Loaded and generous. No board, no plate.
 ```
 
-## 13. Medio Pollo → `Medio Pollo.png`
-
+### 14 · Pizza Ideal → `Pizza Ideal.png`
 ```
-Ultra-realistic commercial food photo of "Medio Pollo", a crispy broasted fried chicken pieces with fries: 4 presas de pollo broaster, papas a la francesa, arepitas, ensalada y refresco.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Pizza Ideal". Same pizza camera as before. Toppings: napolitana tomato sauce, mozzarella, smoked ham and sweet corn. No board, no plate.
 ```
 
-## 14. Cuarto de Pollo → `Cuarto de Pollo.png`
-
+### 15 · Pizza Pepperoni 2.0 → `Pizza Pepperoni 2.0.png`
 ```
-Ultra-realistic commercial food photo of "Cuarto de Pollo", a two pieces of crispy broasted fried chicken with fries: 1/4 de pollo: 2 presas de pollo broaster, papas a la francesa, arepitas y ensalada.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Pizza Pepperoni 2.0". Same pizza camera as before. Napolitana tomato sauce, mozzarella and the whole surface fully covered with overlapping crispy-edged pepperoni cups. No board, no plate.
 ```
-
-## 15. Pizza Ideal → `Pizza Ideal.png`
 
+### 16 · Pizza Primavera → `Pizza Primavera.png`
 ```
-Ultra-realistic commercial food photo of "Pizza Ideal", a ham and corn pizza: Salsa napolitana, jamón ahumado, maíz y mozzarella.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Pizza Primavera". Same pizza camera as before. Toppings: napolitana tomato sauce, mozzarella, smoked ham, shredded chicken, sweet corn and red and green bell pepper strips. Colorful. No board, no plate.
 ```
 
-## 16. Pizza Pepperoni 2.0 → `Pizza Pepperoni 2.0.png`
-
+### 17 · Pizza Formaggi → `Pizza Formaggi.png`
 ```
-Ultra-realistic commercial food photo of "Pizza Pepperoni 2.0", a pepperoni pizza: Salsa napolitana, full pepperoni y mozzarella.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Pizza Formaggi" (four cheese). Same pizza camera as before. Napolitana tomato sauce, mozzarella, smoked cheese, melted orange cheddar and grated parmesan, bubbling and golden in spots. No other toppings, no board, no plate.
 ```
 
-## 17. Pizza Primavera → `Pizza Primavera.png`
+## Platos especiales
 
+### 18 · Picada Guerrera → `Picada Guerrera.png`
 ```
-Ultra-realistic commercial food photo of "Pizza Primavera", a chicken ham corn and bell pepper pizza: Salsa napolitana, jamón ahumado, pollo, maíz, pimentón y mozzarella.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Picada Guerrera", a big platter to share. On a matte black serving tray, seen from above at about 45°: sliced grilled beef (solomo de cuerito), sliced grilled chicken breast, crispy pork belly pieces (panceta), sliced red chorizo, a grilled Polish sausage, a block of white grilled cheese, golden fried cassava sticks, french fries and a small fresh salad. Abundant and impressive.
 ```
 
-## 18. Pizza Formaggi → `Pizza Formaggi.png`
-
+### 19 · Club-House → `Club-House.png`
 ```
-Ultra-realistic commercial food photo of "Pizza Formaggi", a four cheese pizza: Salsa napolitana, queso ahumado, queso cheddar, queso parmesano y mozzarella.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Club-House". A triple-decker toasted club sandwich cut into two triangles stacked with a toothpick, showing layers of grilled chicken, smoked ham, melted American cheese, white paisa cheese, fried egg, lettuce and tomato. A small pile of french fries next to it in a matte black paper tray.
 ```
-
-## 19. Club-House → `Club-House.png`
 
+### 20 · Club House Mixto → `Club House Mixto.png`
 ```
-Ultra-realistic commercial food photo of "Club-House", a chicken club house sandwich with fries: 200 g de pollo, queso americano, jamón ahumado, queso paisa, huevo, 200 g de papas a la francesa, vegetales y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Club House Mixto". Same composition as the Club-House, but the layers show grilled chicken, sliced beef, smoked ham, melted American cheese, fried egg, crispy bacon, lettuce and tomato. French fries next to it in a matte black paper tray.
 ```
 
-## 20. Club House Mixto → `Club House Mixto.png`
-
+### 21 · Guerrero-Snacks → `Guerrero-Snacks.png`
 ```
-Ultra-realistic commercial food photo of "Club House Mixto", a mixed chicken and beef club house sandwich with fries: 200 g de pollo a la plancha, 100 g de carne, jamón ahumado, queso americano, huevo, tocineta, 200 g de papas a la francesa, vegetales frescos y salsa de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Guerrero-Snacks". Golden breaded crispy chicken tenders piled on french fries in a matte black paper tray, with two small dipping cups of house sauce (one pink, one yellow).
 ```
-
-## 21. Guerrero-Snacks → `Guerrero-Snacks.png`
 
+### 22 · Choripapa → `Choripapa.png`
 ```
-Ultra-realistic commercial food photo of "Guerrero-Snacks", a breaded chicken tenders with fries: Snacks de pollo apanados, papas a la francesa y salsas de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Choripapa". A matte black paper tray of golden french fries topped with sliced grilled red chorizo and a zig-zag drizzle of house sauce.
 ```
 
-## 22. Choripapa → `Choripapa.png`
-
+### 23 · Sopa Guerrera → `Sopa Guerrera.png`
 ```
-Ultra-realistic commercial food photo of "Choripapa", a sliced chorizo over french fries: Chorizo Ricci, papas a la francesa y salsa de la casa.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Sopa Guerrera", the Sunday soup. A deep matte black bowl of hearty Venezuelan hen soup (sancocho style): clear golden broth, chunks of chicken, corn on the cob pieces, cassava, potato, carrot and fresh cilantro on top, a little steam. Seen from about 45°.
 ```
 
-## 23. Sopa Guerrera → `Sopa Guerrera.png`
-
+### 24 · Ensalada César → `Ensalada César.png`
 ```
-Ultra-realistic commercial food photo of "Sopa Guerrera", a hearty venezuelan soup bowl: Solo los domingos.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Ensalada César". A matte black bowl of Caesar salad: crisp romaine lettuce, creamy Caesar dressing, golden croutons and shaved parmesan. Seen from about 45°.
 ```
 
-## 24. Ensalada César → `Ensalada César.png`
+## Desayunos
 
+### 25 · Empanada 3 Quesos → `Empanada 3 Quesos.png`
 ```
-Ultra-realistic commercial food photo of "Ensalada César", a caesar salad bowl: Ensalada César.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Empanada 3 Quesos". A Venezuelan empanada: half-moon of golden, crispy fried corn dough with crimped edges, cut in half so the filling shows: melted white, yellow and smoked cheese stretching out. Two halves slightly apart, floating.
 ```
-
-## 25. Empanada 3 Quesos → `Empanada 3 Quesos.png`
 
+### 26 · Empanada Broaster → `Empanada Broaster.png`
 ```
-Ultra-realistic commercial food photo of "Empanada 3 Quesos", a venezuelan fried corn empanada: Queso blanco, queso amarillo y queso ahumado.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Empanada Broaster". Same Venezuelan fried corn empanada, cut in half: filling of crispy broasted chicken pieces, bacon and melted yellow cheese.
 ```
 
-## 26. Empanada Broaster → `Empanada Broaster.png`
-
+### 27 · Empanada Rústica → `Empanada Rústica.png`
 ```
-Ultra-realistic commercial food photo of "Empanada Broaster", a venezuelan fried corn empanada: Pechuga a la broaster, tocineta y queso amarillo.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Empanada Rústica". Same Venezuelan fried corn empanada, cut in half: filling of shredded beef (carne mechada), bacon and melted yellow cheese.
 ```
 
-## 27. Empanada Rústica → `Empanada Rústica.png`
-
+### 28 · Empanada Napolitana → `Empanada Napolitana.png`
 ```
-Ultra-realistic commercial food photo of "Empanada Rústica", a venezuelan fried corn empanada: Carne mechada, tocineta y queso amarillo.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Empanada Napolitana". Same Venezuelan fried corn empanada, cut in half: filling of ground beef in red napolitana tomato sauce with melted mozzarella.
 ```
-
-## 28. Empanada Napolitana → `Empanada Napolitana.png`
 
+### 29 · Empanada Mexicana → `Empanada Mexicana.png`
 ```
-Ultra-realistic commercial food photo of "Empanada Napolitana", a venezuelan fried corn empanada: Carne molida en salsa napolitana y queso mozzarella.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Empanada Mexicana". Same Venezuelan fried corn empanada, cut in half: filling of smoked pork chop pieces, shredded beef and green jalapeño slices.
 ```
 
-## 29. Empanada Mexicana → `Empanada Mexicana.png`
-
+### 30 · Panini Guerrero → `Panini Guerrero.png`
 ```
-Ultra-realistic commercial food photo of "Empanada Mexicana", a venezuelan fried corn empanada: Chuleta ahumada, carne mechada y jalapeños.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Panini Guerrero". A pressed toasted panini with grill marks, cut diagonally, halves stacked, showing shredded beef, turkey ham, cream cheese, avocado slices and tomato.
 ```
 
-## 30. Panini Guerrero → `Panini Guerrero.png`
-
+### 31 · Pisca Andina → `Pisca Andina.png`
 ```
-Ultra-realistic commercial food photo of "Panini Guerrero", a pressed panini sandwich with shredded beef and avocado: Pan sándwich, carne mechada, jamón de pavo, queso crema, aguacate y tomate.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Pisca Andina", the Andean breakfast soup. A matte black bowl of pisca andina: milky-golden broth with potato cubes, a poached egg, cubes of white cheese and fresh cilantro, a little steam. Next to it, a small grilled arepa with butter and a spoon of cream cheese on top. Seen from about 45°.
 ```
-
-## 31. Pisca Andina → `Pisca Andina.png`
 
+### 32 · Fit o Fat → `Fit o Fat.png`
 ```
-Ultra-realistic commercial food photo of "Pisca Andina", a andean pisca soup bowl with arepa and cheese: Acompañada de arepa, queso, mantequilla y queso crema.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered and upright, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: glossy melted cheese drips, crispy textured bacon, fresh crisp vegetables with tiny water droplets, toasted bun with a subtle shine.
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate, no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Fit o Fat", a breakfast plate. On a matte black tray: fluffy scrambled eggs, sliced avocado, crispy bacon, slices of white cheese, rolled turkey ham and two triangles of toasted bread. Seen from about 45°.
 ```
 
-## 32. Fit o Fat → `Fit o Fat.png`
+## Niños
 
+### 33 · Super Cajita Guerrera → `Super Cajita Guerrera.png`
 ```
-Ultra-realistic commercial food photo of "Fit o Fat", a breakfast plate with scrambled eggs, avocado and bacon: Huevos revueltos, aguacate, tocineta, queso blanco, jamón de pavo y pan tostado.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+Next product: "Super Cajita Guerrera", a kids meal. An open red and yellow cardboard kids box (no text, no logos) with a small cheeseburger, french fries, a few breaded chicken nuggets, a small juice box without brand and a small generic toy car peeking out. Fun and colorful.
 ```
 
-## 33. Super Cajita Guerrera → `Super Cajita Guerrera.png`
+## Portada (opcional, al final de las hamburguesas)
 
+### Guerrera épica → `Guerrera - epico.png`
 ```
-Ultra-realistic commercial food photo of "Super Cajita Guerrera", a kids meal box with small burger, fries and chicken nuggets: Hamburguesa de carne o pollo, papas a la francesa, snacks de pollo, juguito Yuki-Pack y juguete de su preferencia.
-STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
-Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
-Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
-Lighting: soft key light from the top-left, strong warm rim light from behind to separate the edges, rich natural colors, deep but clean contrast, no oversaturation.
-OUTPUT: transparent background PNG with alpha. If transparency is not possible, use a perfectly flat solid pure blue background #0033FF: no gradient, no vignette, no floor, no shadow, no reflection.
-Product centered, filling 80–85% of a square 1:1 frame (2048×2048), nothing cropped, clean crisp edges with no halo.
-No plate (only the black paper tray), no board, no table, no props, no hands, no text, no logos, no brand labels. Not illustrated, not a 3D render.
+EPIC HERO VERSION of "Guerrera", the burger that opens the website. Same recipe as before (thick 300 g beef patty, crispy fried chicken breast, bacon, American cheese, lettuce, tomato, house sauce, brioche bun), but as a "levitating stack": every layer floats separated a few centimeters on one vertical axis, each slightly rotated, melted cheese stretching in strings between layers, sauce drops and crumbs frozen mid-air (high-speed flash look). Cinematic warm rim light from behind, no flames, no smoke. Taller than wide, fully inside the square frame. Transparent background (or flat pure blue #0033FF).
 ```
 
 ## Ingredientes flotantes (mismo chat, al final)
 
-Ya hechos, no hay que generarlos: Carne, Pollo, Tocineta, Queso, Tomate, Lechuga, Papa, Chorizo, Pimentón, Maíz, Jamón, Huevo, Cebolla, Pepinillo, Jalapeño, Salsa de la casa.
+Ya hechos (no hay que generarlos): carne, pollo, tocineta, queso, tomate, lechuga, papa, chorizo, pimentón, maíz, jamón, huevo, cebolla, pepinillo, jalapeño, salsa.
 
 ### Yuca → `Yuca.png`
-
 ```
-Ultra-realistic photo of a single fried cassava stick, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
-Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
-Centered, filling about 70% of a square 1:1 frame.
+Now ingredients, one per image, same light: a single golden fried cassava stick, floating, slightly rotated. Transparent background (or flat pure blue #0033FF), no shadow, centered, about 70% of a square frame.
 ```
 
 ### Pepperoni → `Pepperoni.png`
-
 ```
-Ultra-realistic photo of a single pepperoni slice, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
-Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
-Centered, filling about 70% of a square 1:1 frame.
+Same as before: a single crispy-edged pepperoni slice, floating, slightly rotated.
 ```
 
 ### Cilantro → `Cilantro.png`
-
 ```
-Ultra-realistic photo of a single fresh cilantro sprig, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
-Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
-Centered, filling about 70% of a square 1:1 frame.
+Same as before: a small fresh cilantro sprig, floating, slightly rotated.
 ```
 
 ### Pan → `Pan.png`
-
 ```
-Ultra-realistic photo of a single toasted sesame bun half, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
-Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
-Centered, filling about 70% of a square 1:1 frame.
+Same as before: a crunchy golden crouton / small piece of toasted bread, floating, slightly rotated.
 ```
 
 ### Aguacate → `Aguacate.png`
-
 ```
-Ultra-realistic photo of a single half avocado with pit, floating in mid-air, slightly rotated, fresh and glossy, tack sharp, same lighting as the product photos (soft key light top-left, warm rim light from behind).
-Transparent background PNG with alpha (if not possible: flat solid pure blue #0033FF). No shadow, no other objects, no text.
-Centered, filling about 70% of a square 1:1 frame.
+Same as before: a fresh avocado slice, floating, slightly rotated.
 ```
