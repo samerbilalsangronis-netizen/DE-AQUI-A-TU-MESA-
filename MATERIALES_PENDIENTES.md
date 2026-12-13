@@ -27,6 +27,7 @@
 | Fatness | ✅ | ✅ (beige + negro del menú) | ❌ (provisional) | ✅ recortado del menú | ✅ del PDF (56 productos) | ❌ el menú no trae precios (hay estimados) | ❌ | ✅ 56 productos + 7 ingredientes (ChatGPT) | ❌ |
 | Pollos La Montaña *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Fresca Vida *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Guerreros | ✅ | ✅ (rojo + amarillo del menú) | ❌ (provisional) | ❌ (nombre en letras) | ✅ de la foto del menú (33 productos) | ✅ COP; faltan Entradas y Adicionales; confirmar hamburguesas | ❌ | ❌ (prompts listos en `guerreros/chatgpt/`) | ❌ |
 
 Nonna Pizza, Al Medina, Dulce Páramo, Pollos La Montaña y Fresca Vida siguen siendo **inventados** (la tabla del brief venía vacía). Si tus negocios reales son
 otros, basta con reemplazar las entradas en `src/config/businesses.seed.ts` (o dejar su material
@@ -36,7 +37,7 @@ en `/materiales/negocios/<slug>/` y lo cargo yo).
 
 ✅ Épico: prompt maestro + "mejorar foto" para los 19 productos con foto + "crear desde cero" para bebidas, cócteles y papas, y **`epico-burger/CHICAGO-HERO-EPICO.md`** para el hero.
 ✅ Fatness: paquete completo en **`fatness/chatgpt/`** (prompt maestro, versión épica del Perro Fatness, 56 productos y 7 ingredientes nuevos; los demás ingredientes se reutilizan de Épico).
-✅ Generados para los 7 negocios en `materiales/negocios/<slug>/prompts-imagenes.md`
+✅ Generados para los 8 negocios en `materiales/negocios/<slug>/prompts-imagenes.md`
 (se regeneran con `npm run prompts` cada vez que cambie el menú).
 
 ## Próximo paso sugerido

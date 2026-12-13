@@ -146,6 +146,12 @@ const FAT_RES_PAPAS: SeedOption[] = [
   { group: "Carne de res", name: "Croqueta", required: true },
   { group: "Carne de res", name: "Mechada", required: true },
 ];
+/** Tamaños de pizza de Guerreros: el precio base es el pequeño (P) */
+const sizes = (mediana: number, grande: number): SeedOption[] => [
+  { group: "Tamaño", name: "Pequeña", required: true },
+  { group: "Tamaño", name: "Mediana", extraPrice: mediana, required: true },
+  { group: "Tamaño", name: "Grande", extraPrice: grande, required: true },
+];
 const flavors = (names: string[]): SeedOption[] => names.map((name) => ({ group: "Sabor", name, required: true }));
 const FAT_SABOR_JUGO = flavors(["Piña", "Mango", "Parchita", "Mora", "Limonada", "Fresa"]);
 const FAT_SABOR_MERENGADA = flavors(["Piña", "Mango", "Parchita", "Mora", "Fresa"]);
@@ -828,10 +834,101 @@ const RAW_BUSINESSES: SeedBusiness[] = [
       },
     ],
   },
+  // ---------------------------------------------------------------------------
+  // 8. GUERREROS — menú REAL (materiales/negocios/guerreros/menu.jpg). Precios en COP.
+  // ---------------------------------------------------------------------------
+  {
+    slug: "guerreros",
+    name: "Guerreros",
+    tagline: "Burgers, pollo broaster y pizzas",
+    brandPhrase: "Hambre de guerrero", // PLACEHOLDER
+    brandHighlight: "guerrero",
+    category: "hamburguesas",
+    description: "Hamburguesas con papas a la francesa, pollo broaster, pizzas, platos para compartir y desayunos.",
+    theme: {
+      primary: "#E11D24", secondary: "#FFE5DD", accent: "#FFD400", background: "#0E0B0B", text: "#FFF4EC",
+      hero_product: "Guerrera",
+    },
+    phone: "+58 414-000-0008", // PLACEHOLDER
+    whatsapp: "584140000008", // PLACEHOLDER
+    address: "La Grita, Táchira", // PLACEHOLDER
+    isOpen: true,
+    openingHours: everyDay("07:00", "22:00"), // PLACEHOLDER
+    avgPrepMinutes: 25,
+    minOrder: 0,
+    paymentInfo: demoPayment("Guerreros", "0414-0000008"), // PLACEHOLDER
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["Entradas (Nachos, Tequeños, Tostones con queso frito) y Adicionales sin precio en el menú", "teléfono", "dirección", "horario", "datos de pago", "logo", "frase de marca"],
+    categories: [
+      {
+        name: "Hamburguesas",
+        products: [
+          { name: "Clásica", description: "150 g de croqueta de carne, queso americano, tocineta, vegetales frescos y salsas de la casa. Con papas a la francesa.", productType: "classic bacon cheeseburger", price: 23000, bgColor: "#F2B705", floating: ["beef", "cheese", "bacon", "lettuce", "tomato"] },
+          { name: "Burger Broaster", description: "200 g de pechuga a la broaster, queso americano, vegetales frescos y salsas de la casa. Con papas a la francesa.", productType: "crispy fried chicken burger", price: 23000, bgColor: "#E9A23B", floating: ["chicken", "cheese", "lettuce", "tomato"] },
+          { name: "Burger-Tin", description: "150 g de croqueta de carne, doble queso americano, tocineta y cebolla en salsa BBQ, pepinillos y salsa tasty. Con papas a la francesa.", productType: "double cheese bbq bacon burger with pickles", price: 28000, bgColor: "#9C4A1A", floating: ["beef", "cheese", "bacon", "onion", "pickle"] },
+          { name: "Cheese-Burger", description: "140 g de croqueta de carne, queso americano, cebolla caramelizada, queso frito, tocineta, vegetales frescos y salsa a base de pepinillos. Con papas a la francesa.", productType: "cheeseburger with fried cheese and caramelized onion", price: 28000, bgColor: "#FFB703", floating: ["cheese", "onion", "bacon", "beef", "pickle"] },
+          { name: "Mixta", description: "150 g de croqueta de carne y 100 g de pechuga a la plancha o a la broaster, tocineta, queso americano, vegetales frescos y salsas de la casa. Con papas a la francesa.", productType: "beef and chicken double burger", price: 28000, bgColor: "#E76F51", floating: ["beef", "chicken", "bacon", "cheese", "lettuce"], options: [{ group: "Pechuga", name: "A la plancha", required: true }, { group: "Pechuga", name: "A la broaster", required: true }] },
+          { name: "Doble Carne", description: "Doble croqueta de carne, queso americano, tocineta, vegetales frescos y salsas de la casa. Con papas a la francesa.", productType: "double beef bacon cheeseburger", price: 30000, bgColor: "#C1121F", featured: true, floating: ["beef", "cheese", "bacon", "tomato", "lettuce"] },
+          { name: "Guerrera", description: "300 g de croqueta de carne y 100 g de pechuga a la plancha o a la broaster, tocineta, queso americano, vegetales frescos y salsas de la casa. Con papas a la francesa.", productType: "huge stacked beef and chicken burger", price: 37000, bgColor: "#E11D24", featured: true, floating: ["beef", "chicken", "bacon", "cheese", "tomato", "lettuce"], options: [{ group: "Pechuga", name: "A la plancha", required: true }, { group: "Pechuga", name: "A la broaster", required: true }] },
+          { name: "Ranchera", description: "Chuleta ahumada, huevo, chorizo, 150 g de croqueta de carne, queso americano, vegetales frescos y salsas de la casa. Con papas a la francesa.", productType: "ranch burger with smoked pork chop, fried egg and chorizo", price: 38000, bgColor: "#8D3B1F", featured: true, floating: ["ham", "egg", "sausage", "beef", "cheese"] },
+          { name: "Mexicana-Ranch", description: "Chuleta ahumada, huevo, croqueta de carne de 150 g, jalapeños, queso americano, vegetales frescos y salsas de la casa. Con papas a la francesa.", productType: "spicy mexican burger with jalapenos, fried egg and smoked pork chop", price: 36000, bgColor: "#2A9D8F", floating: ["jalapeno", "egg", "ham", "beef", "cheese"] },
+        ],
+      },
+      {
+        name: "Pollo broaster",
+        products: [
+          { name: "Pollo Entero", description: "8 presas de pollo broaster, papas a la francesa, arepitas, ensalada y refresco.", productType: "bucket of crispy broasted fried chicken with fries", price: 95000, bgColor: "#F4A100", featured: true, floating: ["chicken", "potato", "lettuce"] },
+          { name: "Medio Pollo", description: "4 presas de pollo broaster, papas a la francesa, arepitas, ensalada y refresco.", productType: "crispy broasted fried chicken pieces with fries", price: 55000, bgColor: "#E9A23B", floating: ["chicken", "potato", "lettuce"] },
+          { name: "Cuarto de Pollo", description: "1/4 de pollo: 2 presas de pollo broaster, papas a la francesa, arepitas y ensalada.", productType: "two pieces of crispy broasted fried chicken with fries", price: 25000, bgColor: "#F2B33D", floating: ["chicken", "potato"] },
+        ],
+      },
+      {
+        name: "Pizzas",
+        products: [
+          { name: "Pizza Ideal", description: "Salsa napolitana, jamón ahumado, maíz y mozzarella.", productType: "ham and corn pizza", price: 20000, bgColor: "#F2B705", floating: ["ham", "corn", "cheese"], options: sizes(10000, 20000) },
+          { name: "Pizza Pepperoni 2.0", description: "Salsa napolitana, full pepperoni y mozzarella.", productType: "pepperoni pizza", price: 25000, bgColor: "#B5171E", floating: ["pepperoni", "cheese"], options: sizes(5000, 15000) },
+          { name: "Pizza Primavera", description: "Salsa napolitana, jamón ahumado, pollo, maíz, pimentón y mozzarella.", productType: "chicken ham corn and bell pepper pizza", price: 30000, bgColor: "#2E9E5B", floating: ["chicken", "ham", "corn", "pepper", "cheese"], options: sizes(15000, 25000) },
+          { name: "Pizza Formaggi", description: "Salsa napolitana, queso ahumado, queso cheddar, queso parmesano y mozzarella.", productType: "four cheese pizza", price: 25000, bgColor: "#E9C46A", floating: ["cheese"], options: sizes(10000, 20000) },
+          { name: "Pizza Parrillera", description: "Salsa napolitana, jamón ahumado, chorizo, carne, pollo, maíz, pimentón, queso parmesano y mozzarella.", productType: "loaded meat lovers pizza with chorizo, beef and chicken", price: 40000, bgColor: "#8D1B1B", featured: true, floating: ["sausage", "beef", "chicken", "pepper", "corn", "cheese"], options: sizes(10000, 25000) },
+        ],
+      },
+      {
+        name: "Platos especiales",
+        products: [
+          { name: "Picada Guerrera", description: "300 g de solomo de cuerito, 400 g de pechuga a la plancha, 150 g de panceta, chorizo, salchicha polaca, trozo de queso, yuca frita, papas a la francesa y ensalada.", productType: "big mixed grill platter to share", price: 75000, bgColor: "#6B2A16", featured: true, floating: ["beef", "chicken", "sausage", "cassava", "potato", "cheese"] },
+          { name: "Club-House", description: "200 g de pollo, queso americano, jamón ahumado, queso paisa, huevo, 200 g de papas a la francesa, vegetales y salsas de la casa.", productType: "chicken club house sandwich with fries", price: 36000, bgColor: "#F4A261", floating: ["chicken", "ham", "egg", "cheese", "potato"] },
+          { name: "Club House Mixto", description: "200 g de pollo a la plancha, 100 g de carne, jamón ahumado, queso americano, huevo, tocineta, 200 g de papas a la francesa, vegetales frescos y salsa de la casa.", productType: "mixed chicken and beef club house sandwich with fries", price: 45000, bgColor: "#D9822B", floating: ["chicken", "beef", "bacon", "egg", "potato"] },
+          { name: "Guerrero-Snacks", description: "Snacks de pollo apanados, papas a la francesa y salsas de la casa.", productType: "breaded chicken tenders with fries", price: 25000, bgColor: "#F2B33D", floating: ["chicken", "potato", "sauce"] },
+          { name: "Choripapa", description: "Chorizo Ricci, papas a la francesa y salsa de la casa.", productType: "sliced chorizo over french fries", price: 20000, bgColor: "#C8553D", floating: ["sausage", "potato", "sauce"] },
+          { name: "Sopa Guerrera", description: "Solo los domingos.", productType: "hearty venezuelan soup bowl", price: 20000, bgColor: "#E9A23B", floating: ["corn", "cilantro"] },
+          { name: "Ensalada César", description: "Ensalada César.", productType: "caesar salad bowl", price: 20000, bgColor: "#90BE6D", floating: ["lettuce", "cheese", "bread"] },
+        ],
+      },
+      {
+        name: "Desayunos",
+        products: [
+          { name: "Empanada 3 Quesos", description: "Queso blanco, queso amarillo y queso ahumado.", productType: "venezuelan fried corn empanada", price: 5000, bgColor: "#F2B705", floating: ["cheese"] },
+          { name: "Empanada Broaster", description: "Pechuga a la broaster, tocineta y queso amarillo.", productType: "venezuelan fried corn empanada", price: 5000, bgColor: "#E9A23B", floating: ["chicken", "bacon", "cheese"] },
+          { name: "Empanada Rústica", description: "Carne mechada, tocineta y queso amarillo.", productType: "venezuelan fried corn empanada", price: 5000, bgColor: "#D98E32", floating: ["beef", "bacon", "cheese"] },
+          { name: "Empanada Napolitana", description: "Carne molida en salsa napolitana y queso mozzarella.", productType: "venezuelan fried corn empanada", price: 5000, bgColor: "#C8553D", floating: ["beef", "tomato", "cheese"] },
+          { name: "Empanada Mexicana", description: "Chuleta ahumada, carne mechada y jalapeños.", productType: "venezuelan fried corn empanada", price: 5000, bgColor: "#2A9D8F", floating: ["ham", "beef", "jalapeno"] },
+          { name: "Panini Guerrero", description: "Pan sándwich, carne mechada, jamón de pavo, queso crema, aguacate y tomate.", productType: "pressed panini sandwich with shredded beef and avocado", price: 15000, bgColor: "#F4A261", floating: ["beef", "ham", "avocado", "tomato"] },
+          { name: "Pisca Andina", description: "Acompañada de arepa, queso, mantequilla y queso crema.", productType: "andean pisca soup bowl with arepa and cheese", price: 15000, bgColor: "#E9C46A", floating: ["egg", "cilantro", "cheese"] },
+          { name: "Fit o Fat", description: "Huevos revueltos, aguacate, tocineta, queso blanco, jamón de pavo y pan tostado.", productType: "breakfast plate with scrambled eggs, avocado and bacon", price: 15000, bgColor: "#90BE6D", floating: ["egg", "avocado", "bacon", "bread"] },
+        ],
+      },
+      {
+        name: "Para los niños",
+        products: [
+          { name: "Super Cajita Guerrera", description: "Hamburguesa de carne o pollo, papas a la francesa, snacks de pollo, juguito Yuki-Pack y juguete de su preferencia.", productType: "kids meal box with small burger, fries and chicken nuggets", price: 35000, bgColor: "#3A7BD5", floating: ["beef", "potato", "chicken"], options: [{ group: "Hamburguesa", name: "De carne", required: true }, { group: "Hamburguesa", name: "De pollo", required: true }] },
+        ],
+      },
+    ],
+  },
 ];
 
 /** Negocios cuyo menú ya está en COP (los demás se convierten desde USD) */
-const PRICED_IN_COP = new Set(["epico-burger", "fatness"]);
+const PRICED_IN_COP = new Set(["epico-burger", "fatness", "guerreros"]);
 export const SEED_BUSINESSES: SeedBusiness[] = RAW_BUSINESSES.map((b) =>
   PRICED_IN_COP.has(b.slug) ? b : placeholderInCop(b),
 );

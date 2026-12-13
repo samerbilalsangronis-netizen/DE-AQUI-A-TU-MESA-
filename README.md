@@ -9,7 +9,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 
 | Fase | Contenido | Estado |
 |---|---|---|
-| 1 | Base: proyecto, migraciones, RLS, auth con roles, seed de 7 negocios, layout y tokens | ✅ |
+| 1 | Base: proyecto, migraciones, RLS, auth con roles, seed de 8 negocios, layout y tokens | ✅ |
 | 2 | Tienda pública (hero animado, carrito, checkout, seguimiento, buscador, mis pedidos) | ✅ (falta cargar menús y datos reales) |
 | 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ✅ |
 | 4 | Panel del repartidor (disponibilidad, despacho "el primero que acepta", entrega, ganancias) | ✅ |
