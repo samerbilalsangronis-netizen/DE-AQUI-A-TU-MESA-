@@ -139,16 +139,16 @@ En iPhone los avisos solo llegan con la app **instalada** desde Safari (iOS 16.4
 
 ### Fotos y menús (Fase 7)
 
-- **`/admin/imagenes`:** estado de cada negocio (con foto · prompt listo · pendiente). Dentro de cada negocio:
-  - **Fotos:** cuadrícula de productos; "Copiar mensaje inicial" (una vez por chat de ChatGPT), "Prompt" por producto
-    (lo marca como *prompt listo*) y un botón por ingrediente flotante. Se toca el cuadro del producto para subir la foto.
+- **`/admin/imagenes`:** cuántos productos tienen foto en cada negocio. Dentro de cada negocio:
+  - **Fotos:** cuadrícula de productos; se toca el cuadro del producto para subir su foto.
   - **Menú completo:** el mismo editor del dueño, para cargar o corregir el menú de cualquier negocio.
   - **Pegar menú:** se pega el menú como texto (una línea por producto con su precio al final; títulos en MAYÚSCULAS
     o con ":" son categorías). Muestra una vista previa y no duplica lo que ya existe.
 - **Al subir una foto** (admin o dueño en `/panel/menu`), el navegador: respeta la transparencia si la trae, quita el
-  fondo si es un color liso (el azul `#0033FF` que pedimos a ChatGPT, o blanco), recorta los bordes, la limita a 1400 px
-  y la guarda en WebP. Una foto de 5 MB queda en unos cientos de KB. Si la foto tiene un fondo real, avisa.
-- En el editor de producto del panel también están los prompts ("Foto con ChatGPT").
+  fondo si es un color liso (azul `#0033FF` o blanco), recorta los bordes, la limita a 1400 px y la guarda en WebP.
+  Si la foto tiene un fondo real, avisa.
+- **Los prompts de ChatGPT no están en la web:** el equipo los prepara fuera (`npm run prompts`, carpeta
+  `materiales/negocios/<slug>/`) junto con el menú y las fotos de cada negocio nuevo.
 
 ### Rutas de la tienda
 

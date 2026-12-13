@@ -8,7 +8,7 @@ import { countImages, type ImageCounts } from "@/lib/images/status";
 import { readDemoMenu } from "@/lib/menu/repo";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
-/** Estado de las fotos de cada negocio: con foto · prompt listo · pendiente. */
+/** Estado de las fotos de cada negocio: con foto · sin foto. */
 export function ImagesOverview({ businesses, counts: initial }: { businesses: AdminBusiness[]; counts: Record<string, ImageCounts> }) {
   const [counts, setCounts] = useState(initial);
   // demo: el menú editado vive en este navegador
@@ -23,21 +23,20 @@ export function ImagesOverview({ businesses, counts: initial }: { businesses: Ad
   }, [businesses, initial]);
 
   const all = Object.values(counts).reduce(
-    (s, c) => ({ total: s.total + c.total, withPhoto: s.withPhoto + c.withPhoto, promptReady: s.promptReady + c.promptReady, pending: s.pending + c.pending }),
-    { total: 0, withPhoto: 0, promptReady: 0, pending: 0 },
+    (s, c) => ({ total: s.total + c.total, withPhoto: s.withPhoto + c.withPhoto, pending: s.pending + c.pending }),
+    { total: 0, withPhoto: 0, pending: 0 },
   );
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-x-6 gap-y-2 rounded-[var(--radius-card)] bg-ink-2 p-4 text-sm">
         <Stat value={all.withPhoto} label="con foto" dot="bg-success" />
-        <Stat value={all.promptReady} label="prompt listo" dot="bg-warning" />
-        <Stat value={all.pending} label="pendientes" dot="bg-cream/25" />
+        <Stat value={all.pending} label="sin foto" dot="bg-cream/25" />
         <span className="ml-auto text-muted">{all.total} productos</span>
       </div>
       <div className="grid gap-3 md:grid-cols-2">
         {businesses.map((b) => {
-          const c = counts[b.id] ?? { total: 0, withPhoto: 0, promptReady: 0, pending: 0 };
+          const c = counts[b.id] ?? { total: 0, withPhoto: 0, pending: 0 };
           return (
             <Link key={b.id} href={`/admin/imagenes/${b.slug}`} className="pressable flex items-center gap-4 rounded-[var(--radius-card)] bg-ink-2 p-4 hover:bg-cream/5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-black" style={{ backgroundColor: b.theme.primary, color: readableOn(b.theme.primary) }}>
@@ -50,7 +49,7 @@ export function ImagesOverview({ businesses, counts: initial }: { businesses: Ad
                 </span>
                 <Progress c={c} />
                 <span className="block text-xs text-muted">
-                  {c.total ? `${c.withPhoto} de ${c.total} con foto${c.promptReady ? ` · ${c.promptReady} con prompt listo` : ""}` : "Sin productos: pega el menú"}
+                  {c.total ? `${c.withPhoto} de ${c.total} con foto` : "Sin productos: pega el menú"}
                 </span>
               </span>
               <ChevronRight className="h-5 w-5 shrink-0 text-muted" />
@@ -75,9 +74,8 @@ function Progress({ c }: { c: ImageCounts }) {
   if (!c.total) return <span className="block h-2 rounded-full bg-cream/10" />;
   const seg = (n: number) => `${(n / c.total) * 100}%`;
   return (
-    <span className="flex h-2 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={`${c.withPhoto} con foto, ${c.promptReady} con prompt, ${c.pending} pendientes`}>
+    <span className="flex h-2 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={`${c.withPhoto} con foto, ${c.pending} sin foto`}>
       {c.withPhoto > 0 && <span className="bg-success" style={{ width: seg(c.withPhoto) }} />}
-      {c.promptReady > 0 && <span className="bg-warning" style={{ width: seg(c.promptReady) }} />}
       {c.pending > 0 && <span className="bg-cream/20" style={{ width: seg(c.pending) }} />}
     </span>
   );

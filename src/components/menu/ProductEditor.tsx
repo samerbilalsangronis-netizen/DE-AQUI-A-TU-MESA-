@@ -2,11 +2,9 @@
 import { Loader2, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ImagePicker } from "@/components/images/ImagePicker";
-import { PromptTools } from "@/components/images/PromptTools";
 import { Sheet } from "@/components/ui/Sheet";
 import { productEmoji } from "@/config/productVisuals";
 import { parseDbError } from "@/lib/errors";
-import type { LightingMood } from "@/lib/imagePrompt";
 import type { MenuCategory, MenuProduct, OptionDraft, ProductDraft } from "@/lib/menu/repo";
 import { cn } from "@/lib/utils";
 
@@ -66,9 +64,6 @@ export function ProductEditor({
   onSave,
   onDelete,
   onUpload,
-  onPromptCopied,
-  businessName,
-  mood,
 }: {
   open: boolean;
   product: MenuProduct | null;
@@ -78,9 +73,6 @@ export function ProductEditor({
   onSave: (d: ProductDraft) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onUpload: (f: File) => Promise<string>;
-  onPromptCopied?: (id: string, prompt: string) => void;
-  businessName: string;
-  mood?: LightingMood;
 }) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -212,14 +204,6 @@ export function ProductEditor({
       <div className="space-y-5 pb-4">
         {/* foto */}
         <ImagePicker image={image} color={color} emoji={productEmoji(type)} onUpload={onUpload} onChange={setImage} />
-        {name.trim() && (
-          <PromptTools
-            product={{ name, description, product_type: type || null, bg_color: color, floating_elements: product?.floating_elements, is_featured: featured }}
-            businessName={businessName}
-            mood={mood}
-            onPromptCopied={product && onPromptCopied ? (t) => onPromptCopied(product.id, t) : undefined}
-          />
-        )}
 
         <Field label="Nombre">
           <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Ej. Perro Fatness" />

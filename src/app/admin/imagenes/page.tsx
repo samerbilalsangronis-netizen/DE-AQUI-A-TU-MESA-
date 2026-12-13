@@ -4,11 +4,10 @@ import { getBusinessWithMenu } from "@/lib/data/catalog";
 import { countImages, type ImageCounts } from "@/lib/images/status";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
-import type { ImageStatus } from "@/types/domain";
 
 export const metadata = { title: "Fotos" };
 
-type Row = { business_id: string; image_status: ImageStatus; image_cutout_url: string | null };
+type Row = { business_id: string; image_cutout_url: string | null };
 
 export default async function AdminImagesPage() {
   await getAdminContext("/admin/imagenes");
@@ -16,7 +15,7 @@ export default async function AdminImagesPage() {
   let rows: Row[] = [];
   if (isSupabaseConfigured) {
     const sb = await getSupabaseServerClient();
-    const { data, error } = await sb.from("products").select("business_id, image_status, image_cutout_url").limit(10000);
+    const { data, error } = await sb.from("products").select("business_id, image_cutout_url").limit(10000);
     if (error) throw error;
     rows = (data ?? []) as Row[];
   } else {
@@ -29,7 +28,7 @@ export default async function AdminImagesPage() {
     <div className="space-y-5">
       <div>
         <h1 className="display text-4xl md:text-5xl">Fotos y menús</h1>
-        <p className="mt-1 text-sm text-muted">Prompts para ChatGPT, subida de fotos (el fondo liso se quita solo) y carga del menú en texto.</p>
+        <p className="mt-1 text-sm text-muted">Sube las fotos de cada producto (el fondo liso se quita solo) o carga un menú pegándolo como texto.</p>
       </div>
       <ImagesOverview businesses={dir.businesses} counts={counts} />
     </div>

@@ -20,7 +20,7 @@ export default async function AdminBusinessImagesPage({ params }: { params: Prom
         <ArrowLeft className="h-4 w-4" /> Todos los negocios
       </Link>
       <BusinessImages
-        business={{ id: business.id, slug: business.slug, name: business.name, mood: business.theme.hero_effect }}
+        business={{ id: business.id, slug: business.slug, name: business.name }}
         initial={full?.categories ?? []}
       />
     </div>

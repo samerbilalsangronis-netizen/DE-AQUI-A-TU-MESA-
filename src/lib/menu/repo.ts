@@ -29,8 +29,6 @@ export interface MenuRepo {
   uploadImage(file: File): Promise<string>;
   /** Solo la foto (sin tocar extras ni precios). `null` la quita. */
   setImage(id: string, url: string | null): Promise<void>;
-  /** Guarda el prompt copiado y marca "prompt listo" si aún no tiene foto. */
-  setImagePrompt(id: string, prompt: string): Promise<void>;
 }
 
 const num = <T extends object>(o: T, keys: (keyof T)[]) => {
@@ -162,10 +160,6 @@ function supabaseRepo(businessId: string): MenuRepo {
     async setImage(id, url) {
       ok(await sb.from("products").update({ image_cutout_url: url, image_url: url, image_status: url ? "uploaded" : "pending" }).eq("id", id));
     },
-    async setImagePrompt(id, prompt) {
-      ok(await sb.from("products").update({ image_prompt: prompt }).eq("id", id));
-      ok(await sb.from("products").update({ image_status: "prompt_ready" }).eq("id", id).eq("image_status", "pending"));
-    },
   };
   return repo;
 }
@@ -289,14 +283,6 @@ function demoRepo(businessId: string, initial: MenuCategory[]): MenuRepo {
       p.image_cutout_url = url;
       p.image_url = url;
       p.image_status = url ? "uploaded" : "pending";
-      put(cats);
-    },
-    async setImagePrompt(id, prompt) {
-      const cats = get();
-      const p = allProducts(cats).find((x) => x.id === id);
-      if (!p) return;
-      p.image_prompt = prompt;
-      if (p.image_status === "pending") p.image_status = "prompt_ready";
       put(cats);
     },
   };

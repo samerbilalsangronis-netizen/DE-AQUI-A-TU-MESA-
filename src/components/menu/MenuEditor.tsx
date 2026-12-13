@@ -10,15 +10,12 @@ import { formatPrice } from "@/lib/format";
 import { createMenuRepo, type MenuCategory, type MenuProduct } from "@/lib/menu/repo";
 import { normalize } from "@/lib/search/match";
 import { cn } from "@/lib/utils";
-import type { LightingMood } from "@/lib/imagePrompt";
 import { MenuImport } from "./MenuImport";
 import { ProductEditor, Switch } from "./ProductEditor";
 
 /** Gestión del menú: categorías y productos con arrastrar para ordenar, agotado rápido y editor. */
 export function MenuEditor({
   businessId,
-  businessName,
-  mood,
   initial,
   onSaved,
   embedded,
@@ -26,8 +23,6 @@ export function MenuEditor({
   /** Dentro de otra página que ya tiene título */
   embedded?: boolean;
   businessId: string;
-  businessName: string;
-  mood?: LightingMood;
   initial: MenuCategory[];
   /** Para refrescar la tienda (revalida la página pública del negocio) */
   onSaved?: () => Promise<void>;
@@ -173,9 +168,6 @@ export function MenuEditor({
         onSave={(d) => mutate(() => repo.saveProduct(d), d.id ? "Producto guardado" : "Producto creado")}
         onDelete={(id) => mutate(() => repo.deleteProduct(id), "Producto borrado")}
         onUpload={(f) => repo.uploadImage(f)}
-        businessName={businessName}
-        mood={mood}
-        onPromptCopied={(id, t) => repo.setImagePrompt(id, t).then(() => qc.invalidateQueries({ queryKey: key }), () => {})}
       />
 
       <AnimatePresence>

@@ -8,5 +8,5 @@ export const metadata = { title: "Menú" };
 export default async function MenuPage() {
   const { business } = await getPanelContext("/panel/menu", ["business_owner"]);
   const full = await getBusinessWithMenu(business.slug);
-  return <MenuEditor businessId={business.id} businessName={business.name} mood={business.theme.hero_effect} initial={full?.categories ?? []} onSaved={revalidateStore} />;
+  return <MenuEditor businessId={business.id} initial={full?.categories ?? []} onSaved={revalidateStore} />;
 }

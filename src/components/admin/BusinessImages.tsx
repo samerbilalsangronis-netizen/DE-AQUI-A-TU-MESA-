@@ -4,13 +4,10 @@ import { ExternalLink, Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { revalidateBusinessStore } from "@/app/admin/actions";
 import { ImagePicker } from "@/components/images/ImagePicker";
-import { CopyButton, mainPrompt } from "@/components/images/PromptTools";
 import { MenuEditor } from "@/components/menu/MenuEditor";
 import { MenuImport } from "@/components/menu/MenuImport";
 import { Pills } from "@/components/reports/Kpi";
-import { ingredient } from "@/config/ingredients";
 import { productEmoji } from "@/config/productVisuals";
-import { ingredientImagePrompt, masterPrompt, type LightingMood } from "@/lib/imagePrompt";
 import { countImages, photoState, STATE_LABEL, type PhotoState } from "@/lib/images/status";
 import { createMenuRepo, type MenuCategory, type MenuProduct } from "@/lib/menu/repo";
 import { formatPrice } from "@/lib/format";
@@ -23,7 +20,7 @@ export function BusinessImages({
   business,
   initial,
 }: {
-  business: { id: string; slug: string; name: string; mood?: LightingMood };
+  business: { id: string; slug: string; name: string };
   initial: MenuCategory[];
 }) {
   const [tab, setTab] = useState<"fotos" | "menu">("fotos");
@@ -61,7 +58,7 @@ export function BusinessImages({
         <div className="mr-auto">
           <h1 className="display text-4xl md:text-5xl">{business.name}</h1>
           <p className="mt-1 text-sm text-muted">
-            {counts.withPhoto} de {counts.total} con foto · {counts.promptReady} con prompt listo
+            {counts.withPhoto} de {counts.total} con foto
             {isFetching && <Loader2 className="ml-2 inline h-3.5 w-3.5 animate-spin" />}
           </p>
         </div>
@@ -80,28 +77,22 @@ export function BusinessImages({
       />
 
       {tab === "menu" ? (
-        <MenuEditor businessId={business.id} businessName={business.name} mood={business.mood} initial={initial} onSaved={refresh} embedded />
+        <MenuEditor businessId={business.id} initial={initial} onSaved={refresh} embedded />
       ) : (
         <>
-          <div className="space-y-3 rounded-[var(--radius-card)] bg-ink-2 p-4">
-            <p className="font-extrabold">Cómo hacer las fotos</p>
-            <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
-              <li>Abre un chat nuevo en ChatGPT solo para {business.name} y pega el mensaje inicial (una sola vez).</li>
-              <li>En cada producto toca “Prompt”, pégalo en el mismo chat y, si tienes la foto real del menú, adjúntala.</li>
-              <li>Descarga la imagen y súbela tocando el cuadro del producto: el fondo azul o blanco se quita solo y se comprime.</li>
-            </ol>
-            <div className="flex flex-wrap gap-2">
-              <CopyButton text={masterPrompt(business.name, business.mood)} label="Copiar mensaje inicial" primary />
-              <MenuImport repo={repo} onDone={(msg) => run(async () => {}, msg)} />
-            </div>
+          <div className="flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] bg-ink-2 p-4">
+            <p className="mr-auto max-w-xl text-sm text-muted">
+              Toca el cuadro de un producto para subir su foto. Si viene sin fondo o con fondo liso (azul o blanco), el fondo se quita solo y se
+              comprime.
+            </p>
+            <MenuImport repo={repo} onDone={(msg) => run(async () => {}, msg)} />
           </div>
 
           <div className="flex flex-wrap gap-2">
             {(
               [
                 ["all", `Todos (${counts.total})`],
-                ["pending", `Pendientes (${counts.pending})`],
-                ["prompt", `Prompt listo (${counts.promptReady})`],
+                ["pending", `Sin foto (${counts.pending})`],
                 ["photo", `Con foto (${counts.withPhoto})`],
               ] as [Filter, string][]
             ).map(([v, l]) => (
@@ -130,7 +121,6 @@ export function BusinessImages({
                   category={p.category}
                   onUpload={(f) => repo.uploadImage(f)}
                   onImage={(url) => run(() => repo.setImage(p.id, url), url ? `Foto de ${p.name} guardada` : "Foto quitada")}
-                  onPrompt={(t) => run(() => repo.setImagePrompt(p.id, t)).catch(() => {})}
                 />
               ))}
             </div>
@@ -158,16 +148,13 @@ function ProductPhotoCard({
   category,
   onUpload,
   onImage,
-  onPrompt,
 }: {
   product: MenuProduct;
   category: string;
   onUpload: (f: File) => Promise<string>;
   onImage: (url: string | null) => Promise<void>;
-  onPrompt: (t: string) => void;
 }) {
   const state = photoState(p);
-  const prompt = mainPrompt(p);
   return (
     <div className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-ink-2 p-3">
       <ImagePicker image={p.image_cutout_url} color={p.bg_color} emoji={productEmoji(p.product_type)} onUpload={onUpload} onChange={onImage} compact />
@@ -179,17 +166,11 @@ function ProductPhotoCard({
         <span
           className={cn(
             "mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-bold",
-            state === "photo" ? "bg-success/15 text-success" : state === "prompt" ? "bg-warning/15 text-warning" : "bg-cream/10 text-muted",
+            state === "photo" ? "bg-success/15 text-success" : "bg-cream/10 text-muted",
           )}
         >
           {STATE_LABEL[state]}
         </span>
-      </div>
-      <div className="mt-auto flex flex-wrap gap-1.5">
-        <CopyButton text={prompt} label="Prompt" onCopied={() => onPrompt(prompt)} className="h-9 text-xs" />
-        {p.floating_elements.map((f) => (
-          <CopyButton key={f.key} text={ingredientImagePrompt(f.key)} label={ingredient(f.key).emoji} className="h-9 px-2.5 text-xs" />
-        ))}
       </div>
     </div>
   );

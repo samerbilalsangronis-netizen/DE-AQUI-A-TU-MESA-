@@ -116,7 +116,7 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 
 98. **Quitar el fondo por color en el navegador, sin IA.** Las fotos salen de ChatGPT con fondo transparente o azul `#0033FF` (casi ningún alimento es azul), así que basta un "chroma key" tomando el color de las esquinas, con limpieza del tinte en los bordes. No se usa `@imgly/background-removal` en la web: descarga un modelo de ~40 MB (pesado para un teléfono de gama media) y su licencia es AGPL. Para fotos con fondo real, el equipo usa `scripts/cutout-menu-photos.mjs` en su computadora.
 99. **Compresión al subir** (WebP, máx. 1400 px, recorte de bordes vacíos): resuelve el "pierden calidad las fotos" sin un servidor de imágenes. `next/image` además sirve el tamaño justo a cada pantalla. Safari viejo sin WebP: PNG o JPG.
-100. **"Prompt listo" se marca al copiar el prompt** (`image_prompt` guarda el texto copiado). Solo pasa de *pendiente* a *prompt listo*; nunca baja una foto ya subida.
+100. **Los prompts de ChatGPT se quitaron de la web** (decisión del dueño de la plataforma): las fotos las prepara el equipo fuera de la app con `npm run prompts` y se cargan por SQL o desde `/admin/imagenes`. La web solo sube, recorta y comprime. El estado de cada producto queda en *con foto* / *sin foto*.
 101. **Menú desde texto con reglas simples y vista previa** en lugar de un analizador "inteligente": precio al final de la línea, títulos sin precio como categorías, líneas sueltas como descripción. Lo que ya existe con el mismo nombre no se duplica, así se puede pegar el menú varias veces.
 102. **El admin edita el menú de cualquier negocio con su sesión** (RLS `is_admin()` ya lo permitía en `products` y en `storage` `media`). No hizo falta migración.
 
