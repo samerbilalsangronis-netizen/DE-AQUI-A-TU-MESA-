@@ -1,4 +1,6 @@
--- PASO 2 · Negocios, zonas y menús. Se puede ejecutar varias veces (actualiza, no duplica).
+-- PASO 2 · Negocios, zonas y menús de TODOS los negocios. SOLO para la primera carga.
+-- ⚠ Si lo repites, PISA lo que los dueños cambiaron en su panel (precios, horarios, pagos…).
+-- Para agregar o actualizar UN negocio usa supabase/sql-web/negocios/<negocio>.sql (npm run sql:negocio -- <slug>).
 -- =============================================================================
 -- GENERADO por scripts/generate-seed.ts — NO EDITAR A MANO.
 -- Fuente: src/config/businesses.seed.ts  →  npm run db:seed:sql

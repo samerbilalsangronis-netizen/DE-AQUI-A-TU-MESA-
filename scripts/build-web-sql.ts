@@ -43,7 +43,7 @@ writeFileSync(
 // 2 — datos (es el seed, se puede repetir)
 writeFileSync(
   `${OUT}/2-datos-negocios.sql`,
-  `-- PASO 2 · Negocios, zonas y menús. Se puede ejecutar varias veces (actualiza, no duplica).\n` +
+  `-- PASO 2 · Negocios, zonas y menús de TODOS los negocios. SOLO para la primera carga.\n-- ⚠ Si lo repites, PISA lo que los dueños cambiaron en su panel (precios, horarios, pagos…).\n-- Para agregar o actualizar UN negocio usa supabase/sql-web/negocios/<negocio>.sql (npm run sql:negocio -- <slug>).\n` +
     readFileSync("supabase/seed.sql", "utf8"),
 );
 

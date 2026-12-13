@@ -19,7 +19,8 @@
     "icons:pwa": "tsx scripts/generate-pwa-icons.ts",
     "test:push": "tsx scripts/tests/send-push.test.ts",
     "push:bundle": "node scripts/bundle-push-function.mjs",
-    "sql:web": "tsx scripts/build-web-sql.ts"
+    "sql:web": "tsx scripts/build-web-sql.ts",
+    "sql:negocio": "tsx scripts/build-business-sql.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

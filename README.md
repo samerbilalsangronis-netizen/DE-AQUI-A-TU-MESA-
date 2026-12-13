@@ -95,7 +95,7 @@ como antes. Para ver la carrera de dos repartidores usa la vista previa (cada pe
 - **Sin Supabase/VAPID (demo):** los avisos se muestran mientras la app está abierta o en otra pestaña.
 
 **Sin CLI (todo desde supabase.com):** los SQL para pegar en el SQL Editor están en `supabase/sql-web/`
-(0 revisar · 1 esquema · 2 datos · 3 roles de usuarios · 4 activar avisos · 5 permisos de tablas; se regeneran con `npm run sql:web`),
+(0 revisar · 1 esquema · 2 datos, solo la primera vez · 3 roles de usuarios · 4 activar avisos · 5 permisos de tablas; se regeneran con `npm run sql:web`),
 la función en un archivo en `supabase/functions/send-push-web.ts` (`npm run push:bundle`) y las claves se pueden
 generar en el navegador con `tools/claves-avisos.html`.
 
@@ -213,3 +213,16 @@ Detalles y razones: [`DECISIONES.md`](./DECISIONES.md).
 1. Importa el repo en Vercel (framework: Next.js).
 2. Define las variables de `.env.example` en *Project Settings → Environment Variables*.
 3. En Supabase → *Authentication → URL Configuration*, añade el dominio de Vercel a *Site URL* y *Redirect URLs*.
+
+## Agregar un negocio nuevo
+
+1. El material (menú con precios, logo, fotos, nombre y estilo) va a `materiales/negocios/<slug>/`.
+2. Se agrega el negocio a `src/config/businesses.seed.ts`, se generan los prompts de fotos (`npm run prompts`),
+   y con las fotos ya hechas se conectan con `npm run images` (WebP optimizado en `public/products/<slug>/`).
+3. `npm run sql:negocio -- <slug>` → `supabase/sql-web/negocios/<slug>.sql`. Se pega en el SQL Editor:
+   - si el negocio no existe, lo crea con su menú completo;
+   - si ya existe, solo actualiza marca, colores y fotos. No toca precios, horarios, datos de pago
+     ni productos que el dueño haya cambiado o borrado.
+4. Se crea la cuenta del dueño (Authentication + SQL de roles) y él completa **Ajustes** desde su panel.
+
+No vuelvas a ejecutar `2-datos-negocios.sql` cuando ya haya negocios trabajando: pisa sus cambios.
