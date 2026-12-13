@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Home, Receipt, Search, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { SPRING } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -13,10 +14,15 @@ const ITEMS = [
   { href: "/perfil", label: "Perfil", icon: User },
 ] as const;
 
+const noop = () => () => {};
+
 /** Barra de navegación inferior fija (móvil) con indicador animado y efecto glass. */
 export function BottomNav() {
   const pathname = usePathname();
-  const active = ITEMS.find((i) => (i.href === "/" ? pathname === "/" : pathname.startsWith(i.href)))?.href;
+  // La pestaña activa se marca solo en el navegador: cuando Vercel regenera la portada
+  // (ISR) el servidor no siempre ve "/" y el HTML no coincidía (React #418).
+  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  const active = hydrated && ITEMS.find((i) => (i.href === "/" ? pathname === "/" : pathname.startsWith(i.href)))?.href;
   // En el checkout la barra de "Hacer pedido" ocupa su lugar
   if (/\/[^/]+\/pedido\/?$/.test(pathname)) return null;
 
