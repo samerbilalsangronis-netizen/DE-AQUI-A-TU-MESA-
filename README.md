@@ -95,7 +95,7 @@ como antes. Para ver la carrera de dos repartidores usa la vista previa (cada pe
 - **Sin Supabase/VAPID (demo):** los avisos se muestran mientras la app está abierta o en otra pestaña.
 
 **Sin CLI (todo desde supabase.com):** los SQL para pegar en el SQL Editor están en `supabase/sql-web/`
-(0 revisar · 1 esquema · 2 datos · 3 roles de usuarios · 4 activar avisos; se regeneran con `npm run sql:web`),
+(0 revisar · 1 esquema · 2 datos · 3 roles de usuarios · 4 activar avisos · 5 permisos de tablas; se regeneran con `npm run sql:web`),
 la función en un archivo en `supabase/functions/send-push-web.ts` (`npm run push:bundle`) y las claves se pueden
 generar en el navegador con `tools/claves-avisos.html`.
 

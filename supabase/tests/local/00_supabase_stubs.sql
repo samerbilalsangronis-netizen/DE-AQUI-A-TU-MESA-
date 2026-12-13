@@ -29,7 +29,6 @@ grant usage on schema storage to anon, authenticated;
 grant select, insert, update, delete on storage.objects to anon, authenticated;
 grant execute on function storage.foldername(text) to anon, authenticated;
 
--- Supabase da estos permisos por defecto en public
-alter default privileges in schema public grant select, insert, update, delete on tables to anon, authenticated;
-alter default privileges in schema public grant usage, select on sequences to anon, authenticated;
+-- Como en los proyectos nuevos de Supabase: SIN permisos automáticos de tabla.
+-- Los da la migración 20261215000001_api_grants.sql.
 grant usage on schema public to anon, authenticated;

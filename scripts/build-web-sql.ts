@@ -24,7 +24,8 @@ select paso, hecho from (values
   (7, '20261214 avisos push',                to_regclass('public.push_outbox') is not null),
   (8, 'datos de los negocios (seed)',        case when to_regclass('public.businesses') is not null
                                                then (xpath('/row/c/text()', query_to_xml('select count(*) as c from public.businesses', false, true, '')))[1]::text::int > 0
-                                               else false end)
+                                               else false end),
+  (9, '20261215 permisos de tablas (API)',   has_table_privilege('anon', 'public.businesses', 'select'))
 ) as t(n, paso, hecho) order by n;
 `,
 );
@@ -128,4 +129,16 @@ union all select 'secreto función', exists (select 1 from vault.secrets where n
 union all select 'cron cada minuto', exists (select 1 from cron.job where jobname = 'dam-push-tick');
 `,
 );
-console.log(`✔ ${OUT}/ (0 a 4)`);
+// 5 — permisos de tablas (proyectos creados ya con el esquema de antes de esta migración)
+writeFileSync(
+  `${OUT}/5-permisos-tablas.sql`,
+  `-- PASO 5 · Permisos de tablas para la API. Arregla "permission denied for table businesses".
+-- Se puede ejecutar varias veces. (Si usas 1-esquema-completo.sql en una base nueva ya viene incluido.)
+` + readFileSync("supabase/migrations/20261215000001_api_grants.sql", "utf8") +
+    `
+-- Debe salir true en las dos
+select has_table_privilege('anon', 'public.businesses', 'select') as catalogo_publico,
+       has_table_privilege('authenticated', 'public.orders', 'select') as pedidos_con_rls;
+`,
+);
+console.log(`✔ ${OUT}/ (0 a 5)`);
