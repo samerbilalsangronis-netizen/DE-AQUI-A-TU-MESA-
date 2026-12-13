@@ -38,6 +38,7 @@ en `/materiales/negocios/<slug>/` y lo cargo yo).
 ✅ Fatness: paquete completo en **`fatness/chatgpt/`** (prompt maestro, versión épica del Perro Fatness, 56 productos y 7 ingredientes nuevos; los demás ingredientes se reutilizan de Épico).
 ✅ Generados para los 7 negocios en `materiales/negocios/<slug>/prompts-imagenes.md`
 (se regeneran con `npm run prompts` cada vez que cambie el menú).
+✅ Desde la Fase 7 también se copian en la web: `/admin/imagenes` (y en el editor de producto del panel).
 
 ## Próximo paso sugerido
 

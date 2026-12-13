@@ -10,15 +10,24 @@ import { formatPrice } from "@/lib/format";
 import { createMenuRepo, type MenuCategory, type MenuProduct } from "@/lib/menu/repo";
 import { normalize } from "@/lib/search/match";
 import { cn } from "@/lib/utils";
+import type { LightingMood } from "@/lib/imagePrompt";
+import { MenuImport } from "./MenuImport";
 import { ProductEditor, Switch } from "./ProductEditor";
 
 /** Gestión del menú: categorías y productos con arrastrar para ordenar, agotado rápido y editor. */
 export function MenuEditor({
   businessId,
+  businessName,
+  mood,
   initial,
   onSaved,
+  embedded,
 }: {
+  /** Dentro de otra página que ya tiene título */
+  embedded?: boolean;
   businessId: string;
+  businessName: string;
+  mood?: LightingMood;
   initial: MenuCategory[];
   /** Para refrescar la tienda (revalida la página pública del negocio) */
   onSaved?: () => Promise<void>;
@@ -63,7 +72,7 @@ export function MenuEditor({
     <div className="space-y-5 pb-24">
       <div className="flex flex-wrap items-end gap-3">
         <div className="mr-auto">
-          <h1 className="display text-4xl md:text-5xl">Menú</h1>
+          {!embedded && <h1 className="display text-4xl md:text-5xl">Menú</h1>}
           <p className="mt-1 text-sm text-muted">
             {total} productos · {soldOut ? `${soldOut} agotados` : "todo disponible"}
             {isFetching && <Loader2 className="ml-2 inline h-3.5 w-3.5 animate-spin" />}
@@ -78,6 +87,7 @@ export function MenuEditor({
             className="h-12 w-full rounded-full border border-line bg-ink-2 pl-10 pr-4 outline-none focus:border-brand"
           />
         </label>
+        <MenuImport repo={repo} onDone={(msg) => mutate(async () => {}, msg)} />
         <button
           type="button"
           onClick={() => setNewCat("")}
@@ -163,6 +173,9 @@ export function MenuEditor({
         onSave={(d) => mutate(() => repo.saveProduct(d), d.id ? "Producto guardado" : "Producto creado")}
         onDelete={(id) => mutate(() => repo.deleteProduct(id), "Producto borrado")}
         onUpload={(f) => repo.uploadImage(f)}
+        businessName={businessName}
+        mood={mood}
+        onPromptCopied={(id, t) => repo.setImagePrompt(id, t).then(() => qc.invalidateQueries({ queryKey: key }), () => {})}
       />
 
       <AnimatePresence>

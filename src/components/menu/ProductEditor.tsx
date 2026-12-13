@@ -1,10 +1,12 @@
 "use client";
-import { ImagePlus, Loader2, Plus, Trash2, X } from "lucide-react";
+import { Loader2, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ProductArt } from "@/components/hero/ProductArt";
+import { ImagePicker } from "@/components/images/ImagePicker";
+import { PromptTools } from "@/components/images/PromptTools";
 import { Sheet } from "@/components/ui/Sheet";
 import { productEmoji } from "@/config/productVisuals";
 import { parseDbError } from "@/lib/errors";
+import type { LightingMood } from "@/lib/imagePrompt";
 import type { MenuCategory, MenuProduct, OptionDraft, ProductDraft } from "@/lib/menu/repo";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +18,7 @@ interface Group {
   items: { id?: string; name: string; extra_price: string }[];
 }
 
-const COLORS = ["#E4572E", "#F2B705", "#2E9E5B", "#3A7BD5", "#8E44AD", "#D6336C", "#EBC88C", "#1F1A17"];
+export const COLORS = ["#E4572E", "#F2B705", "#2E9E5B", "#3A7BD5", "#8E44AD", "#D6336C", "#EBC88C", "#1F1A17"];
 /** Valores en inglés: los usa el ícono provisional y el prompt de la foto */
 const TYPES: [string, string][] = [
   ["burger", "Hamburguesa"],
@@ -64,6 +66,9 @@ export function ProductEditor({
   onSave,
   onDelete,
   onUpload,
+  onPromptCopied,
+  businessName,
+  mood,
 }: {
   open: boolean;
   product: MenuProduct | null;
@@ -73,6 +78,9 @@ export function ProductEditor({
   onSave: (d: ProductDraft) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onUpload: (f: File) => Promise<string>;
+  onPromptCopied?: (id: string, prompt: string) => void;
+  businessName: string;
+  mood?: LightingMood;
 }) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -84,7 +92,7 @@ export function ProductEditor({
   const [available, setAvailable] = useState(true);
   const [image, setImage] = useState<string | null>(null);
   const [groups, setGroups] = useState<Group[]>([]);
-  const [busy, setBusy] = useState<"save" | "delete" | "upload" | null>(null);
+  const [busy, setBusy] = useState<"save" | "delete" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -150,20 +158,6 @@ export function ProductEditor({
     }
   };
 
-  const upload = async (file?: File) => {
-    if (!file) return;
-    if (file.size > 5 * 1024 * 1024) return setError("La imagen pesa más de 5 MB");
-    setBusy("upload");
-    setError(null);
-    try {
-      setImage(await onUpload(file));
-    } catch (e) {
-      setError(parseDbError(e).message);
-    } finally {
-      setBusy(null);
-    }
-  };
-
   return (
     <Sheet
       open={open}
@@ -217,30 +211,15 @@ export function ProductEditor({
     >
       <div className="space-y-5 pb-4">
         {/* foto */}
-        <div className="flex items-center gap-4">
-          <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-3xl" style={{ backgroundColor: color }}>
-            <div className="absolute inset-2">
-              <ProductArt src={image} emoji={productEmoji(type)} alt="" sizes="112px" />
-            </div>
-            {busy === "upload" && (
-              <div className="absolute inset-0 grid place-items-center bg-black/50">
-                <Loader2 className="h-6 w-6 animate-spin text-white" />
-              </div>
-            )}
-          </div>
-          <div className="space-y-2">
-            <label className="pressable flex h-11 cursor-pointer items-center gap-2 rounded-full bg-cream/5 px-4 text-sm font-bold">
-              <ImagePlus className="h-4 w-4" /> {image ? "Cambiar foto" : "Subir foto"}
-              <input type="file" accept="image/png,image/webp,image/jpeg" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} />
-            </label>
-            {image && (
-              <button type="button" onClick={() => setImage(null)} className="block text-xs font-semibold text-muted hover:text-danger">
-                Quitar foto
-              </button>
-            )}
-            <p className="max-w-[16rem] text-xs text-muted">Mejor PNG sin fondo (el producto recortado). Hasta 5 MB.</p>
-          </div>
-        </div>
+        <ImagePicker image={image} color={color} emoji={productEmoji(type)} onUpload={onUpload} onChange={setImage} />
+        {name.trim() && (
+          <PromptTools
+            product={{ name, description, product_type: type || null, bg_color: color, floating_elements: product?.floating_elements, is_featured: featured }}
+            businessName={businessName}
+            mood={mood}
+            onPromptCopied={product && onPromptCopied ? (t) => onPromptCopied(product.id, t) : undefined}
+          />
+        )}
 
         <Field label="Nombre">
           <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Ej. Perro Fatness" />

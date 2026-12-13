@@ -27,6 +27,10 @@ export interface MenuRepo {
   reorderProducts(ids: string[]): Promise<void>;
   setAvailable(id: string, available: boolean): Promise<void>;
   uploadImage(file: File): Promise<string>;
+  /** Solo la foto (sin tocar extras ni precios). `null` la quita. */
+  setImage(id: string, url: string | null): Promise<void>;
+  /** Guarda el prompt copiado y marca "prompt listo" si aún no tiene foto. */
+  setImagePrompt(id: string, prompt: string): Promise<void>;
 }
 
 const num = <T extends object>(o: T, keys: (keyof T)[]) => {
@@ -155,6 +159,13 @@ function supabaseRepo(businessId: string): MenuRepo {
       if (error) fail("DAM_UPLOAD", "No se pudo subir la imagen. Usa PNG, JPG o WebP de hasta 5 MB.");
       return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
     },
+    async setImage(id, url) {
+      ok(await sb.from("products").update({ image_cutout_url: url, image_url: url, image_status: url ? "uploaded" : "pending" }).eq("id", id));
+    },
+    async setImagePrompt(id, prompt) {
+      ok(await sb.from("products").update({ image_prompt: prompt }).eq("id", id));
+      ok(await sb.from("products").update({ image_status: "prompt_ready" }).eq("id", id).eq("image_status", "pending"));
+    },
   };
   return repo;
 }
@@ -241,6 +252,8 @@ function demoRepo(businessId: string, initial: MenuCategory[]): MenuRepo {
         is_featured: p.is_featured,
         is_available: p.is_available,
         image_cutout_url: p.image_cutout_url,
+        image_url: p.image_cutout_url,
+        image_status: p.image_cutout_url ? "uploaded" : old?.image_status === "uploaded" ? "pending" : (old?.image_status ?? "pending"),
         options: p.options.map((o, i) => ({ ...o, id: o.id ?? crypto.randomUUID(), product_id: id, sort_order: i })),
       } as MenuProduct;
       for (const c of cats) c.products = c.products.filter((x) => x.id !== id);
@@ -268,6 +281,23 @@ function demoRepo(businessId: string, initial: MenuCategory[]): MenuRepo {
     },
     async uploadImage(file) {
       return toDataUrl(file);
+    },
+    async setImage(id, url) {
+      const cats = get();
+      const p = allProducts(cats).find((x) => x.id === id);
+      if (!p) return;
+      p.image_cutout_url = url;
+      p.image_url = url;
+      p.image_status = url ? "uploaded" : "pending";
+      put(cats);
+    },
+    async setImagePrompt(id, prompt) {
+      const cats = get();
+      const p = allProducts(cats).find((x) => x.id === id);
+      if (!p) return;
+      p.image_prompt = prompt;
+      if (p.image_status === "pending") p.image_status = "prompt_ready";
+      put(cats);
     },
   };
 }

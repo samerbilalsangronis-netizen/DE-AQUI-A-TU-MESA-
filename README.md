@@ -15,7 +15,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 4 | Panel del repartidor (disponibilidad, despacho "el primero que acepta", entrega, ganancias) | ✅ |
 | 5 | PWA instalable + Web Push (negocio, repartidores, cliente y admin) | ✅ |
 | 6 | Métricas, reportes y admin | ✅ |
-| 7 | Módulo de imágenes (prompts ChatGPT, quitar fondo) | ⏳ |
+| 7 | Módulo de imágenes (prompts ChatGPT, quitar fondo) | ✅ |
 | 8 | Pulido y rendimiento | ⏳ |
 
 ## Correr en local
@@ -136,6 +136,19 @@ En iPhone los avisos solo llegan con la app **instalada** desde Safari (iOS 16.4
 - Crear cuentas desde la web necesita `SUPABASE_SERVICE_ROLE_KEY` en Vercel (solo se usa en el servidor, después de
   comprobar que quien pide es admin). Sin ella, el resto del admin funciona.
 - **Demo:** `admin@deaquiatumesa.test` / `DeAqui2026!`. En demo el admin se puede ver pero no guarda cambios.
+
+### Fotos y menús (Fase 7)
+
+- **`/admin/imagenes`:** estado de cada negocio (con foto · prompt listo · pendiente). Dentro de cada negocio:
+  - **Fotos:** cuadrícula de productos; "Copiar mensaje inicial" (una vez por chat de ChatGPT), "Prompt" por producto
+    (lo marca como *prompt listo*) y un botón por ingrediente flotante. Se toca el cuadro del producto para subir la foto.
+  - **Menú completo:** el mismo editor del dueño, para cargar o corregir el menú de cualquier negocio.
+  - **Pegar menú:** se pega el menú como texto (una línea por producto con su precio al final; títulos en MAYÚSCULAS
+    o con ":" son categorías). Muestra una vista previa y no duplica lo que ya existe.
+- **Al subir una foto** (admin o dueño en `/panel/menu`), el navegador: respeta la transparencia si la trae, quita el
+  fondo si es un color liso (el azul `#0033FF` que pedimos a ChatGPT, o blanco), recorta los bordes, la limita a 1400 px
+  y la guarda en WebP. Una foto de 5 MB queda en unos cientos de KB. Si la foto tiene un fondo real, avisa.
+- En el editor de producto del panel también están los prompts ("Foto con ChatGPT").
 
 ### Rutas de la tienda
 

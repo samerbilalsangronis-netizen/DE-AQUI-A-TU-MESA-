@@ -347,3 +347,12 @@ export async function saveSettings(input: SettingsInput): Promise<ActionResult> 
     return fail(e);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Imágenes / menú de un negocio: los datos se escriben desde el navegador con la
+// sesión del admin (RLS); aquí solo se refresca la tienda.
+export async function revalidateBusinessStore(slug: string): Promise<void> {
+  await getAdminContext("/admin/imagenes");
+  if (!/^[a-z0-9-]+$/.test(slug)) return;
+  refreshStore(slug);
+}
