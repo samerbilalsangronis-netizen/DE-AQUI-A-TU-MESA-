@@ -848,7 +848,10 @@ const RAW_BUSINESSES: SeedBusiness[] = [
     theme: {
       primary: "#E11D24", secondary: "#FFE5DD", accent: "#FFD400", background: "#0E0B0B", text: "#FFF4EC",
       hero_product: "Guerrera",
+      wordmark: "/businesses/guerreros/logo-claro.webp",
+      wordmark_on_light: "/businesses/guerreros/logo-oscuro.webp",
     },
+    logo: "/businesses/guerreros/icono.webp",
     phone: "+58 414-000-0008", // PLACEHOLDER
     whatsapp: "584140000008", // PLACEHOLDER
     address: "La Grita, Táchira", // PLACEHOLDER
@@ -858,7 +861,7 @@ const RAW_BUSINESSES: SeedBusiness[] = [
     minOrder: 0,
     paymentInfo: demoPayment("Guerreros", "0414-0000008"), // PLACEHOLDER
     acceptedPaymentMethods: ALL_METHODS,
-    placeholderFields: ["Entradas (Nachos, Tequeños, Tostones con queso frito) y Adicionales sin precio en el menú", "teléfono", "dirección", "horario", "datos de pago", "logo", "frase de marca"],
+    placeholderFields: ["Entradas (Nachos, Tequeños, Tostones con queso frito) y Adicionales sin precio en el menú", "teléfono", "dirección", "horario", "datos de pago", "frase de marca"],
     categories: [
       {
         name: "Hamburguesas",

@@ -105,6 +105,12 @@ export function showcaseSlides(businesses: BusinessWithMenu[], minFee?: number):
         price: p.price,
         ...surface(b, p),
         logo: wordmarkFor(b, surface(b, p).bg),
+        thumb: {
+          src: b.logo_url,
+          letter: b.name.replace(/^(la|el|los|las)\s+/i, "").charAt(0).toUpperCase(),
+          color: readableOn(b.theme.background) === "#0F0D0B" ? b.theme.primary : b.theme.text,
+          bg: b.theme.background,
+        },
         watermark: b.name,
         emoji: productEmoji(p.product_type),
         imageUrl: p.image_cutout_url,

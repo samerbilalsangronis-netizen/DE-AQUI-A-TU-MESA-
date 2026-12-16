@@ -36,15 +36,15 @@ for (const z of demoZones()) {
 for (const b of demoBusinesses()) {
   lines.push("", `-- ${b.name}`);
   lines.push(
-    `insert into public.businesses (id, slug, name, tagline, brand_phrase, brand_highlight, category, description, theme, phone, whatsapp, address, is_open, opening_hours, avg_prep_minutes, min_order, payment_info, accepted_payment_methods, sort_order) values (` +
+    `insert into public.businesses (id, slug, name, tagline, brand_phrase, brand_highlight, category, description, theme, logo_url, phone, whatsapp, address, is_open, opening_hours, avg_prep_minutes, min_order, payment_info, accepted_payment_methods, sort_order) values (` +
       [
         q(b.id), q(b.slug), q(b.name), q(b.tagline), q(b.brand_phrase), q(b.brand_highlight), q(b.category),
-        q(b.description), j(b.theme), q(b.phone), q(b.whatsapp), q(b.address), q(b.is_open),
+        q(b.description), j(b.theme), q(b.logo_url), q(b.phone), q(b.whatsapp), q(b.address), q(b.is_open),
         j(b.opening_hours), b.avg_prep_minutes, b.min_order, j(b.payment_info),
         `array[${b.accepted_payment_methods.map(q).join(", ")}]::public.payment_method[]`, b.sort_order,
       ].join(", ") +
       ")",
-    `  on conflict (id) do update set name = excluded.name, tagline = excluded.tagline, brand_phrase = excluded.brand_phrase, brand_highlight = excluded.brand_highlight, category = excluded.category, description = excluded.description, theme = excluded.theme, phone = excluded.phone, whatsapp = excluded.whatsapp, address = excluded.address, opening_hours = excluded.opening_hours, avg_prep_minutes = excluded.avg_prep_minutes, min_order = excluded.min_order, payment_info = excluded.payment_info, sort_order = excluded.sort_order;`,
+    `  on conflict (id) do update set name = excluded.name, tagline = excluded.tagline, brand_phrase = excluded.brand_phrase, brand_highlight = excluded.brand_highlight, category = excluded.category, description = excluded.description, theme = excluded.theme, logo_url = coalesce(businesses.logo_url, excluded.logo_url), phone = excluded.phone, whatsapp = excluded.whatsapp, address = excluded.address, opening_hours = excluded.opening_hours, avg_prep_minutes = excluded.avg_prep_minutes, min_order = excluded.min_order, payment_info = excluded.payment_info, sort_order = excluded.sort_order;`,
   );
   for (const c of b.categories) {
     lines.push(

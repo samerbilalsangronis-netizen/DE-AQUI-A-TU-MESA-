@@ -31,10 +31,10 @@ const create: string[] = [];
 const visual: string[] = [];
 
 create.push(
-  `insert into public.businesses (id, slug, name, tagline, brand_phrase, brand_highlight, category, description, theme, phone, whatsapp, address, is_open, opening_hours, avg_prep_minutes, min_order, payment_info, accepted_payment_methods, sort_order) values (` +
+  `insert into public.businesses (id, slug, name, tagline, brand_phrase, brand_highlight, category, description, theme, logo_url, phone, whatsapp, address, is_open, opening_hours, avg_prep_minutes, min_order, payment_info, accepted_payment_methods, sort_order) values (` +
     [
       q(b.id), q(b.slug), q(b.name), q(b.tagline), q(b.brand_phrase), q(b.brand_highlight), q(b.category),
-      q(b.description), j(b.theme), q(b.phone), q(b.whatsapp), q(b.address), q(b.is_open),
+      q(b.description), j(b.theme), q(b.logo_url), q(b.phone), q(b.whatsapp), q(b.address), q(b.is_open),
       j(b.opening_hours), b.avg_prep_minutes, b.min_order, j(b.payment_info),
       `array[${b.accepted_payment_methods.map(q).join(", ")}]::public.payment_method[]`, b.sort_order,
     ].join(", ") +
@@ -42,7 +42,7 @@ create.push(
 );
 visual.push(
   `update public.businesses set tagline = ${q(b.tagline)}, brand_phrase = ${q(b.brand_phrase)}, brand_highlight = ${q(b.brand_highlight)}, ` +
-    `category = ${q(b.category)}, description = ${q(b.description)}, theme = ${j(b.theme)} where id = ${q(b.id)};`,
+    `category = ${q(b.category)}, description = ${q(b.description)}, theme = ${j(b.theme)}, logo_url = coalesce(logo_url, ${q(b.logo_url)}) where id = ${q(b.id)};`,
 );
 
 let products = 0;

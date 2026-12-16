@@ -69,6 +69,8 @@ export interface HeroSlide {
   glow?: string;
   /** Logo del negocio sobre el título (hero del inicio) */
   logo?: string | null;
+  /** Miniatura del carrusel: logo del negocio (o su inicial) en vez del producto. */
+  thumb?: { src: string | null; letter: string; color: string; bg: string };
 }
 
 export type HeroFactIcon = "clock" | "delivery" | "star";
@@ -493,9 +495,25 @@ export function ProductHero({
                     />
                   </svg>
                 )}
-                <span className="relative h-8 w-8 md:h-9 md:w-9">
-                  <ProductArt src={s.imageUrl} emoji={s.emoji} alt="" sizes="40px" />
-                </span>
+                {s.thumb ? (
+                  <span
+                    className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full md:h-12 md:w-12"
+                    style={{ backgroundColor: s.thumb.bg }}
+                  >
+                    {s.thumb.src ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={s.thumb.src} alt="" className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="font-display text-lg font-extrabold md:text-xl" style={{ color: s.thumb.color }}>
+                        {s.thumb.letter}
+                      </span>
+                    )}
+                  </span>
+                ) : (
+                  <span className="relative h-8 w-8 md:h-9 md:w-9">
+                    <ProductArt src={s.imageUrl} emoji={s.emoji} alt="" sizes="40px" />
+                  </span>
+                )}
               </button>
             ))}
           </div>
