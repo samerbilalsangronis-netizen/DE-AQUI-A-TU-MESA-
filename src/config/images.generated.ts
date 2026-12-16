@@ -87,7 +87,39 @@ export const PRODUCT_IMAGES: Record<string, string> = {
   "fatness/limonada-de-coco": "/products/fatness/limonada-de-coco.webp",
   "fatness/toddy": "/products/fatness/toddy.webp",
   "fatness/cerveza": "/products/fatness/cerveza.webp",
-  "fatness/brownie-con-helado": "/products/fatness/brownie-con-helado.webp"
+  "fatness/brownie-con-helado": "/products/fatness/brownie-con-helado.webp",
+  "guerreros/clasica": "/products/guerreros/clasica.webp",
+  "guerreros/burger-broaster": "/products/guerreros/burger-broaster.webp",
+  "guerreros/burger-tin": "/products/guerreros/burger-tin.webp",
+  "guerreros/cheese-burger": "/products/guerreros/cheese-burger.webp",
+  "guerreros/mixta": "/products/guerreros/mixta.webp",
+  "guerreros/doble-carne": "/products/guerreros/doble-carne.webp",
+  "guerreros/guerrera": "/products/guerreros/guerrera.webp",
+  "guerreros/ranchera": "/products/guerreros/ranchera.webp",
+  "guerreros/mexicana-ranch": "/products/guerreros/mexicana-ranch.webp",
+  "guerreros/pollo-entero": "/products/guerreros/pollo-entero.webp",
+  "guerreros/medio-pollo": "/products/guerreros/medio-pollo.webp",
+  "guerreros/cuarto-de-pollo": "/products/guerreros/cuarto-de-pollo.webp",
+  "guerreros/pizza-ideal": "/products/guerreros/pizza-ideal.webp",
+  "guerreros/pizza-pepperoni-2-0": "/products/guerreros/pizza-pepperoni-2-0.webp",
+  "guerreros/pizza-primavera": "/products/guerreros/pizza-primavera.webp",
+  "guerreros/pizza-formaggi": "/products/guerreros/pizza-formaggi.webp",
+  "guerreros/pizza-parrillera": "/products/guerreros/pizza-parrillera.webp",
+  "guerreros/picada-guerrera": "/products/guerreros/picada-guerrera.webp",
+  "guerreros/club-house": "/products/guerreros/club-house.webp",
+  "guerreros/club-house-mixto": "/products/guerreros/club-house-mixto.webp",
+  "guerreros/guerrero-snacks": "/products/guerreros/guerrero-snacks.webp",
+  "guerreros/choripapa": "/products/guerreros/choripapa.webp",
+  "guerreros/sopa-guerrera": "/products/guerreros/sopa-guerrera.webp",
+  "guerreros/ensalada-cesar": "/products/guerreros/ensalada-cesar.webp",
+  "guerreros/empanada-3-quesos": "/products/guerreros/empanada-3-quesos.webp",
+  "guerreros/empanada-broaster": "/products/guerreros/empanada-broaster.webp",
+  "guerreros/empanada-rustica": "/products/guerreros/empanada-rustica.webp",
+  "guerreros/empanada-napolitana": "/products/guerreros/empanada-napolitana.webp",
+  "guerreros/panini-guerrero": "/products/guerreros/panini-guerrero.webp",
+  "guerreros/pisca-andina": "/products/guerreros/pisca-andina.webp",
+  "guerreros/fit-o-fat": "/products/guerreros/fit-o-fat.webp",
+  "guerreros/super-cajita-guerrera": "/products/guerreros/super-cajita-guerrera.webp"
 };
 
 /** clave de ingrediente → URL del recorte */
@@ -128,5 +160,10 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "mango": "/products/ingredientes/mango.webp",
   "orange": "/products/ingredientes/orange.webp",
   "pickle": "/products/ingredientes/pickle.webp",
-  "pepper": "/products/ingredientes/pepper.webp"
+  "pepper": "/products/ingredientes/pepper.webp",
+  "avocado": "/products/ingredientes/avocado.webp",
+  "cilantro": "/products/ingredientes/cilantro.webp",
+  "bread": "/products/ingredientes/bread.webp",
+  "pepperoni": "/products/ingredientes/pepperoni.webp",
+  "cassava": "/products/ingredientes/cassava.webp"
 };
