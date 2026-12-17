@@ -334,6 +334,19 @@ Detalles y razones: [`DECISIONES.md`](./DECISIONES.md).
 2. Define las variables de `.env.example` en *Project Settings → Environment Variables*.
 3. En Supabase → *Authentication → URL Configuration*, añade el dominio de Vercel a *Site URL* y *Redirect URLs*.
 
+## Cuando haya dominio propio
+
+Se **agrega** el dominio nuevo (no se borra el de Vercel hasta que todo funcione):
+
+1. **Vercel → Settings → Domains:** agrega el dominio y configura el DNS que indica. Deja el `*.vercel.app` redirigiendo al dominio nuevo.
+2. **Vercel → Environment Variables:** `NEXT_PUBLIC_SITE_URL` = `https://tudominio.com` → Redeploy.
+3. **Supabase → Authentication → URL Configuration:** *Site URL* = el dominio nuevo (los enlaces de los correos lo usan)
+   y en *Redirect URLs* agrega `https://tudominio.com/**`.
+4. **Cloudflare → Turnstile → el widget → Hostnames:** agrega el dominio nuevo. Las claves no cambian.
+5. **Correos (opcional):** cambiar el SMTP de Gmail a Resend con `no-responder@tudominio.com` (SPF, DKIM y DMARC en el DNS).
+6. **Avisos:** quien instaló la app o activó avisos en la dirección vieja debe abrir la nueva y volver a activarlos
+   (el navegador los guarda por dirección). Los pedidos y datos de la cuenta no se pierden: están en la cuenta.
+
 ## Agregar un negocio nuevo
 
 1. El material (menú con precios, logo, fotos, nombre y estilo) va a `materiales/negocios/<slug>/`.
