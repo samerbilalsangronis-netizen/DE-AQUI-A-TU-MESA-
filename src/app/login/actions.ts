@@ -16,6 +16,7 @@ const schema = z.object({
   email: z.string().trim().email("Escribe un correo válido"),
   password: z.string().min(6, "La contraseña tiene al menos 6 caracteres"),
   next: z.string().optional(),
+  captchaToken: z.string().max(4096).optional(),
 });
 
 export interface LoginState {
@@ -61,7 +62,10 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
   const { data, error } = await supabase.auth.signInWithPassword({
     email: parsed.data.email,
     password: parsed.data.password,
+    options: { captchaToken: parsed.data.captchaToken || undefined },
   });
+  if (error && /captcha/i.test(error.message)) return { error: "No pudimos comprobar que no eres un robot. Inténtalo de nuevo." };
+  if (error && error.status === 429) return { error: "Demasiados intentos. Espera unos minutos." };
   if (error || !data.user) return { error: "Correo o contraseña incorrectos" };
 
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
