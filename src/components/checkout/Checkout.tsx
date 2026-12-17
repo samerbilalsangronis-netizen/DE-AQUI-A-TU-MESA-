@@ -13,12 +13,16 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ProductArt } from "@/components/hero/ProductArt";
 import { themeStyle } from "@/components/theme/BusinessTheme";
 import { Button } from "@/components/ui/Button";
+import { useAccount } from "@/hooks/useAccount";
 import { useDemoBusiness } from "@/hooks/useDemoBusiness";
+import { listAddresses, saveAddress } from "@/lib/account/api";
+import { canOrder } from "@/lib/account/types";
 import { useHydrated } from "@/hooks/useHydrated";
 import { parseDbError } from "@/lib/errors";
 import { formatPrice, PAYMENT_METHOD_LABEL } from "@/lib/format";
@@ -30,6 +34,7 @@ import { cn } from "@/lib/utils";
 import { cartSubtotal, unitPrice, useCart } from "@/stores/cart";
 import { useMyOrders, useSavedCustomer } from "@/stores/myOrders";
 import type { Business, PaymentMethod, Zone } from "@/types/domain";
+import { AccountGate } from "./AccountGate";
 import { OrderConfirmation } from "./OrderConfirmation";
 
 export type CheckoutBusiness = Pick<
@@ -77,6 +82,15 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
   const saved = useSavedCustomer((s) => s.customer);
   const saveCustomer = useSavedCustomer((s) => s.save);
   const addOrder = useMyOrders((s) => s.add);
+  const { account, mode, loading: accountLoading, refresh: refreshAccount } = useAccount();
+  const qc = useQueryClient();
+  const addressesQuery = useQuery({
+    queryKey: ["addresses", account?.id],
+    queryFn: listAddresses,
+    enabled: Boolean(account),
+  });
+  const addresses = addressesQuery.data ?? [];
+  const [saveThisAddress, setSaveThisAddress] = useState(true);
 
   const [form, setForm] = useState({
     name: "",
@@ -97,6 +111,12 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
   const [pending, setPending] = useState(false);
   const [placed, setPlaced] = useState<{ order: PlacedOrder; eta: string } | null>(null);
   const refs = useRef<Partial<Record<Field, HTMLElement | null>>>({});
+
+  // Nombre y teléfono de la cuenta
+  useEffect(() => {
+    if (!account) return;
+    setForm((f) => ({ ...f, name: f.name || account.full_name, phone: f.phone || account.phone }));
+  }, [account]);
 
   // Datos guardados del pedido anterior
   useEffect(() => {
@@ -129,6 +149,18 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
   const needsProof = PROOF_METHODS.includes(form.method);
   const isCash = CASH_METHODS.includes(form.method);
   const style = useMemo(() => themeStyle(business.theme), [business.theme]);
+  const sameAsSaved = addresses.some(
+    (a) => a.address.trim().toLowerCase() === form.address.trim().toLowerCase() && (a.zone_id ?? "") === form.zone_id,
+  );
+  const pickAddress = (a: (typeof addresses)[number]) => {
+    setForm((f) => ({
+      ...f,
+      address: a.address,
+      address_reference: a.address_reference ?? "",
+      zone_id: a.zone_id && zones.some((z) => z.id === a.zone_id) ? a.zone_id : f.zone_id,
+    }));
+    setErrors((e) => ({ ...e, address: undefined, zone_id: undefined }));
+  };
 
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -221,6 +253,16 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
           })),
         },
       );
+      if (account && saveThisAddress && !sameAsSaved && addresses.length < 8) {
+        saveAddress({
+          label: addresses.length === 0 ? "Casa" : `Dirección ${addresses.length + 1}`,
+          address: d.address,
+          address_reference: d.address_reference || null,
+          zone_id: d.zone_id,
+        })
+          .then(() => qc.invalidateQueries({ queryKey: ["addresses", account.id] }))
+          .catch(() => {});
+      }
       saveCustomer({
         name: d.name,
         phone: d.phone,
@@ -244,7 +286,9 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
       navigator.vibrate?.(10);
       window.scrollTo({ top: 0 });
     } catch (err) {
-      setSubmitError(parseDbError(err).message);
+      const e = parseDbError(err);
+      setSubmitError(e.message);
+      if (/^DAM_(AUTH_REQUIRED|KYC_|ACCOUNT_BLOCKED)/.test(e.code)) refreshAccount();
       navigator.vibrate?.([10, 40, 10]);
     } finally {
       setPending(false);
@@ -310,6 +354,21 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
     );
   }
 
+  if (accountLoading || !canOrder(account, mode)) {
+    return (
+      <div style={style} className="min-h-dvh">
+        {header}
+        {accountLoading ? (
+          <div className="grid place-items-center py-24">
+            <Loader2 className="h-6 w-6 animate-spin text-muted" />
+          </div>
+        ) : (
+          <AccountGate account={account} mode={mode} next={`/${business.slug}/pedido`} />
+        )}
+      </div>
+    );
+  }
+
   const info = business.payment_info;
   const methods = business.accepted_payment_methods.length ? business.accepted_payment_methods : (["efectivo_cop"] as PaymentMethod[]);
 
@@ -353,6 +412,31 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
         </Section>
 
         <Section n={2} title="¿A dónde lo llevamos?">
+          {addresses.length > 0 && (
+            <div>
+              <p className="mb-2 text-sm font-semibold text-muted">Tus direcciones</p>
+              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+                {addresses.map((a) => {
+                  const on = a.address === form.address && (a.zone_id ?? "") === form.zone_id;
+                  return (
+                    <button
+                      key={a.id}
+                      type="button"
+                      onClick={() => pickAddress(a)}
+                      aria-pressed={on}
+                      className={cn(
+                        "pressable max-w-[220px] shrink-0 rounded-2xl border px-3 py-2 text-left transition-colors",
+                        on ? "border-brand bg-brand/10" : "border-line bg-ink-2",
+                      )}
+                    >
+                      <span className="block text-sm font-bold">{a.label}</span>
+                      <span className="block truncate text-xs text-muted">{a.address}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div
             ref={(el) => {
               refs.current.zone_id = el;
@@ -421,6 +505,17 @@ export function Checkout({ business: initialBusiness, zones }: { business: Check
             {locating ? <Loader2 className="h-4 w-4 animate-spin" /> : coords ? <Check className="h-4 w-4" /> : <LocateFixed className="h-4 w-4" />}
             {coords ? "Ubicación agregada" : "Agregar mi ubicación (opcional)"}
           </button>
+          {!sameAsSaved && addresses.length < 8 && form.address.trim().length > 2 && (
+            <label className="flex cursor-pointer items-center gap-3 text-sm text-muted">
+              <input
+                type="checkbox"
+                checked={saveThisAddress}
+                onChange={(e) => setSaveThisAddress(e.target.checked)}
+                className="h-5 w-5 accent-[var(--brand-primary)]"
+              />
+              Guardar esta dirección para la próxima vez
+            </label>
+          )}
         </Section>
 
         <Section n={3} title="¿Cómo vas a pagar?">

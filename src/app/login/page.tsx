@@ -28,7 +28,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       )}
       <LoginForm next={next} />
       <p className="mt-8 text-center text-sm text-muted">
-        ¿Eres cliente? No necesitas cuenta: <Link href="/" className="font-bold text-cream underline">pide aquí</Link>.
+        ¿Eres cliente? <Link href="/entrar" className="font-bold text-cream underline">Entra aquí</Link> o <Link href="/registro" className="font-bold text-cream underline">crea tu cuenta</Link>.
       </p>
     </main>
   );

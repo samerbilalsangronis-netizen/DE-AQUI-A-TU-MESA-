@@ -1,3 +1,4 @@
+import { AccountSync } from "@/components/account/AccountSync";
 import { BottomNav } from "@/components/layout/BottomNav";
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
@@ -5,6 +6,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
     <>
       <div className="pb-safe-nav md:pb-0">{children}</div>
       <BottomNav />
+      <AccountSync />
     </>
   );
 }

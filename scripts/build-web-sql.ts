@@ -25,7 +25,8 @@ select paso, hecho from (values
   (8, 'datos de los negocios (seed)',        case when to_regclass('public.businesses') is not null
                                                then (xpath('/row/c/text()', query_to_xml('select count(*) as c from public.businesses', false, true, '')))[1]::text::int > 0
                                                else false end),
-  (9, '20261215 permisos de tablas (API)',   has_table_privilege('anon', 'public.businesses', 'select'))
+  (9, '20261215 permisos de tablas (API)',   has_table_privilege('anon', 'public.businesses', 'select')),
+  (10, '20261217 cuentas de clientes (KYC)', to_regclass('public.customer_addresses') is not null)
 ) as t(n, paso, hecho) order by n;
 `,
 );
@@ -141,4 +142,19 @@ select has_table_privilege('anon', 'public.businesses', 'select') as catalogo_pu
        has_table_privilege('authenticated', 'public.orders', 'select') as pedidos_con_rls;
 `,
 );
-console.log(`✔ ${OUT}/ (0 a 5)`);
+// 6 — cuentas de clientes (Fase 8)
+writeFileSync(
+  `${OUT}/6-cuentas-clientes.sql`,
+  `-- PASO 6 · Cuentas de clientes (Fase 8): para pedir hace falta cuenta + foto de la cédula.
+-- Se puede ejecutar varias veces. (Si usas 1-esquema-completo.sql en una base nueva ya viene incluido.)
+-- ⚠ Desde que lo ejecutes, nadie puede pedir sin cuenta: publica antes la versión nueva de la web.
+` + readFileSync("supabase/migrations/20261217000001_customer_accounts.sql", "utf8") +
+    `
+-- Comprobación: las 4 deben salir true
+select to_regclass('public.customer_addresses') is not null as direcciones,
+       exists (select 1 from storage.buckets where id = 'kyc-documents' and not public) as bucket_cedulas_privado,
+       not has_function_privilege('anon', 'public.place_order(uuid, jsonb, jsonb, jsonb, text)', 'execute') as sin_sesion_no_pide,
+       exists (select 1 from pg_proc where proname = '_place_order_core') as precios_en_servidor;
+`,
+);
+console.log(`✔ ${OUT}/ (0 a 6)`);

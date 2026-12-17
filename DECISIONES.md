@@ -120,3 +120,16 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 101. **Menú desde texto con reglas simples y vista previa** en lugar de un analizador "inteligente": precio al final de la línea, títulos sin precio como categorías, líneas sueltas como descripción. Lo que ya existe con el mismo nombre no se duplica, así se puede pegar el menú varias veces.
 102. **El admin edita el menú de cualquier negocio con su sesión** (RLS `is_admin()` ya lo permitía en `products` y en `storage` `media`). No hizo falta migración.
 
+
+## Fase 8
+
+103. **Cuenta obligatoria solo para pedir**, no para mirar: el menú y el carrito siguen abiertos (es lo que trae clientes) y la cuenta se pide en el checkout, con el carrito guardado.
+104. **Solo correo + contraseña** (decisión del dueño de la plataforma): sin Google ni SMS. Los SMS cuestan por mensaje y llegan con fallas a Venezuela.
+105. **KYC = número de cédula + una foto, revisada a mano por el admin** (decisión del dueño, por ahora sin proveedor externo). La foto va a un bucket privado (`kyc-documents`) que solo lee el admin, se reduce y se le quitan los metadatos en el teléfono, y se ve con enlaces firmados de 2 minutos. Más adelante se puede conectar un proveedor (p. ej. Didit) para verificar con selfie y prueba de vida sin cambiar el resto.
+106. **Una cédula = una cuenta**, con índice único sobre la cédula normalizada (`V12345678`). Es mejor freno contra cuentas repetidas que el teléfono, que comparten familias.
+107. **Por defecto el cliente pide apenas sube la cédula** y el admin revisa después (puede rechazar o bloquear). Con *cuando yo la apruebe* el primer pedido espera la revisión; se cambia desde `/admin/clientes`.
+108. **La regla vive en la base de datos:** `place_order` ahora exige sesión, cuenta no bloqueada y cédula, y frena ráfagas (5 pedidos en 10 min). La lógica de precios no se tocó: el `place_order` anterior pasó a ser `_place_order_core`, sin permiso de ejecución directa.
+109. **El cliente no puede tocar su propio KYC ni su bloqueo**: el trigger de perfiles lo impide; solo `submit_kyc` (que valida formato, que la foto exista en su carpeta y que la cédula no esté en otra cuenta) y el admin.
+110. **Enlaces de correo con `token_hash`** (`/auth/confirm`): funcionan aunque el correo se abra en otro navegador, a diferencia del enlace PKCE por defecto (que también se acepta).
+111. **Correos desde un Gmail con contraseña de aplicación** mientras no haya dominio: gratis, ~500/día, buena entrega. Con dominio se cambia el SMTP en Supabase, sin código.
+112. **Al salir se borran del teléfono los pedidos y datos de esa cuenta** (teléfonos compartidos). Al entrar se recuperan desde la cuenta.

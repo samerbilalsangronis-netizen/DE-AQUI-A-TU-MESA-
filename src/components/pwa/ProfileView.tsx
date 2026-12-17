@@ -1,14 +1,19 @@
 "use client";
 import { Bell, ChevronRight, Receipt, Search, WifiOff } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
+import { AccountPanel } from "@/components/account/AccountPanel";
 import { InstallCard, useInstall } from "./Install";
 
-/** Perfil (sin cuentas de cliente todavía): instalar la app y accesos rápidos */
+/** Perfil: cuenta del cliente, instalar la app y accesos rápidos */
 export function ProfileView() {
   const { platform } = useInstall();
   return (
     <main className="mx-auto max-w-md space-y-5 px-4 py-8">
       <h1 className="display text-5xl">Perfil</h1>
+      <Suspense>
+        <AccountPanel />
+      </Suspense>
       <InstallCard
         title={platform === "ios" ? "Agrégala a tu iPhone" : "Instala la app"}
         text="Queda en tu pantalla de inicio, abre al instante y te avisa cuando tu pedido sale."
@@ -37,17 +42,16 @@ export function ProfileView() {
         <p className="flex gap-3">
           <Bell className="h-5 w-5 shrink-0 text-cream" />
           <span>
-            <b className="text-cream">Avisos de tu pedido:</b> actívalos en la pantalla de seguimiento después de pedir. No necesitas cuenta.
+            <b className="text-cream">Avisos de tu pedido:</b> actívalos en la pantalla de seguimiento después de pedir.
           </span>
         </p>
         <p className="flex gap-3">
           <WifiOff className="h-5 w-5 shrink-0 text-cream" />
           <span>
-            <b className="text-cream">Sin señal:</b> tu carrito y tus pedidos quedan guardados en este teléfono.
+            <b className="text-cream">Sin señal:</b> tu carrito queda guardado en este teléfono.
           </span>
         </p>
       </div>
-      <p className="text-center text-xs text-muted">Pronto: tus datos y direcciones guardadas para pedir en un toque.</p>
     </main>
   );
 }

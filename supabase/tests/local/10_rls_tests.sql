@@ -40,12 +40,15 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-4000-8000-0000000000d2', 'd2@t', '{}'),
   ('00000000-0000-4000-8000-0000000000d3', 'd3@t', '{}'),
   ('00000000-0000-4000-8000-0000000000c1', 'c1@t', '{}'),
+  ('00000000-0000-4000-8000-0000000000c2', 'c2@t', '{"full_name":"Cliente Verificado","phone":"04147654321"}'),
+  ('00000000-0000-4000-8000-0000000000c3', 'c3@t', '{"full_name":"Cliente Nuevo","phone":"04141110000"}'),
   ('00000000-0000-4000-8000-0000000000e1', 'evil@t', '{"role":"admin"}');
 
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000001';
 update public.profiles set role = 'business_owner', business_id = (select id from businesses where slug = 'epico-burger') where id = '00000000-0000-4000-8000-0000000000a1';
 update public.profiles set role = 'business_staff', business_id = (select id from businesses where slug = 'epico-burger') where id = '00000000-0000-4000-8000-0000000000a2';
 update public.profiles set role = 'business_owner', business_id = (select id from businesses where slug = 'nonna-pizza') where id = '00000000-0000-4000-8000-0000000000b1';
+update public.profiles set kyc_status = 'verified', id_number = 'V20111222' where id = '00000000-0000-4000-8000-0000000000c2';
 update public.profiles set role = 'driver' where id in ('00000000-0000-4000-8000-0000000000d1', '00000000-0000-4000-8000-0000000000d2', '00000000-0000-4000-8000-0000000000d3');
 insert into public.drivers (id, vehicle, is_online) values
   ('00000000-0000-4000-8000-0000000000d1', 'Moto', true),
@@ -66,14 +69,79 @@ insert into t_vars values
   ('p_crujiente', (select id::text from products where slug = 'chicago'));
 
 -- -----------------------------------------------------------------------------
--- 1. Cliente invitado (anon) crea un pedido
+-- 1. Cuentas de clientes: sin sesión no se pide; con sesión hace falta la cédula
 -- -----------------------------------------------------------------------------
 set role anon;
 select set_config('request.jwt.claim.sub', '', false);
 
 select t_assert((select count(*) from businesses) = 8, 'anon: ve el catálogo');
 select t_assert((select count(*) from orders) = 0, 'anon: no ve pedidos');
+select t_expect_error($$
+  select place_order((select v::uuid from t_vars where k = 'epico'),
+    jsonb_build_object('name','A','phone','04141234567','address','x','zone_id',(select v from t_vars where k='zone_centro')),
+    '{"method":"efectivo_usd"}',
+    jsonb_build_array(jsonb_build_object('product_id',(select v from t_vars where k='p_epica'),'quantity',1)))
+$$, 'permission denied', 'cuentas: sin sesión no se puede pedir');
+select t_expect_error($$ insert into storage.objects (bucket_id, name) values ('payment-proofs', (select v from t_vars where k='epico') || '/x.jpg') $$,
+  'row-level security', 'cuentas: sin sesión no se suben comprobantes');
+reset role;
 
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c3', false); -- cliente nuevo
+select t_expect_error($$
+  select place_order((select v::uuid from t_vars where k = 'epico'),
+    jsonb_build_object('name','A','phone','04141234567','address','x','zone_id',(select v from t_vars where k='zone_centro')),
+    '{"method":"efectivo_usd"}',
+    jsonb_build_array(jsonb_build_object('product_id',(select v from t_vars where k='p_epica'),'quantity',1)))
+$$, 'DAM_KYC_REQUIRED', 'cuentas: sin cédula no se puede pedir');
+select t_expect_error($$ update profiles set kyc_status = 'verified' where id = auth.uid() $$, 'DAM_FORBIDDEN', 'kyc: el cliente no se autoverifica');
+select t_expect_error($$ update profiles set blocked_at = null, id_number = 'V1234567' where id = auth.uid() $$, 'DAM_FORBIDDEN', 'kyc: el cliente no toca su cédula ni su bloqueo a mano');
+select t_expect_error($$ insert into storage.objects (bucket_id, name) values ('kyc-documents', '00000000-0000-4000-8000-0000000000c2/x.jpg') $$,
+  'row-level security', 'kyc: no se sube una cédula a la carpeta de otro');
+insert into storage.objects (bucket_id, name) values ('kyc-documents', '00000000-0000-4000-8000-0000000000c3/cedula.jpg');
+select t_assert((select count(*) from storage.objects where bucket_id = 'kyc-documents') = 0, 'kyc: el cliente no puede listar cédulas');
+select t_expect_error($$ select submit_kyc('V-20.111.222', '00000000-0000-4000-8000-0000000000c3/cedula.jpg') $$, 'DAM_ID_TAKEN', 'kyc: una cédula = una cuenta');
+select t_expect_error($$ select submit_kyc('abc', '00000000-0000-4000-8000-0000000000c3/cedula.jpg') $$, 'DAM_INVALID_ID', 'kyc: cédula con formato inválido');
+select t_expect_error($$ select submit_kyc('V-15.000.111', '00000000-0000-4000-8000-0000000000c3/no-existe.jpg') $$, 'DAM_INVALID_DOCUMENT', 'kyc: la foto tiene que existir');
+select t_assert(submit_kyc('15.000.111', '00000000-0000-4000-8000-0000000000c3/cedula.jpg') ->> 'id_number' = 'V15000111', 'kyc: envía cédula (se normaliza a V15000111)');
+select t_assert((select kyc_status from profiles where id = auth.uid()) = 'pending', 'kyc: queda pendiente de revisión');
+select t_expect_error($$ select review_kyc(auth.uid(), true) $$, 'DAM_FORBIDDEN', 'kyc: el cliente no se aprueba solo');
+select t_expect_error($$ select * from admin_list_customers() $$, 'DAM_FORBIDDEN', 'kyc: el cliente no ve la lista de clientes');
+insert into customer_addresses (profile_id, label, address) values (auth.uid(), 'Casa', 'Calle 3 con carrera 5');
+select t_assert((select count(*) from customer_addresses) = 1, 'direcciones: guarda la suya');
+select t_expect_error($$ insert into customer_addresses (profile_id, address) values ('00000000-0000-4000-8000-0000000000c2', 'Calle falsa') $$,
+  'row-level security', 'direcciones: no guarda en la cuenta de otro');
+reset role;
+update app_settings set kyc_mode = 'approved';
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c3', false);
+select t_expect_error($$
+  select place_order((select v::uuid from t_vars where k = 'epico'),
+    jsonb_build_object('name','A','phone','04141234567','address','x','zone_id',(select v from t_vars where k='zone_centro')),
+    '{"method":"efectivo_usd"}',
+    jsonb_build_array(jsonb_build_object('product_id',(select v from t_vars where k='p_epica'),'quantity',1)))
+$$, 'DAM_KYC_PENDING', 'kyc modo "aprobada": pendiente no puede pedir');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false); -- admin
+select t_assert((select count(*) from admin_list_customers(null, 'pending')) = 1, 'admin: ve la cédula pendiente');
+select t_assert((select email from admin_list_customers('15000111')) = 'c3@t', 'admin: busca por cédula y ve el correo');
+select review_kyc('00000000-0000-4000-8000-0000000000c3', true);
+select t_assert((select kyc_status from profiles where id = '00000000-0000-4000-8000-0000000000c3') = 'verified', 'admin: aprueba la cédula');
+select set_customer_blocked('00000000-0000-4000-8000-0000000000c3', true, 'Pedidos falsos');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c3', false);
+select t_expect_error($$
+  select place_order((select v::uuid from t_vars where k = 'epico'),
+    jsonb_build_object('name','A','phone','04141234567','address','x','zone_id',(select v from t_vars where k='zone_centro')),
+    '{"method":"efectivo_usd"}',
+    jsonb_build_array(jsonb_build_object('product_id',(select v from t_vars where k='p_epica'),'quantity',1)))
+$$, 'DAM_ACCOUNT_BLOCKED', 'bloqueo: cliente bloqueado no puede pedir');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000001', false);
+select set_customer_blocked('00000000-0000-4000-8000-0000000000c3', false);
+reset role;
+update app_settings set kyc_mode = 'upload';
+
+-- Cliente verificado crea un pedido
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c2', false);
 insert into t_vars
 select 'order1', (place_order(
   (select v::uuid from t_vars where k = 'epico'),
@@ -130,13 +198,20 @@ select t_expect_error($$ insert into orders (business_id, customer_name, custome
 select t_assert(get_order_tracking((select v::jsonb ->> 'code' from t_vars where k = 'order1'),
                                    (select (v::jsonb ->> 'tracking_token')::uuid from t_vars where k = 'order1')) ->> 'status' = 'pending',
                 'tracking: con token correcto ve el pedido');
+select t_assert(get_order_tracking((select v::jsonb ->> 'code' from t_vars where k = 'order1')) ->> 'status' = 'pending',
+                'tracking: el dueño de la cuenta ve su pedido sin token');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c3', false);
 select t_assert(get_order_tracking((select v::jsonb ->> 'code' from t_vars where k = 'order1'), gen_random_uuid()) is null,
-                'tracking: con token incorrecto no ve nada');
+                'tracking: otra cuenta con token incorrecto no ve nada');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c2', false);
+
+select t_assert((select customer_id from orders where id = (select (v::jsonb ->> 'id')::uuid from t_vars where k = 'order1')) = auth.uid(),
+                'place_order: el pedido queda en la cuenta del cliente');
 
 -- Storage: comprobantes
 insert into storage.objects (bucket_id, name) values ('payment-proofs', (select v from t_vars where k='epico') || '/comprobante.jpg');
-select t_assert(true, 'storage: anon sube comprobante a la carpeta del negocio');
-select t_assert((select count(*) from storage.objects where bucket_id = 'payment-proofs') = 0, 'storage: anon no puede listar comprobantes');
+select t_assert(true, 'storage: el cliente sube comprobante a la carpeta del negocio');
+select t_assert((select count(*) from storage.objects where bucket_id = 'payment-proofs') = 0, 'storage: el cliente no puede listar comprobantes');
 select t_expect_error($$ insert into storage.objects (bucket_id, name) values ('payment-proofs', 'no-es-uuid/x.jpg') $$,
   'row-level security', 'storage: comprobante en carpeta inválida');
 reset role;
@@ -253,6 +328,8 @@ update products set price = 1 where id = (select v::uuid from t_vars where k = '
 select t_assert((select price <> 1 from products where id = (select v::uuid from t_vars where k = 'p_epica')), 'menú: otro negocio no puede editar productos ajenos');
 reset role;
 
+-- Pedidos del cliente verificado para las pruebas siguientes
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c2', false);
 -- Pedido para la prueba de concurrencia (aceptado y sin repartidor)
 insert into t_vars
 select 'order2', (place_order(
@@ -272,6 +349,7 @@ select 'order3', (place_order(
   jsonb_build_array(jsonb_build_object('product_id', (select v from t_vars where k = 'p_epica'), 'quantity', 1))
 ) ->> 'id');
 update orders set status = 'accepted' where id = (select v::uuid from t_vars where k = 'order3');
+select set_config('request.jwt.claim.sub', '', false);
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000d3', false);
 select t_assert((accept_order_as_driver((select v::uuid from t_vars where k='order3'))).driver_id = auth.uid(), 'repartidor 3: toma el pedido 3');
@@ -307,8 +385,8 @@ insert into push_subscriptions (profile_id, endpoint, keys) values
   ('00000000-0000-4000-8000-0000000000d3', 'https://push.test/driver3', '{"p256dh":"x","auth":"y"}'),
   ('00000000-0000-4000-8000-000000000001', 'https://push.test/admin', '{"p256dh":"x","auth":"y"}');
 
-set role anon;
-select set_config('request.jwt.claim.sub', '', false);
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c2', false);
 insert into t_vars
 select 'order4', (place_order(
   (select v::uuid from t_vars where k = 'epico'),
@@ -420,3 +498,20 @@ select t_assert((select count(*) from drivers where id = '00000000-0000-4000-800
 reset role;
 update app_settings set driver_fee_percent = 100, dispatch_timeout_minutes = 3;
 update drivers set is_active = true where id = '00000000-0000-4000-8000-0000000000d3';
+
+-- -----------------------------------------------------------------------------
+-- Cuentas: pasar a la cuenta un pedido hecho antes sin cuenta (código + token)
+-- -----------------------------------------------------------------------------
+reset role;
+update orders set customer_id = null where id = (select (v::jsonb ->> 'id')::uuid from t_vars where k = 'order4');
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000c3', false);
+select t_assert(claim_orders(jsonb_build_array(jsonb_build_object('code', (select v::jsonb ->> 'code' from t_vars where k = 'order4'),
+                                                                  'token', gen_random_uuid()))) = 0, 'reclamar: con token falso no pasa nada');
+select t_assert(claim_orders(jsonb_build_array(jsonb_build_object('code', (select v::jsonb ->> 'code' from t_vars where k = 'order4'),
+                                                                  'token', (select v::jsonb ->> 'tracking_token' from t_vars where k = 'order4')))) = 1,
+                'reclamar: con código y token el pedido pasa a la cuenta');
+select t_assert(claim_orders(jsonb_build_array(jsonb_build_object('code', (select v::jsonb ->> 'code' from t_vars where k = 'order1'),
+                                                                  'token', (select v::jsonb ->> 'tracking_token' from t_vars where k = 'order1')))) = 0,
+                'reclamar: un pedido que ya es de otra cuenta no se roba');
+reset role;

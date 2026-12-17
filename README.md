@@ -1,6 +1,6 @@
 # De Aquí a Tu Mesa
 
-Web app (PWA) de delivery local para **La Grita, Táchira**: tienda pública para clientes (sin registro),
+Web app (PWA) de delivery local para **La Grita, Táchira**: tienda pública para clientes (mirar es libre; para pedir hace falta cuenta y foto de la cédula),
 panel por negocio, panel de repartidores con despacho "el primero que acepta, se lo lleva" y panel de administración.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Supabase (Postgres, Auth, Realtime, Storage) · Zod · Zustand · TanStack Query · Vercel.
@@ -16,28 +16,12 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 5 | PWA instalable + Web Push (negocio, repartidores, cliente y admin) | ✅ |
 | 6 | Métricas, reportes y admin | ✅ |
 | 7 | Fotos y menús (subir fotos con fondo quitado, importar menú en texto) | ✅ |
-| 8 | Cuentas de clientes: registro, inicio de sesión, recuperar contraseña; obligatorio para pedir | ⏳ siguiente |
-| 9 | Negocios reales: menús, precios, datos, logos e imágenes de todos los negocios | ⏳ |
+| 8 | Cuentas de clientes: registro, inicio de sesión, recuperar contraseña, cédula (KYC con foto); obligatorio para pedir | ✅ (falta configurar Supabase, ver abajo) |
+| 9 | Negocios reales: menús, precios, datos, logos e imágenes de todos los negocios | ⏳ siguiente |
 | 10 | Pagos automáticos con APIs de pago | ⏳ |
 | 11 | Términos y condiciones, política de privacidad | ⏳ |
 | 12 | Pulido y rendimiento | ⏳ |
 | 13 | Seguridad: auditoría, endurecimiento y pruebas de estrés (cierre) | ⏳ |
-
-### Plan de la Fase 8 (cuentas de clientes)
-
-- Mirar negocios, menús y armar el carrito sigue sin cuenta. Al pulsar **Pedir** se pide entrar o crear cuenta y se vuelve al pedido con el carrito intacto.
-- Solo correo y contraseña (sin Google ni SMS). Registro: nombre, teléfono (WhatsApp), correo y contraseña, con confirmación por correo.
-- **Verificación de identidad (KYC) obligatoria para todos los clientes** al registrarse: foto de la cédula por ambos lados y selfie con prueba de vida,
-  hecha por un proveedor externo (Didit, MetaMap, Sumsub o Veriff; elegir uno que acepte la cédula venezolana). La app guarda solo el resultado
-  (verificado o no, nombre y número de cédula); las fotos quedan en el proveedor. Una cédula = una cuenta. Sin verificar se puede mirar, pero no pedir.
-  Si la verificación falla, se puede reintentar o pedir revisión al admin.
-- "¿Olvidaste tu contraseña?" con enlace por correo a una pantalla para poner una nueva.
-- Perfil del cliente con datos y direcciones guardadas; el checkout se llena solo.
-- Historial de pedidos en cualquier dispositivo; los pedidos ya hechos en ese teléfono pasan a la cuenta al entrar.
-- La base de datos rechaza pedidos sin sesión (no solo la pantalla).
-- Admin: lista de clientes, sus pedidos, bloquear cuentas y poner una clave temporal a quien la pida por WhatsApp.
-- Protección contra bots en el registro (Cloudflare Turnstile, gratis).
-- Correos: al arrancar, desde un Gmail de la app con contraseña de aplicación configurada en Supabase (gratis, sin dominio). Con dominio propio, más adelante, se cambia a Resend solo en los ajustes de Supabase, sin tocar el código.
 
 ### Plan de las fases siguientes
 
@@ -204,6 +188,51 @@ En iPhone los avisos solo llegan con la app **instalada** desde Safari (iOS 16.4
 - **Los prompts de ChatGPT no están en la web:** el equipo los prepara fuera (`npm run prompts`, carpeta
   `materiales/negocios/<slug>/`) junto con el menú y las fotos de cada negocio nuevo.
 
+### Cuentas de clientes (Fase 8)
+
+- **Mirar es libre** (inicio, negocios, menús, buscar, carrito). **Para pedir:** cuenta + correo confirmado + foto de la cédula.
+  Al tocar *Hacer pedido* sin cuenta, el checkout muestra *Crear cuenta / Entrar* y vuelve al pedido con el carrito intacto.
+- **Registro** (`/registro`): nombre, teléfono (WhatsApp), correo y contraseña (mín. 8, con letras y números, sin las
+  más comunes). Se confirma el correo y luego **`/cuenta/verificar`**: número de cédula + foto (obligatoria). La foto se
+  reduce en el teléfono (máx. 1600 px, sin datos de ubicación) y va a un bucket **privado** que solo lee el admin.
+  **Una cédula = una cuenta.**
+- **Entrar** (`/entrar`), **recuperar contraseña** (`/recuperar` → enlace por correo → `/nueva-clave`). El enlace no
+  revela si el correo existe.
+- **Perfil:** datos, estado de la cédula, direcciones guardadas, cambiar contraseña y salir (al salir se borran del
+  teléfono los pedidos y datos de esa cuenta). **Mis pedidos** trae los pedidos de la cuenta hechos en cualquier
+  teléfono; los pedidos hechos antes sin cuenta pasan a la cuenta al entrar (con su código y token).
+- **Checkout:** nombre y teléfono de la cuenta, direcciones guardadas en un toque (máx. 8) y opción de guardar la nueva.
+- **Admin → Clientes:** cédulas por revisar con su foto, aprobar o rechazar (con motivo que ve el cliente), bloquear
+  (no puede pedir), clave temporal para quien la pida por WhatsApp, y el interruptor **¿cuándo puede pedir un cliente
+  nuevo?**: *apenas sube su cédula* (por defecto) o *cuando el admin la aprueba*.
+- **En la base de datos** (`20261217000001_customer_accounts.sql`): `place_order` exige sesión, cuenta no bloqueada y
+  cédula enviada/aprobada, y frena más de 5 pedidos en 10 minutos por cuenta; sin sesión no se suben comprobantes.
+  Probado en `npm run db:test`.
+- **Modo demo:** las cuentas de prueba se guardan solo en el navegador (contraseña con hash), sin correos: *recuperar*
+  lleva directo a poner la nueva clave.
+
+#### Configurar en Supabase (una vez)
+
+1. **Publica primero la web nueva** y después pega **`supabase/sql-web/6-cuentas-clientes.sql`** en el SQL Editor
+   (desde ese momento nadie pide sin cuenta). La última consulta debe dar `true` en las 4 columnas.
+2. **Authentication → Sign In / Providers → Email:** *Confirm email* activado; *Minimum password length* 8.
+3. **Authentication → URL Configuration:** *Site URL* = la dirección de la web (hoy `https://de-aqui-a-tu-mesa-zexl.vercel.app`).
+   En *Redirect URLs* agrega `https://de-aqui-a-tu-mesa-zexl.vercel.app/**` (y `http://localhost:3000/**` para pruebas).
+4. **Authentication → Emails → Templates** (así el enlace funciona aunque se abra en otro navegador):
+   - *Confirm signup* — asunto `Confirma tu cuenta en De Aquí a Tu Mesa`, enlace:
+     `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/cuenta/verificar`
+   - *Reset password* — asunto `Cambia tu contraseña`, enlace:
+     `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/nueva-clave`
+5. **Correos con Gmail (gratis, sin dominio):** crea un Gmail para la app, actívale la verificación en dos pasos y crea
+   una *contraseña de aplicación* (Cuenta de Google → Seguridad → Contraseñas de aplicaciones). En **Authentication →
+   Emails → SMTP Settings**: host `smtp.gmail.com`, puerto `465`, usuario = el Gmail, contraseña = la de aplicación
+   (pégala solo ahí), remitente = el mismo Gmail, nombre `De Aquí a Tu Mesa`. En **Authentication → Rate Limits** sube
+   *emails per hour* (p. ej. 60). Cuando haya dominio propio, se cambian solo estos datos (p. ej. a Resend); el código no cambia.
+6. **Captcha (Cloudflare Turnstile, gratis):** crea el widget en Cloudflare con la dirección de la web. La clave **pública**
+   va en Vercel como `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (redeploy). **Después**, la clave **secreta** se pega en
+   **Authentication → Attack Protection → Captcha** (proveedor Turnstile). En ese orden: si se activa primero en
+   Supabase, nadie puede entrar hasta que la web tenga la clave pública.
+
 ### Rutas de la tienda
 
 | Ruta | Pantalla |
@@ -212,7 +241,10 @@ En iPhone los avisos solo llegan con la app **instalada** desde Safari (iOS 16.4
 | `/<negocio>` | Perfil del negocio, menú y carrito (`?p=<producto>` abre ese producto) |
 | `/<negocio>/pedido` | Checkout: datos, zona, pago y comprobante |
 | `/pedido/<código>?t=<token>` | Seguimiento en vivo y calificación |
-| `/pedidos` | Mis pedidos (los hechos desde este teléfono) |
+| `/pedidos` | Mis pedidos (los de la cuenta y los hechos en este teléfono) |
+| `/entrar` · `/registro` · `/recuperar` · `/nueva-clave` | Cuenta del cliente |
+| `/cuenta/verificar` | Foto y número de la cédula (obligatorio para pedir) |
+| `/perfil` | Datos, cédula, direcciones, contraseña, salir |
 | `/buscar?q=` | Buscador global de negocios y productos |
 
 ## Conectar Supabase
@@ -251,7 +283,7 @@ En iPhone los avisos solo llegan con la app **instalada** desde Safari (iOS 16.4
 |---|---|
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run lint` · `npm run typecheck` | ESLint y TypeScript |
-| `npm run db:test` | Postgres temporal + migraciones + seed + 50 pruebas de RLS/RPC + prueba de concurrencia (necesita binarios de PostgreSQL 15+, no Docker) |
+| `npm run db:test` | Postgres temporal + migraciones + seed + 127 pruebas de RLS/RPC + prueba de concurrencia (necesita binarios de PostgreSQL 15+, no Docker) |
 | `npm run db:seed:sql` | Regenera `supabase/seed.sql` desde `src/config/businesses.seed.ts` |
 | `npm run db:seed:users` | Crea los usuarios de prueba en Supabase Auth |
 | `npm run prompts` | Regenera `materiales/negocios/<slug>/prompts-imagenes.md` (prompts para ChatGPT) |
@@ -289,7 +321,9 @@ materiales/            material real de los negocios (ver MATERIALES_PENDIENTES.
 - RLS en todas las tablas. Un negocio solo ve sus pedidos, ítems, comprobantes y métricas.
 - Los pedidos se crean y cambian **solo por RPC**; el total se calcula en el servidor.
 - El rol nunca viene del registro: lo asigna el admin.
-- Seguimiento de invitados con `tracking_token` además del código.
+- Para pedir: sesión + cédula (foto en bucket privado, solo la lee el admin) + cuenta no bloqueada, comprobado en `place_order`.
+- Una cédula por cuenta; máx. 5 pedidos en 10 min por cuenta; captcha opcional (Turnstile) en registro, entrada y recuperación.
+- Seguimiento con `tracking_token` además del código (o la sesión del dueño del pedido).
 - `SUPABASE_SERVICE_ROLE_KEY` solo se usa en servidor y scripts.
 
 Detalles y razones: [`DECISIONES.md`](./DECISIONES.md).

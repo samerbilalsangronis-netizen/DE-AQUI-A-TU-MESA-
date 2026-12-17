@@ -10,5 +10,6 @@ select paso, hecho from (values
   (8, 'datos de los negocios (seed)',        case when to_regclass('public.businesses') is not null
                                                then (xpath('/row/c/text()', query_to_xml('select count(*) as c from public.businesses', false, true, '')))[1]::text::int > 0
                                                else false end),
-  (9, '20261215 permisos de tablas (API)',   has_table_privilege('anon', 'public.businesses', 'select'))
+  (9, '20261215 permisos de tablas (API)',   has_table_privilege('anon', 'public.businesses', 'select')),
+  (10, '20261217 cuentas de clientes (KYC)', to_regclass('public.customer_addresses') is not null)
 ) as t(n, paso, hecho) order by n;
