@@ -27,6 +27,10 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 
 - Mirar negocios, menús y armar el carrito sigue sin cuenta. Al pulsar **Pedir** se pide entrar o crear cuenta y se vuelve al pedido con el carrito intacto.
 - Solo correo y contraseña (sin Google ni SMS). Registro: nombre, teléfono (WhatsApp), correo y contraseña, con confirmación por correo.
+- **Verificación de identidad (KYC) obligatoria para todos los clientes** al registrarse: foto de la cédula por ambos lados y selfie con prueba de vida,
+  hecha por un proveedor externo (Didit, MetaMap, Sumsub o Veriff; elegir uno que acepte la cédula venezolana). La app guarda solo el resultado
+  (verificado o no, nombre y número de cédula); las fotos quedan en el proveedor. Una cédula = una cuenta. Sin verificar se puede mirar, pero no pedir.
+  Si la verificación falla, se puede reintentar o pedir revisión al admin.
 - "¿Olvidaste tu contraseña?" con enlace por correo a una pantalla para poner una nueva.
 - Perfil del cliente con datos y direcciones guardadas; el checkout se llena solo.
 - Historial de pedidos en cualquier dispositivo; los pedidos ya hechos en ese teléfono pasan a la cuenta al entrar.
@@ -46,7 +50,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 - Lo que no tenga API (Zelle, efectivo) sigue manual.
 - Claves de cada negocio cifradas en el servidor; nunca en el navegador. Pruebas con montos pequeños antes de activarlo.
 
-**Fase 11 · Legal.** Páginas de Términos y condiciones y Política de privacidad, aceptación al crear cuenta,
+**Fase 11 · Legal.** Páginas de Términos y condiciones y Política de privacidad (incluye el uso de cédula y selfie para el KYC), aceptación al crear cuenta,
 borrar cuenta y datos a pedido del cliente. Borrador hecho aquí; conviene que lo revise un abogado.
 
 **Fase 12 · Pulido.** Rendimiento en teléfonos de gama media, accesibilidad, estados vacíos y de error,
