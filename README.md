@@ -17,7 +17,11 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 6 | Métricas, reportes y admin | ✅ |
 | 7 | Fotos y menús (subir fotos con fondo quitado, importar menú en texto) | ✅ |
 | 8 | Cuentas de clientes: registro, inicio de sesión, recuperar contraseña; obligatorio para pedir | ⏳ siguiente |
-| 9 | Pulido y rendimiento | ⏳ |
+| 9 | Negocios reales: menús, precios, datos, logos e imágenes de todos los negocios | ⏳ |
+| 10 | Pagos automáticos con APIs de pago | ⏳ |
+| 11 | Términos y condiciones, política de privacidad | ⏳ |
+| 12 | Pulido y rendimiento | ⏳ |
+| 13 | Seguridad: auditoría, endurecimiento y pruebas de estrés (cierre) | ⏳ |
 
 ### Plan de la Fase 8 (cuentas de clientes)
 
@@ -30,6 +34,31 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 - Admin: lista de clientes, sus pedidos, bloquear cuentas y poner una clave temporal a quien la pida por WhatsApp.
 - Protección contra bots en el registro (Cloudflare Turnstile, gratis).
 - Correos: al arrancar, desde un Gmail de la app con contraseña de aplicación configurada en Supabase (gratis, sin dominio). Con dominio propio, más adelante, se cambia a Resend solo en los ajustes de Supabase, sin tocar el código.
+
+### Plan de las fases siguientes
+
+**Fase 9 · Negocios reales.** Por cada negocio: menú y precios reales, teléfono, dirección, horario, datos de pago, logo
+(claro, oscuro e ícono) y fotos de todos los productos con fondo quitado. Se cierra cuando ningún negocio tiene placeholders.
+
+**Fase 10 · Pagos automáticos.** El pedido se confirma solo cuando el pago se verifica, sin revisar capturas.
+- Binance: verificación con una clave de solo lectura de cada negocio (el dinero va directo al negocio).
+- Pago Móvil / transferencia: verificación por API del banco o de una pasarela venezolana (requiere contrato del negocio).
+- Lo que no tenga API (Zelle, efectivo) sigue manual.
+- Claves de cada negocio cifradas en el servidor; nunca en el navegador. Pruebas con montos pequeños antes de activarlo.
+
+**Fase 11 · Legal.** Páginas de Términos y condiciones y Política de privacidad, aceptación al crear cuenta,
+borrar cuenta y datos a pedido del cliente. Borrador hecho aquí; conviene que lo revise un abogado.
+
+**Fase 12 · Pulido.** Rendimiento en teléfonos de gama media, accesibilidad, estados vacíos y de error,
+vista previa al compartir (Open Graph) por negocio.
+
+**Fase 13 · Seguridad (cierre).**
+- Revisión de todas las reglas de acceso (RLS) y funciones de la base de datos, con pruebas de que nadie ve ni cambia datos ajenos.
+- Límite de intentos en inicio de sesión, registro, pedidos y recuperación de contraseña; protección contra bots.
+- Cabeceras de seguridad (CSP, HSTS, etc.), validación de todo lo que entra, revisión de dependencias y secretos.
+- Doble verificación (2FA) para cuentas de admin y negocios.
+- Pruebas de ataque (tipo pentest) y **pruebas de estrés** en un proyecto de Supabase aparte, no en producción.
+- Copias de seguridad y plan de qué hacer si algo falla.
 
 ## Correr en local
 
