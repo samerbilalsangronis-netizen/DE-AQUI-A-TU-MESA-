@@ -27,7 +27,7 @@
 | Fatness | ✅ | ✅ (beige + negro del menú) | ❌ (provisional) | ✅ recortado del menú | ✅ del PDF (56 productos) | ❌ el menú no trae precios (hay estimados) | ❌ | ✅ 56 productos + 7 ingredientes (ChatGPT) | ❌ |
 | Pollos La Montaña *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Fresca Vida *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Guerreros | ✅ | ✅ (rojo + amarillo del menú) | ❌ (provisional) | ❌ (nombre en letras) | ✅ de la foto del menú (33 productos) | ✅ COP; faltan Entradas y Adicionales; confirmar hamburguesas | ❌ | ❌ (prompts listos en `guerreros/chatgpt/`) | ❌ |
+| Guerreros | ✅ | ✅ (rojo + amarillo del menú) | ❌ (provisional) | ✅ (logo claro, oscuro e ícono G; falta versión en alta) | ✅ de la foto del menú (33 productos) | ✅ COP; faltan Entradas y Adicionales; confirmar hamburguesas | ❌ | ✅ 32 de 33 (falta Empanada Mexicana) | ❌ |
 
 Nonna Pizza, Al Medina, Dulce Páramo, Pollos La Montaña y Fresca Vida siguen siendo **inventados** (la tabla del brief venía vacía). Si tus negocios reales son
 otros, basta con reemplazar las entradas en `src/config/businesses.seed.ts` (o dejar su material

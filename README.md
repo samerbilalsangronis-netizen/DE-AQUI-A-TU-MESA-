@@ -44,6 +44,14 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 **Fase 9 · Negocios reales.** Por cada negocio: menú y precios reales, teléfono, dirección, horario, datos de pago, logo
 (claro, oscuro e ícono) y fotos de todos los productos con fondo quitado. Se cierra cuando ningún negocio tiene placeholders.
 
+Pendiente de **Guerreros** (detalle en `materiales/negocios/guerreros/info.md`):
+- Teléfono/WhatsApp, dirección, horario (¿desde qué hora los desayunos?), tiempo de preparación, pedido mínimo, frase de marca.
+- Datos de pago (Pago Móvil, Zelle, Binance).
+- Precios de Entradas (Nachos, Tequeños, Tostones con queso frito) y Adicionales; lista de postres.
+- Confirmar precios de hamburguesas (en el menú quedan desalineados) y tamaños de pizza P / M / G.
+- Foto de la Empanada Mexicana; logo en mayor resolución.
+- Correr `supabase/sql-web/negocios/guerreros.sql` en Supabase y crear la cuenta del dueño.
+
 **Fase 10 · Pagos automáticos.** El pedido se confirma solo cuando el pago se verifica, sin revisar capturas.
 - Binance: verificación con una clave de solo lectura de cada negocio (el dinero va directo al negocio).
 - Pago Móvil / transferencia: verificación por API del banco o de una pasarela venezolana (requiere contrato del negocio).
