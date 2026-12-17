@@ -15,8 +15,21 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 4 | Panel del repartidor (disponibilidad, despacho "el primero que acepta", entrega, ganancias) | ✅ |
 | 5 | PWA instalable + Web Push (negocio, repartidores, cliente y admin) | ✅ |
 | 6 | Métricas, reportes y admin | ✅ |
-| 7 | Módulo de imágenes (prompts ChatGPT, quitar fondo) | ✅ |
-| 8 | Pulido y rendimiento | ⏳ |
+| 7 | Fotos y menús (subir fotos con fondo quitado, importar menú en texto) | ✅ |
+| 8 | Cuentas de clientes: registro, inicio de sesión, recuperar contraseña; obligatorio para pedir | ⏳ siguiente |
+| 9 | Pulido y rendimiento | ⏳ |
+
+### Plan de la Fase 8 (cuentas de clientes)
+
+- Mirar negocios, menús y armar el carrito sigue sin cuenta. Al pulsar **Pedir** se pide entrar o crear cuenta y se vuelve al pedido con el carrito intacto.
+- Solo correo y contraseña (sin Google ni SMS). Registro: nombre, teléfono (WhatsApp), correo y contraseña, con confirmación por correo.
+- "¿Olvidaste tu contraseña?" con enlace por correo a una pantalla para poner una nueva.
+- Perfil del cliente con datos y direcciones guardadas; el checkout se llena solo.
+- Historial de pedidos en cualquier dispositivo; los pedidos ya hechos en ese teléfono pasan a la cuenta al entrar.
+- La base de datos rechaza pedidos sin sesión (no solo la pantalla).
+- Admin: lista de clientes, sus pedidos, bloquear cuentas y poner una clave temporal a quien la pida por WhatsApp.
+- Protección contra bots en el registro (Cloudflare Turnstile, gratis).
+- Correos: al arrancar, desde un Gmail de la app con contraseña de aplicación configurada en Supabase (gratis, sin dominio). Con dominio propio, más adelante, se cambia a Resend solo en los ajustes de Supabase, sin tocar el código.
 
 ## Correr en local
 
