@@ -47,7 +47,9 @@ insert into auth.users (id, email, raw_user_meta_data) values
 update public.profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000001';
 update public.profiles set role = 'business_owner', business_id = (select id from businesses where slug = 'epico-burger') where id = '00000000-0000-4000-8000-0000000000a1';
 update public.profiles set role = 'business_staff', business_id = (select id from businesses where slug = 'epico-burger') where id = '00000000-0000-4000-8000-0000000000a2';
-update public.profiles set role = 'business_owner', business_id = (select id from businesses where slug = 'nonna-pizza') where id = '00000000-0000-4000-8000-0000000000b1';
+update public.profiles set role = 'business_owner', business_id = (select id from businesses where slug = 'fatness') where id = '00000000-0000-4000-8000-0000000000b1';
+-- Guerreros cerrado para probar DAM_BUSINESS_CLOSED
+update public.businesses set is_open = false where slug = 'guerreros';
 update public.profiles set kyc_status = 'verified', id_number = 'V20111222' where id = '00000000-0000-4000-8000-0000000000c2';
 update public.profiles set role = 'driver' where id in ('00000000-0000-4000-8000-0000000000d1', '00000000-0000-4000-8000-0000000000d2', '00000000-0000-4000-8000-0000000000d3');
 insert into public.drivers (id, vehicle, is_online) values
@@ -55,7 +57,7 @@ insert into public.drivers (id, vehicle, is_online) values
   ('00000000-0000-4000-8000-0000000000d2', 'Moto', true),
   ('00000000-0000-4000-8000-0000000000d3', 'Moto', true);
 
-select t_assert((select count(*) from businesses) = 8, 'seed: 8 negocios');
+select t_assert((select count(*) from businesses) = 3, 'seed: 3 negocios reales');
 select t_assert((select count(*) from products) > 40, 'seed: productos cargados');
 select t_assert((select role from profiles where id = '00000000-0000-4000-8000-0000000000e1') = 'customer',
                 'alta: el rol en metadata se ignora (sigue siendo customer)');
@@ -74,7 +76,7 @@ insert into t_vars values
 set role anon;
 select set_config('request.jwt.claim.sub', '', false);
 
-select t_assert((select count(*) from businesses) = 8, 'anon: ve el catálogo');
+select t_assert((select count(*) from businesses) = 3, 'anon: ve el catálogo');
 select t_assert((select count(*) from orders) = 0, 'anon: no ve pedidos');
 select t_expect_error($$
   select place_order((select v::uuid from t_vars where k = 'epico'),
@@ -163,10 +165,10 @@ select t_expect_error($$
 $$, 'DAM_INVALID_OPTION', 'place_order: grupo obligatorio sin elegir');
 
 select t_expect_error($$
-  select place_order((select id from businesses where slug='pollos-la-montana'),
+  select place_order((select id from businesses where slug='guerreros'),
     jsonb_build_object('name','A','phone','04141234567','address','x','zone_id',(select v from t_vars where k='zone_centro')),
     '{"method":"efectivo_usd"}',
-    jsonb_build_array(jsonb_build_object('product_id',(select id from products where slug='cuarto-de-pollo' and business_id=(select id from businesses where slug='pollos-la-montana')),'quantity',1)))
+    jsonb_build_array(jsonb_build_object('product_id',(select id from products where slug='clasica' and business_id=(select id from businesses where slug='guerreros')),'quantity',1)))
 $$, 'DAM_BUSINESS_CLOSED', 'place_order: negocio cerrado');
 
 select t_expect_error($$
@@ -187,7 +189,7 @@ select t_expect_error($$
   select place_order((select v::uuid from t_vars where k = 'epico'),
     jsonb_build_object('name','A','phone','04141234567','address','x','zone_id',(select v from t_vars where k='zone_centro')),
     '{"method":"efectivo_usd"}',
-    jsonb_build_array(jsonb_build_object('product_id',(select id from products where slug='la-margarita'),'quantity',1)))
+    jsonb_build_array(jsonb_build_object('product_id',(select id from products where slug='clasica' and business_id=(select id from businesses where slug='guerreros')),'quantity',1)))
 $$, 'DAM_INVALID_PRODUCT', 'place_order: producto de otro negocio');
 
 select t_expect_error($$ insert into orders (business_id, customer_name, customer_phone, address, payment_method, subtotal, total)
@@ -220,18 +222,18 @@ reset role;
 -- 2. Aislamiento entre negocios
 -- -----------------------------------------------------------------------------
 set role authenticated;
-select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000b1', false); -- dueño Nonna
-select t_assert((select count(*) from orders) = 0, 'RLS: Nonna NO ve pedidos de Épico');
-select t_assert((select count(*) from order_items) = 0, 'RLS: Nonna NO ve ítems de Épico');
-select t_assert((select count(*) from storage.objects where bucket_id = 'payment-proofs') = 0, 'RLS: Nonna NO ve comprobantes de Épico');
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000b1', false); -- dueño Fatness
+select t_assert((select count(*) from orders) = 0, 'RLS: Fatness NO ve pedidos de Épico');
+select t_assert((select count(*) from order_items) = 0, 'RLS: Fatness NO ve ítems de Épico');
+select t_assert((select count(*) from storage.objects where bucket_id = 'payment-proofs') = 0, 'RLS: Fatness NO ve comprobantes de Épico');
 select t_expect_error($$ select set_order_status((select (v::jsonb->>'id')::uuid from t_vars where k='order1'), 'accepted') $$,
-  'DAM_FORBIDDEN', 'RPC: Nonna no puede aceptar pedidos de Épico');
+  'DAM_FORBIDDEN', 'RPC: Fatness no puede aceptar pedidos de Épico');
 select t_expect_error($$ select business_metrics((select v::uuid from t_vars where k='epico'), now() - interval '1 day', now() + interval '1 day') $$,
-  'DAM_FORBIDDEN', 'RPC: Nonna no ve métricas de Épico');
+  'DAM_FORBIDDEN', 'RPC: Fatness no ve métricas de Épico');
 update businesses set is_open = false where slug = 'epico-burger';
-select t_assert((select is_open from businesses where slug = 'epico-burger'), 'RLS: Nonna no puede cerrar Épico (update sin efecto)');
+select t_assert((select is_open from businesses where slug = 'epico-burger'), 'RLS: Fatness no puede cerrar Épico (update sin efecto)');
 select t_expect_error($$ insert into products (business_id, name, slug, price) values ((select v::uuid from t_vars where k='epico'), 'X', 'x', 1) $$,
-  'row-level security', 'RLS: Nonna no puede crear productos en Épico');
+  'row-level security', 'RLS: Fatness no puede crear productos en Épico');
 
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a1', false); -- dueño Épico
 select t_assert((select count(*) from orders) = 1, 'RLS: Épico ve su pedido');
@@ -323,7 +325,7 @@ select t_expect_error($$ update products set price = 1 where id = (select v::uui
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000a1', false); -- dueño Épico
 update products set price = price + 1000, is_available = true where id = (select v::uuid from t_vars where k = 'p_epica');
 select t_assert((select is_available from products where id = (select v::uuid from t_vars where k = 'p_epica')), 'menú: el dueño edita su producto');
-select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000b1', false); -- dueño Nonna
+select set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-0000000000b1', false); -- dueño Fatness
 update products set price = 1 where id = (select v::uuid from t_vars where k = 'p_epica');
 select t_assert((select price <> 1 from products where id = (select v::uuid from t_vars where k = 'p_epica')), 'menú: otro negocio no puede editar productos ajenos');
 reset role;
@@ -380,7 +382,7 @@ update drivers set is_online = false where id = '00000000-0000-4000-8000-0000000
 insert into push_subscriptions (profile_id, endpoint, keys) values
   ('00000000-0000-4000-8000-0000000000a1', 'https://push.test/epico-owner', '{"p256dh":"x","auth":"y"}'),
   ('00000000-0000-4000-8000-0000000000a2', 'https://push.test/epico-staff', '{"p256dh":"x","auth":"y"}'),
-  ('00000000-0000-4000-8000-0000000000b1', 'https://push.test/nonna-owner', '{"p256dh":"x","auth":"y"}'),
+  ('00000000-0000-4000-8000-0000000000b1', 'https://push.test/fatness-owner', '{"p256dh":"x","auth":"y"}'),
   ('00000000-0000-4000-8000-0000000000d1', 'https://push.test/driver1', '{"p256dh":"x","auth":"y"}'),
   ('00000000-0000-4000-8000-0000000000d3', 'https://push.test/driver3', '{"p256dh":"x","auth":"y"}'),
   ('00000000-0000-4000-8000-000000000001', 'https://push.test/admin', '{"p256dh":"x","auth":"y"}');

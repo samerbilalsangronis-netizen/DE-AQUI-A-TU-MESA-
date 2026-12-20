@@ -9,14 +9,14 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 
 | Fase | Contenido | Estado |
 |---|---|---|
-| 1 | Base: proyecto, migraciones, RLS, auth con roles, seed de 8 negocios, layout y tokens | ✅ |
+| 1 | Base: proyecto, migraciones, RLS, auth con roles, seed de negocios, layout y tokens | ✅ |
 | 2 | Tienda pública (hero animado, carrito, checkout, seguimiento, buscador, mis pedidos) | ✅ (falta cargar menús y datos reales) |
 | 3 | Panel del negocio (cocina en tiempo real, menú, ajustes) | ✅ |
 | 4 | Panel del repartidor (disponibilidad, despacho "el primero que acepta", entrega, ganancias) | ✅ |
 | 5 | PWA instalable + Web Push (negocio, repartidores, cliente y admin) | ✅ |
 | 6 | Métricas, reportes y admin | ✅ |
 | 7 | Fotos y menús (subir fotos con fondo quitado, importar menú en texto) | ✅ |
-| 8 | Cuentas de clientes: registro, inicio de sesión, recuperar contraseña, cédula (KYC con foto); obligatorio para pedir | ✅ (falta configurar Supabase, ver abajo) |
+| 8 | Cuentas de clientes: registro, inicio de sesión, recuperar contraseña, cédula (KYC con foto); obligatorio para pedir | ✅ (falta el captcha: se configura después de la Fase 9) |
 | 9 | Negocios reales: menús, precios, datos, logos e imágenes de todos los negocios | ⏳ siguiente |
 | 10 | Pagos automáticos con APIs de pago | ⏳ |
 | 11 | Términos y condiciones, política de privacidad | ⏳ |
@@ -27,6 +27,11 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 
 **Fase 9 · Negocios reales.** Por cada negocio: menú y precios reales, teléfono, dirección, horario, datos de pago, logo
 (claro, oscuro e ícono) y fotos de todos los productos con fondo quitado. Se cierra cuando ningún negocio tiene placeholders.
+
+- ✅ Borrados los negocios de prueba (Nonna Pizza, Al Medina, Dulce Páramo, Pollos La Montaña, Fresca Vida). Quedan los clientes reales:
+  Épico Burger, Fatness y Guerreros. En la base de datos real se borran con **`supabase/sql-web/7-borrar-negocios-prueba.sql`**
+  (borra sus pedidos, su menú y las cuentas de su dueño; se puede repetir).
+- Captcha (Turnstile) de la Fase 8: se configura al terminar esta fase.
 
 Pendiente de **Guerreros** (detalle en `materiales/negocios/guerreros/info.md`):
 - Teléfono/WhatsApp, dirección, horario (¿desde qué hora los desayunos?), tiempo de preparación, pedido mínimo, frase de marca.

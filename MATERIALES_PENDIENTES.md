@@ -21,23 +21,17 @@
 | Negocio | Nombre | Colores | Frase | Logo | Menú | Precios | Datos de pago | Fotos | Teléfono / dirección / horario |
 |---|---|---|---|---|---|---|---|---|---|
 | Épico Burger | ✅ | ✅ (negro + brasas) | ✅ | ✅ recortado del menú | ✅ del PDF (30 productos) | ✅ COP, salvo Refresco y Nestea | ❌ | ✅ 30 productos + 30 ingredientes (ChatGPT) | ❌ |
-| Nonna Pizza *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Al Medina *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Dulce Páramo *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Fatness | ✅ | ✅ (beige + negro del menú) | ❌ (provisional) | ✅ recortado del menú | ✅ del PDF (56 productos) | ❌ el menú no trae precios (hay estimados) | ❌ | ✅ 56 productos + 7 ingredientes (ChatGPT) | ❌ |
-| Pollos La Montaña *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Fresca Vida *(ejemplo)* | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Guerreros | ✅ | ✅ (rojo + amarillo del menú) | ❌ (provisional) | ✅ (logo claro, oscuro e ícono G; falta versión en alta) | ✅ de la foto del menú (33 productos) | ✅ COP; faltan Entradas y Adicionales; confirmar hamburguesas | ❌ | ✅ 32 de 33 (falta Empanada Mexicana) | ❌ |
 
-Nonna Pizza, Al Medina, Dulce Páramo, Pollos La Montaña y Fresca Vida siguen siendo **inventados** (la tabla del brief venía vacía). Si tus negocios reales son
-otros, basta con reemplazar las entradas en `src/config/businesses.seed.ts` (o dejar su material
-en `/materiales/negocios/<slug>/` y lo cargo yo).
+Los negocios de ejemplo (Nonna Pizza, Al Medina, Dulce Páramo, Pollos La Montaña y Fresca Vida) se borraron. Para sumar un
+negocio real, deja su material en `/materiales/negocios/<slug>/` y lo cargo yo.
 
 ## Prompts de imágenes
 
 ✅ Épico: prompt maestro + "mejorar foto" para los 19 productos con foto + "crear desde cero" para bebidas, cócteles y papas, y **`epico-burger/CHICAGO-HERO-EPICO.md`** para el hero.
 ✅ Fatness: paquete completo en **`fatness/chatgpt/`** (prompt maestro, versión épica del Perro Fatness, 56 productos y 7 ingredientes nuevos; los demás ingredientes se reutilizan de Épico).
-✅ Generados para los 8 negocios en `materiales/negocios/<slug>/prompts-imagenes.md`
+✅ Generados para cada negocio en `materiales/negocios/<slug>/prompts-imagenes.md`
 (se regeneran con `npm run prompts` cada vez que cambie el menú).
 
 ## Próximo paso sugerido

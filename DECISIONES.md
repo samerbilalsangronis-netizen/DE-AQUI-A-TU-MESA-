@@ -133,3 +133,5 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 110. **Enlaces de correo con `token_hash`** (`/auth/confirm`): funcionan aunque el correo se abra en otro navegador, a diferencia del enlace PKCE por defecto (que también se acepta).
 111. **Correos desde un Gmail con contraseña de aplicación** mientras no haya dominio: gratis, ~500/día, buena entrega. Con dominio se cambia el SMTP en Supabase, sin código.
 112. **Al salir se borran del teléfono los pedidos y datos de esa cuenta** (teléfonos compartidos). Al entrar se recuperan desde la cuenta.
+113. **Se borran los negocios de prueba; quedan solo los clientes reales** (Épico Burger, Fatness, Guerreros). Las pruebas de BD usan Guerreros cerrado como "negocio cerrado" y Fatness como "otro negocio". En producción se borran con `sql-web/7-borrar-negocios-prueba.sql`, que elimina sus pedidos, menú y cuentas de dueño/cocina, nunca admin, repartidores ni clientes.
+114. **El captcha (Turnstile) se configura después de la Fase 9.**
