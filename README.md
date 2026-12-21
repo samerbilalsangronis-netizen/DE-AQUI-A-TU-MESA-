@@ -80,6 +80,23 @@ no alcance (uso comercial o tráfico) o salga más barato. El código no cambia.
 - **Supabase se queda igual** (base de datos, cuentas, fotos y tiempo real). Migrar también eso a servicios de AWS
   (RDS, Cognito, S3) sería reescribir gran parte del sistema; solo se evalúa si Supabase dejara de servir.
 
+## Limpieza semanal de imágenes
+
+Cada **lunes a las 4:00 a. m. (hora de Venezuela)** Vercel llama a `/api/cron/limpiar-imagenes` (ver `vercel.json`), que borra:
+- **Comprobantes de pago** con más de 7 días (el pedido queda registrado, solo sin la captura).
+- **Fotos de cédula ya revisadas** (aprobadas o rechazadas) con más de 7 días. La cuenta sigue verificada.
+- **No** se tocan las cédulas que esperan revisión.
+
+Además, los comprobantes se **comprimen** en el teléfono antes de subirlos (máx. 1600 px, ~150 KB en vez de 1–3 MB).
+
+Para activarla:
+1. Pega **`supabase/sql-web/8-limpieza-imagenes.sql`** en el SQL Editor → Run (debe salir `true`).
+2. En Vercel → Settings → Environment Variables crea **`CRON_SECRET`** con un texto largo y aleatorio
+   (por ejemplo, una contraseña generada de 40+ caracteres). No se escribe en el código ni en el chat.
+3. Redeploy. En Vercel → Settings → Cron Jobs aparece la tarea; con **Run** se puede probar al momento.
+
+Sin `CRON_SECRET` la ruta responde 401 y no borra nada.
+
 ## Correr en local
 
 Requisitos: Node 20+ y npm.

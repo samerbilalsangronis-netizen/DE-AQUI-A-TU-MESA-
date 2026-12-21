@@ -26,7 +26,8 @@ select paso, hecho from (values
                                                then (xpath('/row/c/text()', query_to_xml('select count(*) as c from public.businesses', false, true, '')))[1]::text::int > 0
                                                else false end),
   (9, '20261215 permisos de tablas (API)',   has_table_privilege('anon', 'public.businesses', 'select')),
-  (10, '20261217 cuentas de clientes (KYC)', to_regclass('public.customer_addresses') is not null)
+  (10, '20261217 cuentas de clientes (KYC)', to_regclass('public.customer_addresses') is not null),
+  (11, '20261221 limpieza semanal de imágenes', exists (select 1 from pg_proc where proname = 'image_cleanup_candidates'))
 ) as t(n, paso, hecho) order by n;
 `,
 );
@@ -157,4 +158,17 @@ select to_regclass('public.customer_addresses') is not null as direcciones,
        exists (select 1 from pg_proc where proname = '_place_order_core') as precios_en_servidor;
 `,
 );
-console.log(`✔ ${OUT}/ (0 a 6)`);
+// 8 — limpieza semanal de imágenes (el 7 borra los negocios de prueba y se escribe a mano)
+writeFileSync(
+  `${OUT}/8-limpieza-imagenes.sql`,
+  `-- PASO 8 · Limpieza semanal de imágenes: comprobantes de pago y cédulas ya revisadas
+-- con más de 7 días. La ejecuta la web cada lunes (Vercel Cron). Se puede ejecutar varias veces.
+-- (Si usas 1-esquema-completo.sql en una base nueva ya viene incluido.)
+` + readFileSync("supabase/migrations/20261221000001_image_cleanup.sql", "utf8") +
+    `
+-- Comprobación: debe salir true
+select exists (select 1 from pg_proc where proname = 'image_cleanup_candidates')
+   and exists (select 1 from pg_proc where proname = 'image_cleanup_finish') as limpieza_lista;
+`,
+);
+console.log(`✔ ${OUT}/ (0 a 6 y 8)`);

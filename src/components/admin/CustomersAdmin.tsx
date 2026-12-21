@@ -296,7 +296,11 @@ function CustomerDetail({ c, onChanged }: { c: CustomerRow; onChanged: () => voi
             <IdCard className="h-4 w-4" /> Foto de la cédula
           </p>
           {!c.kyc_document_path ? (
-            <p className="rounded-2xl bg-cream/5 p-6 text-center text-sm text-muted">Todavía no la ha enviado.</p>
+            <p className="rounded-2xl bg-cream/5 p-6 text-center text-sm text-muted">
+              {c.kyc_status === "verified" || c.kyc_status === "rejected"
+                ? "La foto se borró automáticamente una semana después de revisarla."
+                : "Todavía no la ha enviado."}
+            </p>
           ) : photo.isPending ? (
             <div className="grid aspect-[1.58] place-items-center rounded-2xl bg-cream/5">
               <Loader2 className="h-5 w-5 animate-spin text-muted" />

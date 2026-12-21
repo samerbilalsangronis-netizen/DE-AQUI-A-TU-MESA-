@@ -11,5 +11,6 @@ select paso, hecho from (values
                                                then (xpath('/row/c/text()', query_to_xml('select count(*) as c from public.businesses', false, true, '')))[1]::text::int > 0
                                                else false end),
   (9, '20261215 permisos de tablas (API)',   has_table_privilege('anon', 'public.businesses', 'select')),
-  (10, '20261217 cuentas de clientes (KYC)', to_regclass('public.customer_addresses') is not null)
+  (10, '20261217 cuentas de clientes (KYC)', to_regclass('public.customer_addresses') is not null),
+  (11, '20261221 limpieza semanal de imágenes', exists (select 1 from pg_proc where proname = 'image_cleanup_candidates'))
 ) as t(n, paso, hecho) order by n;

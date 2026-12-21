@@ -137,3 +137,5 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 114. **El captcha (Turnstile) se configura después de la Fase 9.**
 115. **Passkeys (huella o rostro) van en la Fase 12**, con correo y contraseña siempre de respaldo. El interruptor de Supabase solo no basta: hace falta la interfaz.
 116. **Fase 14 opcional: mudar la web a AWS Amplify.** Supabase se queda; migrar base de datos y cuentas a AWS sería reescribir el sistema.
+117. **Las imágenes se borran solas cada semana** (lunes, Vercel Cron): comprobantes de más de 7 días y cédulas ya revisadas. Las cédulas pendientes se conservan. Storage no deja borrar por SQL, así que la base solo lista los archivos y la web los borra con la API.
+118. **Los comprobantes se comprimen antes de subirlos** (1600 px, JPEG): con 5.000 usuarios, sin compresión una sola semana de capturas superaría el GB gratis.

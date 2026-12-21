@@ -517,3 +517,43 @@ select t_assert(claim_orders(jsonb_build_array(jsonb_build_object('code', (selec
                                                                   'token', (select v::jsonb ->> 'tracking_token' from t_vars where k = 'order1')))) = 0,
                 'reclamar: un pedido que ya es de otra cuenta no se roba');
 reset role;
+
+-- -----------------------------------------------------------------------------
+-- Limpieza semanal de imágenes (comprobantes y cédulas revisadas)
+-- -----------------------------------------------------------------------------
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('00000000-0000-4000-8000-0000000000f1', 'f1@t', '{}'),
+  ('00000000-0000-4000-8000-0000000000f2', 'f2@t', '{}');
+insert into storage.objects (bucket_id, name, created_at) values
+  ('payment-proofs', 'limpieza/viejo.jpg', now() - interval '10 days'),
+  ('payment-proofs', 'limpieza/nuevo.jpg', now()),
+  ('kyc-documents', '00000000-0000-4000-8000-0000000000f1/aprobada.jpg', now() - interval '10 days'),
+  ('kyc-documents', '00000000-0000-4000-8000-0000000000f1/reciente.jpg', now()),
+  ('kyc-documents', '00000000-0000-4000-8000-0000000000f2/pendiente.jpg', now() - interval '10 days'),
+  ('kyc-documents', '00000000-0000-4000-8000-0000000000f2/anterior.jpg', now() - interval '10 days');
+update profiles set kyc_status = 'verified', kyc_reviewed_at = now() - interval '9 days',
+       kyc_document_path = '00000000-0000-4000-8000-0000000000f1/aprobada.jpg'
+ where id = '00000000-0000-4000-8000-0000000000f1';
+update profiles set kyc_status = 'pending', kyc_document_path = '00000000-0000-4000-8000-0000000000f2/pendiente.jpg'
+ where id = '00000000-0000-4000-8000-0000000000f2';
+update orders set payment_proof_url = 'limpieza/viejo.jpg' where id = (select (v::jsonb ->> 'id')::uuid from t_vars where k = 'order1');
+
+create temp table t_cand as select * from image_cleanup_candidates(7);
+select t_assert((select count(*) from t_cand where path = 'limpieza/viejo.jpg') = 1, 'limpieza: borra comprobantes de más de 7 días');
+select t_assert((select count(*) from t_cand where path = 'limpieza/nuevo.jpg') = 0, 'limpieza: no toca comprobantes recientes');
+select t_assert((select count(*) from t_cand where path like '%f1/aprobada.jpg') = 1, 'limpieza: borra la cédula ya revisada');
+select t_assert((select count(*) from t_cand where path like '%f2/pendiente.jpg') = 0, 'limpieza: NO borra la cédula que espera revisión');
+select t_assert((select count(*) from t_cand where path like '%f2/anterior.jpg') = 1, 'limpieza: borra fotos viejas sobrantes de una cuenta pendiente');
+
+set role authenticated;
+select t_expect_error($$ select * from image_cleanup_candidates(7) $$, 'permission denied', 'limpieza: un usuario no puede listar archivos');
+select t_expect_error($$ select image_cleanup_finish() $$, 'permission denied', 'limpieza: un usuario no puede ejecutarla');
+reset role;
+
+delete from storage.objects o using t_cand c where o.bucket_id = c.bucket and o.name = c.path;
+select image_cleanup_finish();
+select t_assert((select payment_proof_url is null from orders where id = (select (v::jsonb ->> 'id')::uuid from t_vars where k = 'order1')), 'limpieza: el pedido queda sin comprobante');
+select t_assert((select kyc_document_path is null and kyc_status = 'verified' from profiles where id = '00000000-0000-4000-8000-0000000000f1'), 'limpieza: la cuenta verificada sigue verificada sin foto');
+select t_assert((select kyc_document_path like '%pendiente.jpg' from profiles where id = '00000000-0000-4000-8000-0000000000f2'), 'limpieza: la cédula pendiente sigue disponible');
