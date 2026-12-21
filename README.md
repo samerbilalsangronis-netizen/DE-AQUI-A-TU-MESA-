@@ -68,6 +68,10 @@ vista previa al compartir (Open Graph) por negocio.
 - Pruebas de ataque (tipo pentest) y **pruebas de estrés** en un proyecto de Supabase aparte, no en producción.
 - Copias de seguridad y plan de qué hacer si algo falla.
 - Captcha (Turnstile) activo en registro, inicio de sesión y recuperación, si no quedó listo al cerrar la Fase 9.
+- **Activar la limpieza semanal de imágenes** (el código ya está listo, ver "Limpieza semanal de imágenes"):
+  1. Pegar `supabase/sql-web/8-limpieza-imagenes.sql` en el SQL Editor → Run (debe salir `true`).
+  2. Crear `CRON_SECRET` en Vercel → Settings → Environment Variables (texto largo y aleatorio) y hacer Redeploy.
+  3. Probarla en Vercel → Settings → Cron Jobs → Run (debe responder `"ok": true`).
 
 **Fase 14 · Migración a AWS Amplify (opcional).** Mudar la web de Vercel a AWS Amplify Hosting cuando el plan gratis de Vercel
 no alcance (uso comercial o tráfico) o salga más barato. El código no cambia.
@@ -81,6 +85,8 @@ no alcance (uso comercial o tráfico) o salga más barato. El código no cambia.
   (RDS, Cognito, S3) sería reescribir gran parte del sistema; solo se evalúa si Supabase dejara de servir.
 
 ## Limpieza semanal de imágenes
+
+> ⏳ **Pendiente de activar en la Fase 13.** Mientras no se active, no se borra nada.
 
 Cada **lunes a las 4:00 a. m. (hora de Venezuela)** Vercel llama a `/api/cron/limpiar-imagenes` (ver `vercel.json`), que borra:
 - **Comprobantes de pago** con más de 7 días (el pedido queda registrado, solo sin la captura).
