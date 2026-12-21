@@ -75,6 +75,7 @@ export const BUSINESS_CATEGORIES = {
   criolla: { label: "Criolla", emoji: "🫓" },
   pollo: { label: "Pollo", emoji: "🍗" },
   bebidas: { label: "Bebidas", emoji: "🥤" },
+  china: { label: "China", emoji: "🥡" },
 } as const;
 export type BusinessCategory = keyof typeof BUSINESS_CATEGORIES;
 
@@ -654,10 +655,88 @@ const RAW_BUSINESSES: SeedBusiness[] = [
       },
     ],
   },
+  // ---------------------------------------------------------------------------
+  // 4. CANG TONG — comida china — menú REAL (materiales/negocios/cang-tong/menu-*.jpg). Precios en COP.
+  // ---------------------------------------------------------------------------
+  {
+    slug: "cang-tong",
+    name: "Cang Tong",
+    tagline: "Comida china · arroz frito y chop suey",
+    brandPhrase: "El sabor de la buena suerte", // PLACEHOLDER
+    brandHighlight: "suerte",
+    category: "china",
+    description: "Restaurante de comida china: arroz frito, chop suey, platos combinados, lumpias, pollo y costillas agridulces.",
+    theme: {
+      primary: "#D62828", secondary: "#FFE3E0", accent: "#F4C430", background: "#0D0B0B", text: "#FFF4EC",
+      hero_product: "Arroz Cang Tong",
+    },
+    logo: "/businesses/cang-tong/icono.webp", // PROVISIONAL: se reemplaza con el logo remasterizado
+    phone: "+58 412-1666091",
+    whatsapp: "584121666091",
+    address: "La Grita, Táchira", // PLACEHOLDER: dirección exacta
+    isOpen: true,
+    openingHours: everyDay("11:00", "22:00"), // PLACEHOLDER
+    avgPrepMinutes: 25,
+    minOrder: 0,
+    paymentInfo: demoPayment("Cang Tong", "0412-1666091"), // PLACEHOLDER
+    acceptedPaymentMethods: ALL_METHODS,
+    placeholderFields: ["Bebidas sin precio (Refrescos, Jugos, Cervezas, Agua Mineral)", "confirmar Costillas (40.000) y Chop Suey solo Vegetales (18.000)", "dirección", "horario", "datos de pago", "frase de marca", "logo remasterizado"],
+    categories: [
+      {
+        name: "Arroz frito",
+        products: [
+          { name: "Arroz Cang Tong", description: "Arroz frito de la casa con pollo, camarón y cerdo.", productType: "chinese fried rice with chicken, shrimp and char siu pork", price: 24000, bgColor: "#D62828", featured: true, floating: ["rice", "chicken", "shrimp", "pork", "scallion"] },
+          { name: "Arroz para Dos", description: "Arroz frito con jamón, pollo, camarón y cerdo, para dos personas.", productType: "large plate of chinese special fried rice with ham, chicken, shrimp and pork for two", price: 34000, bgColor: "#E85D04", featured: true, floating: ["rice", "ham", "chicken", "shrimp", "pork"] },
+          { name: "Arroz Familiar (4 personas)", description: "Arroz frito con jamón, pollo, camarón y cerdo + servicio de papas. Para 4 personas.", productType: "big family platter of chinese special fried rice with french fries on the side", price: 70000, bgColor: "#9D0208", featured: true, floating: ["rice", "ham", "chicken", "shrimp", "pork", "potato"] },
+          { name: "Arroz con Pollo y Camarones", description: "Arroz frito con pollo y camarones.", productType: "chinese fried rice with chicken and shrimp", price: 24000, bgColor: "#F48C06", floating: ["rice", "chicken", "shrimp", "scallion"] },
+          { name: "Arroz con Camarón y Cerdo", description: "Arroz frito con camarón y cerdo.", productType: "chinese fried rice with shrimp and char siu pork", price: 24000, bgColor: "#DC2F02", floating: ["rice", "shrimp", "pork", "scallion"] },
+          { name: "Arroz con Cerdo y Pollo", description: "Arroz frito con cerdo y pollo.", productType: "chinese fried rice with char siu pork and chicken", price: 22000, bgColor: "#E76F51", floating: ["rice", "pork", "chicken", "scallion"] },
+          { name: "Arroz con Jamón, Pollo y Camarones", description: "Arroz frito con jamón, pollo y camarones.", productType: "chinese fried rice with ham, chicken and shrimp", price: 22000, bgColor: "#F4A261", floating: ["rice", "ham", "chicken", "shrimp"] },
+          { name: "Arroz con Jamón, Pollo y Cerdo", description: "Arroz frito con jamón, pollo y cerdo.", productType: "chinese fried rice with ham, chicken and char siu pork", price: 20000, bgColor: "#E9A23B", floating: ["rice", "ham", "chicken", "pork"] },
+          { name: "Arroz con Jamón y Camarones", description: "Arroz frito con jamón y camarones.", productType: "chinese fried rice with ham and shrimp", price: 20000, bgColor: "#F28C6B", floating: ["rice", "ham", "shrimp", "scallion"] },
+          { name: "Arroz con Jamón y Cerdo", description: "Arroz frito con jamón y cerdo.", productType: "chinese fried rice with ham and char siu pork", price: 18000, bgColor: "#C8553D", floating: ["rice", "ham", "pork", "scallion"] },
+          { name: "Arroz con Jamón y Pollo", description: "Arroz frito con jamón y pollo.", productType: "chinese fried rice with ham and chicken", price: 18000, bgColor: "#F2B33D", floating: ["rice", "ham", "chicken", "scallion"] },
+          { name: "Arroz con Jamón", description: "Arroz frito con jamón.", productType: "chinese fried rice with diced ham", price: 15000, bgColor: "#F4C430", floating: ["rice", "ham", "egg", "scallion"] },
+          { name: "Arroz solo Vegetales", description: "Arroz frito con vegetales.", productType: "chinese vegetable fried rice", price: 10000, bgColor: "#6A994E", floating: ["rice", "carrot", "sprouts", "scallion"] },
+        ],
+      },
+      {
+        name: "Platos combinados",
+        products: [
+          { name: "Rice Colling", description: "Arroz especial + chop suey especial.", productType: "chinese combo plate with special fried rice and chop suey", price: 32000, bgColor: "#D62828", featured: true, floating: ["rice", "sprouts", "chicken", "ham"] },
+          { name: "Combinado 1", description: "Arroz especial, chop suey y lumpia.", productType: "chinese combo plate with fried rice, chop suey and a spring roll", price: 34000, bgColor: "#E85D04", floating: ["rice", "sprouts", "carrot"] },
+          { name: "Combinado 2", description: "Arroz especial, chop suey y pollo agridulce.", productType: "chinese combo plate with fried rice, chop suey and sweet and sour chicken", price: 34000, bgColor: "#DC2F02", floating: ["rice", "sprouts", "chicken"] },
+          { name: "Combinado 3", description: "Arroz especial, chop suey y papas fritas.", productType: "chinese combo plate with fried rice, chop suey and french fries", price: 34000, bgColor: "#F48C06", floating: ["rice", "sprouts", "potato"] },
+          { name: "Combinado 4", description: "Arroz especial, pollo agridulce y lumpia.", productType: "chinese combo plate with fried rice, sweet and sour chicken and a spring roll", price: 32000, bgColor: "#9D0208", floating: ["rice", "chicken", "carrot"] },
+          { name: "Combinado 5", description: "Arroz especial, lumpia y papas fritas.", productType: "chinese combo plate with fried rice, a spring roll and french fries", price: 32000, bgColor: "#E9A23B", floating: ["rice", "potato", "carrot"] },
+          { name: "Combinado 6", description: "Arroz especial, pollo agridulce y papas fritas.", productType: "chinese combo plate with fried rice, sweet and sour chicken and french fries", price: 32000, bgColor: "#C8553D", floating: ["rice", "chicken", "potato"] },
+        ],
+      },
+      {
+        name: "Chop suey",
+        products: [
+          { name: "Chop Suey Cang Tong", description: "Chop suey de la casa con pollo, camarón y cerdo.", productType: "chinese chop suey stir fry with chicken, shrimp, pork and bean sprouts", price: 28000, bgColor: "#D62828", featured: true, floating: ["sprouts", "chicken", "shrimp", "pork", "carrot"] },
+          { name: "Chop Suey Especial", description: "Chop suey con jamón y pollo.", productType: "chinese chop suey stir fry with ham, chicken and bean sprouts", price: 24000, bgColor: "#F48C06", floating: ["sprouts", "ham", "chicken", "carrot"] },
+          { name: "Chop Suey solo Vegetales", description: "Chop suey de vegetales salteados.", productType: "chinese vegetable chop suey stir fry with bean sprouts", price: 18000, bgColor: "#6A994E", floating: ["sprouts", "carrot", "scallion", "soy"] },
+        ],
+      },
+      {
+        name: "Entremeses",
+        products: [
+          { name: "Lumpias de Vegetales", description: "Lumpia (rollito) crujiente rellena de vegetales.", productType: "crispy chinese vegetable spring rolls", price: 6000, bgColor: "#E9A23B", floating: ["carrot", "sprouts", "sauce"] },
+          { name: "Lumpias de Jamón y Queso", description: "Lumpia (rollito) crujiente rellena de jamón y queso.", productType: "crispy spring rolls filled with ham and cheese", price: 6000, bgColor: "#F2B33D", floating: ["ham", "cheese", "sauce"] },
+          { name: "Papas Fritas", description: "Servicio de papas fritas.", productType: "golden french fries", price: 10000, bgColor: "#F4C430", floating: ["potato"] },
+          { name: "Pollo con Salsa Agridulce", description: "Pollo crujiente bañado en salsa agridulce.", productType: "chinese sweet and sour chicken with pineapple and bell pepper", price: 25000, bgColor: "#E85D04", featured: true, floating: ["chicken", "pineapple", "pepper", "sauce"] },
+          { name: "Costillas en Salsa Agridulce", description: "Costillas de cerdo bañadas en salsa agridulce.", productType: "chinese sweet and sour pork ribs", price: 40000, bgColor: "#9D0208", floating: ["pork", "pineapple", "sesame", "sauce"] },
+          { name: "Costillas en Sal y Pimienta", description: "Costillas de cerdo fritas en sal y pimienta.", productType: "chinese salt and pepper fried pork ribs with chili and scallion", price: 40000, bgColor: "#6B2A16", floating: ["pork", "chili", "garlic", "scallion"] },
+        ],
+      },
+    ],
+  },
 ];
 
 /** Negocios cuyo menú ya está en COP (los demás se convierten desde USD) */
-const PRICED_IN_COP = new Set(["epico-burger", "fatness", "guerreros"]);
+const PRICED_IN_COP = new Set(["epico-burger", "fatness", "guerreros", "cang-tong"]);
 export const SEED_BUSINESSES: SeedBusiness[] = RAW_BUSINESSES.map((b) =>
   PRICED_IN_COP.has(b.slug) ? b : placeholderInCop(b),
 );

@@ -9,6 +9,7 @@ with cuentas(email, rol, negocio, nombre, telefono, vehiculo, placa) as (values
     ('epico-burger@deaquiatumesa.test', 'business_owner', 'epico-burger', 'Dueño Épico Burger', '+58 414-000-0001', null, null),
     ('fatness@deaquiatumesa.test', 'business_owner', 'fatness', 'Dueño Fatness', '+58 414-000-0005', null, null),
     ('guerreros@deaquiatumesa.test', 'business_owner', 'guerreros', 'Dueño Guerreros', '+58 414-000-0008', null, null),
+    ('cang-tong@deaquiatumesa.test', 'business_owner', 'cang-tong', 'Dueño Cang Tong', '+58 412-1666091', null, null),
     ('cocina.epico-burger@deaquiatumesa.test', 'business_staff', 'epico-burger', 'Cocina Épico Burger', null, null, null),
     ('repartidor1@deaquiatumesa.test', 'driver', null, 'Repartidor Uno', '+58 414-100-0001', 'Moto', 'AA0B01C'),
     ('repartidor2@deaquiatumesa.test', 'driver', null, 'Repartidor Dos', '+58 414-100-0002', 'Moto', 'AA0B02C'),

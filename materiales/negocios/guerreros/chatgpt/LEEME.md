@@ -1,7 +1,5 @@
 # Guerreros: fotos para ChatGPT
 
-> **Usa `../PROMPTS-CHATGPT.md`**: está revisado a mano para cada producto (pizzas, empanadas, sopas…). Los `.txt` numerados son la versión automática de `npm run prompts`.
-
 1. Abre **un chat nuevo** en ChatGPT y pega `00-PRIMERO-prompt-maestro.txt`.
    Opcional: `00b-HERO-EPICO-…txt` es la versión épica del plato estrella (Guerrera) para la portada; guárdala como `Guerrera - epico.png`.
 2. Para cada número: si hay foto (`.jpg`), **adjúntala** y pega el `.txt` con el mismo número. Si no hay foto, pega solo el `.txt`.
@@ -49,10 +47,6 @@
 
 ## Ingredientes
 
-- 01 · Yuca → `Yuca.png`
-- 02 · Pepperoni → `Pepperoni.png`
-- 03 · Cilantro → `Cilantro.png`
-- 04 · Pan → `Pan.png`
-- 05 · Aguacate → `Aguacate.png`
+- Ninguno nuevo.
 
-Ya hechos (se reutilizan, no hay que generarlos): Carne, Pollo, Tocineta, Queso, Tomate, Lechuga, Papa, Chorizo, Pimentón, Maíz, Jamón, Huevo, Cebolla, Pepinillo, Jalapeño, Salsa de la casa.
+Ya hechos (se reutilizan, no hay que generarlos): Carne, Pollo, Tocineta, Queso, Tomate, Lechuga, Papa, Chorizo, Yuca, Pimentón, Maíz, Jamón, Huevo, Cebolla, Pepinillo, Jalapeño, Pepperoni, Salsa de la casa, Cilantro, Pan, Aguacate.

@@ -31,6 +31,9 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 - ✅ Borrados los negocios de prueba (Nonna Pizza, Al Medina, Dulce Páramo, Pollos La Montaña, Fresca Vida). Quedan los clientes reales:
   Épico Burger, Fatness y Guerreros. En la base de datos real se borran con **`supabase/sql-web/7-borrar-negocios-prueba.sql`**
   (borra sus pedidos, su menú y las cuentas de su dueño; se puede repetir).
+- ✅ **Cang Tong** (comida china) cargado con su menú real: `supabase/sql-web/negocios/cang-tong.sql`. Pendiente: dirección, horario,
+  datos de pago, precio de bebidas, logo remasterizado y fotos (`materiales/negocios/cang-tong/PROMPTS-CHATGPT.md`).
+- Por cargar: Euro Café, Pa Q' Junior, Apamate.
 - Captcha (Turnstile) de la Fase 8: se configura al terminar esta fase.
 
 Pendiente de **Guerreros** (detalle en `materiales/negocios/guerreros/info.md`):

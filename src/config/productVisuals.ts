@@ -4,6 +4,12 @@
  * Los SVG viven en /public/placeholders/emoji (Twemoji, CC-BY 4.0).
  */
 const RULES: [RegExp, string][] = [
+  [/combo plate/, "🍱"],
+  [/fried rice/, "🍚"],
+  [/chop suey/, "🥡"],
+  [/spring roll/, "🥢"],
+  [/ribs/, "🍖"],
+  [/sweet and sour chicken/, "🍗"],
   [/hot dog/, "🌭"],
   [/beer|michelada/, "🍺"],
   [/shot\b/, "🥃"],

@@ -23,6 +23,7 @@
 | Épico Burger | ✅ | ✅ (negro + brasas) | ✅ | ✅ recortado del menú | ✅ del PDF (30 productos) | ✅ COP, salvo Refresco y Nestea | ❌ | ✅ 30 productos + 30 ingredientes (ChatGPT) | ❌ |
 | Fatness | ✅ | ✅ (beige + negro del menú) | ❌ (provisional) | ✅ recortado del menú | ✅ del PDF (56 productos) | ❌ el menú no trae precios (hay estimados) | ❌ | ✅ 56 productos + 7 ingredientes (ChatGPT) | ❌ |
 | Guerreros | ✅ | ✅ (rojo + amarillo del menú) | ❌ (provisional) | ✅ (logo claro, oscuro e ícono G; falta versión en alta) | ✅ de la foto del menú (33 productos) | ✅ COP; faltan Entradas y Adicionales; confirmar hamburguesas | ❌ | ✅ 32 de 33 (falta Empanada Mexicana) | ❌ |
+| Cang Tong | ✅ | ✅ (rojo + amarillo + negro) | ✅ | 🟡 provisional (recorte de baja resolución; remasterizar) | ✅ de las 2 fotos del menú (29 productos) | ✅ COP; confirmar Costillas y Chop Suey Vegetales; bebidas sin precio | ❌ | ❌ (prompts listos en `PROMPTS-CHATGPT.md`) | ❌ |
 
 Los negocios de ejemplo (Nonna Pizza, Al Medina, Dulce Páramo, Pollos La Montaña y Fresca Vida) se borraron. Para sumar un
 negocio real, deja su material en `/materiales/negocios/<slug>/` y lo cargo yo.

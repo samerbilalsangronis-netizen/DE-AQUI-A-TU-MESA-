@@ -57,7 +57,7 @@ insert into public.drivers (id, vehicle, is_online) values
   ('00000000-0000-4000-8000-0000000000d2', 'Moto', true),
   ('00000000-0000-4000-8000-0000000000d3', 'Moto', true);
 
-select t_assert((select count(*) from businesses) = 3, 'seed: 3 negocios reales');
+select t_assert((select count(*) from businesses) = 4, 'seed: 4 negocios reales');
 select t_assert((select count(*) from products) > 40, 'seed: productos cargados');
 select t_assert((select role from profiles where id = '00000000-0000-4000-8000-0000000000e1') = 'customer',
                 'alta: el rol en metadata se ignora (sigue siendo customer)');
@@ -76,7 +76,7 @@ insert into t_vars values
 set role anon;
 select set_config('request.jwt.claim.sub', '', false);
 
-select t_assert((select count(*) from businesses) = 3, 'anon: ve el catálogo');
+select t_assert((select count(*) from businesses) = 4, 'anon: ve el catálogo');
 select t_assert((select count(*) from orders) = 0, 'anon: no ve pedidos');
 select t_expect_error($$
   select place_order((select v::uuid from t_vars where k = 'epico'),
