@@ -135,3 +135,5 @@ Registro de decisiones ante ambigüedades del brief. Cada una se puede revertir.
 112. **Al salir se borran del teléfono los pedidos y datos de esa cuenta** (teléfonos compartidos). Al entrar se recuperan desde la cuenta.
 113. **Se borran los negocios de prueba; quedan solo los clientes reales** (Épico Burger, Fatness, Guerreros). Las pruebas de BD usan Guerreros cerrado como "negocio cerrado" y Fatness como "otro negocio". En producción se borran con `sql-web/7-borrar-negocios-prueba.sql`, que elimina sus pedidos, menú y cuentas de dueño/cocina, nunca admin, repartidores ni clientes.
 114. **El captcha (Turnstile) se configura después de la Fase 9.**
+115. **Passkeys (huella o rostro) van en la Fase 12**, con correo y contraseña siempre de respaldo. El interruptor de Supabase solo no basta: hace falta la interfaz.
+116. **Fase 14 opcional: mudar la web a AWS Amplify.** Supabase se queda; migrar base de datos y cuentas a AWS sería reescribir el sistema.

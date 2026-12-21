@@ -22,6 +22,7 @@ panel por negocio, panel de repartidores con despacho "el primero que acepta, se
 | 11 | Términos y condiciones, política de privacidad | ⏳ |
 | 12 | Pulido y rendimiento | ⏳ |
 | 13 | Seguridad: auditoría, endurecimiento y pruebas de estrés (cierre) | ⏳ |
+| 14 | Migración a AWS Amplify (opcional, cuando haga falta) | ⏳ |
 
 ### Plan de las fases siguientes
 
@@ -55,6 +56,9 @@ borrar cuenta y datos a pedido del cliente. Borrador hecho aquí; conviene que l
 
 **Fase 12 · Pulido.** Rendimiento en teléfonos de gama media, accesibilidad, estados vacíos y de error,
 vista previa al compartir (Open Graph) por negocio.
+- **Entrar con huella o rostro (passkeys):** botón "Entrar con huella o rostro" en el acceso de clientes y de aliados, y
+  "Activar entrada con huella" / "Quitar este dispositivo" en el perfil. Correo y contraseña quedan siempre como respaldo.
+  Se activa en Supabase → Authentication y se revisa la documentación vigente de Supabase antes de programarlo (función reciente).
 
 **Fase 13 · Seguridad (cierre).**
 - Revisión de todas las reglas de acceso (RLS) y funciones de la base de datos, con pruebas de que nadie ve ni cambia datos ajenos.
@@ -63,6 +67,18 @@ vista previa al compartir (Open Graph) por negocio.
 - Doble verificación (2FA) para cuentas de admin y negocios.
 - Pruebas de ataque (tipo pentest) y **pruebas de estrés** en un proyecto de Supabase aparte, no en producción.
 - Copias de seguridad y plan de qué hacer si algo falla.
+- Captcha (Turnstile) activo en registro, inicio de sesión y recuperación, si no quedó listo al cerrar la Fase 9.
+
+**Fase 14 · Migración a AWS Amplify (opcional).** Mudar la web de Vercel a AWS Amplify Hosting cuando el plan gratis de Vercel
+no alcance (uso comercial o tráfico) o salga más barato. El código no cambia.
+- Cuenta de AWS con **alerta de presupuesto** (ej. aviso si pasa de 10 $/mes) antes de desplegar nada.
+- Amplify Hosting conectado al repositorio de GitHub (despliegue en cada push), mismas variables de entorno que en Vercel
+  (Supabase, VAPID, secreto del webhook de avisos, Turnstile), sin pegar secretos en el código.
+- Probar todo en la URL de Amplify: tienda, pedidos, paneles, avisos push, subida de fotos y cuentas de clientes.
+- Cambiar el dominio para que apunte a Amplify y actualizar en Supabase la Site URL y las Redirect URLs (y el dominio de Turnstile).
+- Dejar Vercel encendido unos días como respaldo y apagarlo cuando todo esté estable.
+- **Supabase se queda igual** (base de datos, cuentas, fotos y tiempo real). Migrar también eso a servicios de AWS
+  (RDS, Cognito, S3) sería reescribir gran parte del sistema; solo se evalúa si Supabase dejara de servir.
 
 ## Correr en local
 
