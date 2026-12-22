@@ -257,7 +257,7 @@ No plate, no board, no table, no props, no hands, no text, no logos, no brand la
 Fondo en la app: `#D62828` · Ingredientes flotantes: Arroz, Germinado, Pollo, Jamón
 
 ```
-Ultra-realistic commercial food photo of "Rice Colling", a chinese combo plate with special fried rice and chop suey: Arroz especial + chop suey especial.
+Ultra-realistic commercial food photo of "Rice Colling", a chinese combination plate served together on one oval plate with special fried rice and chop suey: Arroz especial + chop suey especial.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
@@ -272,7 +272,7 @@ No plate (only the black paper tray), no board, no table, no props, no hands, no
 Fondo en la app: `#E85D04` · Ingredientes flotantes: Arroz, Germinado, Zanahoria
 
 ```
-Ultra-realistic commercial food photo of "Combinado 1", a chinese combo plate with fried rice, chop suey and a spring roll: Arroz especial, chop suey y lumpia.
+Ultra-realistic commercial food photo of "Combinado 1", a chinese combination plate served together on one oval plate with fried rice, chop suey and a spring roll: Arroz especial, chop suey y lumpia.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
@@ -287,7 +287,7 @@ No plate (only the black paper tray), no board, no table, no props, no hands, no
 Fondo en la app: `#DC2F02` · Ingredientes flotantes: Arroz, Germinado, Pollo
 
 ```
-Ultra-realistic commercial food photo of "Combinado 2", a chinese combo plate with fried rice, chop suey and sweet and sour chicken: Arroz especial, chop suey y pollo agridulce.
+Ultra-realistic commercial food photo of "Combinado 2", a chinese combination plate served together on one oval plate with fried rice, chop suey and sweet and sour chicken: Arroz especial, chop suey y pollo agridulce.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
@@ -302,7 +302,7 @@ No plate (only the black paper tray), no board, no table, no props, no hands, no
 Fondo en la app: `#F48C06` · Ingredientes flotantes: Arroz, Germinado, Papa
 
 ```
-Ultra-realistic commercial food photo of "Combinado 3", a chinese combo plate with fried rice, chop suey and french fries: Arroz especial, chop suey y papas fritas.
+Ultra-realistic commercial food photo of "Combinado 3", a chinese combination plate served together on one oval plate with fried rice, chop suey and french fries: Arroz especial, chop suey y papas fritas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
@@ -317,7 +317,7 @@ No plate (only the black paper tray), no board, no table, no props, no hands, no
 Fondo en la app: `#9D0208` · Ingredientes flotantes: Arroz, Pollo, Zanahoria
 
 ```
-Ultra-realistic commercial food photo of "Combinado 4", a chinese combo plate with fried rice, sweet and sour chicken and a spring roll: Arroz especial, pollo agridulce y lumpia.
+Ultra-realistic commercial food photo of "Combinado 4", a chinese combination plate served together on one oval plate with fried rice, sweet and sour chicken and a spring roll: Arroz especial, pollo agridulce y lumpia.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
@@ -332,7 +332,7 @@ No plate (only the black paper tray), no board, no table, no props, no hands, no
 Fondo en la app: `#E9A23B` · Ingredientes flotantes: Arroz, Papa, Zanahoria
 
 ```
-Ultra-realistic commercial food photo of "Combinado 5", a chinese combo plate with fried rice, a spring roll and french fries: Arroz especial, lumpia y papas fritas.
+Ultra-realistic commercial food photo of "Combinado 5", a chinese combination plate served together on one oval plate with fried rice, a spring roll and french fries: Arroz especial, lumpia y papas fritas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).
@@ -347,7 +347,7 @@ No plate (only the black paper tray), no board, no table, no props, no hands, no
 Fondo en la app: `#C8553D` · Ingredientes flotantes: Arroz, Pollo, Papa
 
 ```
-Ultra-realistic commercial food photo of "Combinado 6", a chinese combo plate with fried rice, sweet and sour chicken and french fries: Arroz especial, pollo agridulce y papas fritas.
+Ultra-realistic commercial food photo of "Combinado 6", a chinese combination plate served together on one oval plate with fried rice, sweet and sour chicken and french fries: Arroz especial, pollo agridulce y papas fritas.
 STYLE: ultra-realistic high-end commercial food photography, like a global burger chain's hero campaign. Medium-format camera, 100 mm macro lens, f/8, every layer tack sharp from front to back.
 Camera: front view at eye level, very slightly from above (about 10°) so a little of the top is visible; product centered, tilted 3–5°, floating in the air (like a premium burger website hero).
 Juicy and appetizing: crispy golden fries, glossy melted cheese, toppings piled generously and clearly visible. Serve it in a simple matte black paper tray or bowl (the only container allowed).

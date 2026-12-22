@@ -703,13 +703,13 @@ const RAW_BUSINESSES: SeedBusiness[] = [
       {
         name: "Platos combinados",
         products: [
-          { name: "Rice Colling", description: "Arroz especial + chop suey especial.", productType: "chinese combo plate with special fried rice and chop suey", price: 32000, bgColor: "#D62828", featured: true, floating: ["rice", "sprouts", "chicken", "ham"] },
-          { name: "Combinado 1", description: "Arroz especial, chop suey y lumpia.", productType: "chinese combo plate with fried rice, chop suey and a spring roll", price: 34000, bgColor: "#E85D04", floating: ["rice", "sprouts", "carrot"] },
-          { name: "Combinado 2", description: "Arroz especial, chop suey y pollo agridulce.", productType: "chinese combo plate with fried rice, chop suey and sweet and sour chicken", price: 34000, bgColor: "#DC2F02", floating: ["rice", "sprouts", "chicken"] },
-          { name: "Combinado 3", description: "Arroz especial, chop suey y papas fritas.", productType: "chinese combo plate with fried rice, chop suey and french fries", price: 34000, bgColor: "#F48C06", floating: ["rice", "sprouts", "potato"] },
-          { name: "Combinado 4", description: "Arroz especial, pollo agridulce y lumpia.", productType: "chinese combo plate with fried rice, sweet and sour chicken and a spring roll", price: 32000, bgColor: "#9D0208", floating: ["rice", "chicken", "carrot"] },
-          { name: "Combinado 5", description: "Arroz especial, lumpia y papas fritas.", productType: "chinese combo plate with fried rice, a spring roll and french fries", price: 32000, bgColor: "#E9A23B", floating: ["rice", "potato", "carrot"] },
-          { name: "Combinado 6", description: "Arroz especial, pollo agridulce y papas fritas.", productType: "chinese combo plate with fried rice, sweet and sour chicken and french fries", price: 32000, bgColor: "#C8553D", floating: ["rice", "chicken", "potato"] },
+          { name: "Rice Colling", description: "Arroz especial + chop suey especial.", productType: "chinese combination plate served together on one oval plate with special fried rice and chop suey", price: 32000, bgColor: "#D62828", featured: true, floating: ["rice", "sprouts", "chicken", "ham"] },
+          { name: "Combinado 1", description: "Arroz especial, chop suey y lumpia.", productType: "chinese combination plate served together on one oval plate with fried rice, chop suey and a spring roll", price: 34000, bgColor: "#E85D04", floating: ["rice", "sprouts", "carrot"] },
+          { name: "Combinado 2", description: "Arroz especial, chop suey y pollo agridulce.", productType: "chinese combination plate served together on one oval plate with fried rice, chop suey and sweet and sour chicken", price: 34000, bgColor: "#DC2F02", floating: ["rice", "sprouts", "chicken"] },
+          { name: "Combinado 3", description: "Arroz especial, chop suey y papas fritas.", productType: "chinese combination plate served together on one oval plate with fried rice, chop suey and french fries", price: 34000, bgColor: "#F48C06", floating: ["rice", "sprouts", "potato"] },
+          { name: "Combinado 4", description: "Arroz especial, pollo agridulce y lumpia.", productType: "chinese combination plate served together on one oval plate with fried rice, sweet and sour chicken and a spring roll", price: 32000, bgColor: "#9D0208", floating: ["rice", "chicken", "carrot"] },
+          { name: "Combinado 5", description: "Arroz especial, lumpia y papas fritas.", productType: "chinese combination plate served together on one oval plate with fried rice, a spring roll and french fries", price: 32000, bgColor: "#E9A23B", floating: ["rice", "potato", "carrot"] },
+          { name: "Combinado 6", description: "Arroz especial, pollo agridulce y papas fritas.", productType: "chinese combination plate served together on one oval plate with fried rice, sweet and sour chicken and french fries", price: 32000, bgColor: "#C8553D", floating: ["rice", "chicken", "potato"] },
         ],
       },
       {

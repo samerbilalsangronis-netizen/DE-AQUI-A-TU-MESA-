@@ -42,7 +42,7 @@ You are my food photographer for the Chinese restaurant "Cang Tong" (Venezuelan-
 The website shows every product huge, cut out and floating over a colored background, with its ingredients flying around it.
 
 STYLE for every image: ultra-realistic high-end commercial food photography (not illustrated, not 3D render). Medium-format camera, 100 mm lens, f/8, tack sharp. Seen from the front and slightly from above (about 30°) so the food inside the bowl or tray is clearly visible, centered, floating in the air. Appetizing: glossy wok-fried rice with separate grains and light caramelization, vibrant vegetables, juicy meat, crispy golden textures, a light sheen of sauce. Soft key light from the top-left, warm rim light from behind, rich natural colors, a few wisps of steam allowed.
-SERVING: unless I say otherwise, the food is served heaped in a deep round matte BLACK ceramic bowl. Combos go in a matte black rectangular takeout tray with compartments. Never chopsticks inside the food, never hands, never a table.
+SERVING: unless I say otherwise, the food is served heaped in a deep round matte BLACK ceramic bowl. Combos ("combinados") are served the Venezuelan-Chinese way: everything together on ONE large oval matte black ceramic plate, no dividers, the items touching each other. Never chopsticks inside the food, never hands, never a table.
 If a message gives its own camera notes, follow them.
 
 OUTPUT for every image: transparent background PNG. If transparency is not possible, a perfectly flat solid pure blue background #0033FF (no gradient, no floor, no shadow). Square 1:1, product filling 80–85% of the frame, nothing cropped. No text, no logos, no hands, no table.
@@ -117,41 +117,41 @@ Next product: "Arroz con Jamón". Simple fried rice with diced ham, egg bits and
 Next product: "Arroz solo Vegetales". Vegetarian fried rice with diced carrot, bean sprouts, green peas, scallion and egg bits. No meat. Bright and colorful.
 ```
 
-## Platos combinados (bandeja negra con divisiones)
+## Platos combinados (todo junto en un plato ovalado)
 
 ### 14 · Rice Colling → `Rice Colling.png`
 ```
-Next product: "Rice Colling". A matte black takeout tray with two compartments: special fried rice (ham, chicken, egg, scallion) on one side and chop suey (stir-fried bean sprouts, carrot, cabbage, celery, chicken and ham in a light glossy sauce) on the other.
+Next product: "Rice Colling". One large oval black plate with everything together, no dividers: a generous mound of special fried rice (ham, chicken, egg, scallion) filling half of the plate, and chop suey (stir-fried bean sprouts, carrot, cabbage, celery, chicken and ham in a light glossy sauce) piled right next to it, touching the rice. Abundant, like a real Chinese restaurant plate.
 ```
 
 ### 15 · Combinado 1 → `Combinado 1.png`
 ```
-Next product: "Combinado 1". Black compartment tray: special fried rice, chop suey and one golden crispy spring roll (lumpia).
+Next product: "Combinado 1". One large oval black plate, everything together: a mound of special fried rice, chop suey piled next to it, and one golden crispy spring roll (lumpia) resting on top between them.
 ```
 
 ### 16 · Combinado 2 → `Combinado 2.png`
 ```
-Next product: "Combinado 2". Black compartment tray: special fried rice, chop suey and pieces of crispy chicken glazed in glossy red-orange sweet and sour sauce with pineapple and bell pepper.
+Next product: "Combinado 2". One large oval black plate, everything together: a mound of special fried rice, chop suey next to it, and pieces of crispy chicken glazed in glossy red-orange sweet and sour sauce with pineapple and bell pepper on the other side, the sauce touching the rice.
 ```
 
 ### 17 · Combinado 3 → `Combinado 3.png`
 ```
-Next product: "Combinado 3". Black compartment tray: special fried rice, chop suey and golden french fries.
+Next product: "Combinado 3". One large oval black plate, everything together: a mound of special fried rice, chop suey next to it, and a pile of golden french fries.
 ```
 
 ### 18 · Combinado 4 → `Combinado 4.png`
 ```
-Next product: "Combinado 4". Black compartment tray: special fried rice, sweet and sour chicken and one golden crispy spring roll (lumpia).
+Next product: "Combinado 4". One large oval black plate, everything together: a mound of special fried rice, sweet and sour chicken next to it, and one golden crispy spring roll (lumpia) resting on top.
 ```
 
 ### 19 · Combinado 5 → `Combinado 5.png`
 ```
-Next product: "Combinado 5". Black compartment tray: special fried rice, one golden crispy spring roll (lumpia) and golden french fries.
+Next product: "Combinado 5". One large oval black plate, everything together: a mound of special fried rice, one golden crispy spring roll (lumpia) and a pile of golden french fries.
 ```
 
 ### 20 · Combinado 6 → `Combinado 6.png`
 ```
-Next product: "Combinado 6". Black compartment tray: special fried rice, sweet and sour chicken and golden french fries.
+Next product: "Combinado 6". One large oval black plate, everything together: a mound of special fried rice, sweet and sour chicken next to it and a pile of golden french fries.
 ```
 
 ## Chop suey
